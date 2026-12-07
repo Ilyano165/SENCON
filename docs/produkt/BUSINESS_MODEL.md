@@ -1,118 +1,127 @@
 # SENCON: Geschäftsmodell
 
-**Stand:** 7. Dezember 2026
-Kennzeichnung: **[F]** Fakt · **[A]** Annahme · **[H]** Hypothese · **[E]** Entscheidung
-**Wichtig:** Alle Preise in diesem Dokument sind **Hypothesen für Vertriebsgespräche**, keine bestätigten Marktpreise.
+**Stand:** 7. Dezember 2026 · **Version 2** (nach der zweiten Produktprüfung)
+Kennzeichnung: **[F]** Fakt mit Quelle · **[A]** Annahme/Schätzung · **[H]** Hypothese, im Pilot oder Vertrieb zu prüfen · **[E]** Entscheidung
+**Alle Preise sind Hypothesen für Vertriebsgespräche, keine bestätigten Marktpreise.** Für Preise kommunaler Plattformen und Nachbarschafts-Apps für Wohnungsunternehmen wurden **keine** öffentlich belegten Werte gefunden (siehe §3).
+
+**Kernergebnis der Prüfung:** Das Modell aus Version 1 trägt **nicht**. Bei einer halben Stelle Community-Management pro Stadt und 40.000 € Umsatz pro Stadt bleiben rund 4.500 € Deckungsbeitrag. Für die zentralen Kosten bräuchte man dann über 80 Städte. Tragfähig wird SENCON nur, wenn **beide** Bedingungen eintreten: ≥ 50.000 € Umsatz pro Stadt **und** ≤ 0,3 Vollzeitstellen Betreuung pro Stadt im Regelbetrieb (§6). Beides ist unbelegt und wird zur zentralen Prüffrage des Pilots.
 
 ---
 
 ## 1. Grundentscheidung [E]
 
-- **Privatpersonen nutzen SENCON dauerhaft kostenlos.** Begründung: Ein Netzwerkprodukt mit Bezahlschranke erreicht keine lokale Dichte [A]. Zudem verkaufen wir Institutionen genau diese Reichweite.
-- **Anbieter mit nicht-kommerziellen Angeboten** (Vereine, Initiativen, Gastgeber) veröffentlichen kostenlos.
-- **Geld kommt von Institutionen, die einen messbaren Nutzen aus Teilhabe ziehen** (B2B2C).
-- **Nie:** Werbung, bezahltes Ranking, Verkauf von Daten (siehe [PRODUCT_VISION §6](PRODUCT_VISION.md#6-leitprinzipien-für-alle-produktentscheidungen-e)).
+- Privatpersonen: dauerhaft kostenlos.
+- Nicht-kommerzielle Anbieter: kostenlos.
+- Zahler sind Institutionen, die von Teilhabe profitieren (B2B2C).
+- **Nie:** Werbung, bezahltes Ranking, Datenverkauf.
+- Verkauft wird ein **betreuter Betrieb mit Nachweis**, keine Softwarelizenz. Begründung: Für Software allein gibt es kostenlose bzw. öffentlich geförderte Alternativen. Die Plattform „Digitale Dörfer“ war zum Beispiel für teilnehmende Kommunen in Niedersachsen während der Projektlaufzeit bis 2025 kostenlos [F] ([ArL Lüneburg](https://www.arl-lg.niedersachsen.de/download/187695/Digitale-Doerfer-Niedersachsen-Projektinformationen-auf-einen-Blick.pdf.pdf)).
 
-**Warnsignal aus dem Markt:** nebenan.de mit über 4 Mio. Nutzern (Eigenangabe) und einem Mix aus Gewerbeprofilen, freiwilligen Beiträgen, Werbung und Kommunenkooperationen ist nach eigener Aussage nicht profitabel [F] ([bpb](https://www.bpb.de/lernen/digitale-bildung/werkstatt/505129/nachbarschaftsplattformen-mehr-als-ein-geschaeftsmodell/), [heise](https://heise.de/-11272382)). Reichweite allein trägt kein lokales Netzwerk. SENCON muss **pro Stadt** einen positiven Deckungsbeitrag erreichen.
+**Marktbeleg zur Vorsicht:** nebenan.de ist mit über 4 Mio. Nutzern (Eigenangabe) und Kommunenkooperationen nach eigener Aussage nicht profitabel [F] ([bpb](https://www.bpb.de/lernen/digitale-bildung/werkstatt/505129/nachbarschaftsplattformen-mehr-als-ein-geschaeftsmodell/), [heise](https://heise.de/-11272382)).
 
-## 2. Was Institutionen kaufen
+## 2. Leistungspaket für zahlende Partner
 
-Institutionen kaufen keinen „App-Zugang“, sondern ein **Ergebnis mit Betrieb** [E]:
-
-| Leistungsbaustein | Inhalt |
+| Baustein | Inhalt |
 |---|---|
-| **Betrieb vor Ort** | Community-Management: Anbieterakquise, Pflege, Begleitvermittlung, Moderation, Offline-Kennenlerntreffen |
-| **Plattform** | SENCON für die Stadt bzw. das Quartier inklusive aller Funktionen für Personen und Anbieter |
-| **Nachweis** | Quartalsbericht: Teilnahmen, Neue, Wiederkehr, Anbieterzahl, Stadtteile, ungedeckte Interessen (aggregiert, ohne Personenbezug) |
-| **Partnersichtbarkeit** (keine Werbung) | „SENCON in Musterstadt, ermöglicht durch …“ im Impressum bzw. auf der Seite „Über uns“ und in Pressearbeit. **Kein** Einfluss auf Ranking oder Inhalte. |
+| Betrieb vor Ort | Anbieterakquise und -pflege, Prüfung, Telefon, Moderation, monatliches Offline-Treffen |
+| Plattform | SENCON für Stadt bzw. Quartier |
+| Nachweis | Quartalsbericht: bestätigte Teilnahmen, Erstbesuche, Wiederkehr, Anbieter, Stadtteile, ungedeckte Interessen (aggregiert, Mindestgröße 10) |
+| Partnernennung | „ermöglicht durch …“ auf der Seite „Über SENCON in Musterstadt“; **kein** Einfluss auf Inhalte oder Ranking |
 
-## 3. Bewertung der möglichen Zahler
+## 3. Zahler: Bewertung und Beleglage
 
-Skala 1 (schwach) bis 5 (stark). Alle Bewertungen sind Einschätzungen **[A]**, die in Vertriebsgesprächen zu prüfen sind.
-
-| Zahler | Nutzen für den Zahler | Budget vorhanden | Vertriebszyklus | Passung zur Vision | Gesamt | Rolle |
-|---|---|---|---|---|---|---|
-| **Kommunen / Kreise** (Seniorenplanung, Sozialamt, Quartiersmanagement) | 5: Teilhabe ist kommunale Aufgabe; politische Priorität „Strategie gegen Einsamkeit“ [F] ([BMFSFJ](https://www.bmfsfj.de/resource/blob/240424/9ecd4971c03a49960f102d161c4bab7b/20240530-factsheet-strategie-gegen-einsamkeit-data.pdf)) | 3: knappe Haushalte, aber Budgets für Seniorenarbeit und Quartiere [A] | 2: Haushaltsjahr, Gremien, Vergaberecht | 5 | **Hoch** | **Primärer Zahler** |
-| **Wohnungsunternehmen / Genossenschaften** | 4: Bewohnerbindung, Nachbarschaft, alternde Mieterschaft [A] | 4 [A] | 3 | 4 | **Hoch** | **Zweiter Zahler pro Stadt** |
-| **Wohlfahrtsverbände** (AWO, Caritas, Diakonie, Paritätischer) | 3: Reichweite für eigene Treffs | 2: selbst förderabhängig [A] | 2 | 4 | Mittel–niedrig | **Partner und Anbieter**, gemeinsame Förderanträge; nicht als Hauptzahler einplanen |
-| **Freizeit- und Bildungsträger** (VHS, Bildungswerke) | 3: Kursauslastung, Schnupperangebote | 2 | 3 | 4 | Mittel–niedrig | Anbieter; kleine Pakete für Import und Berichte (P1/P2) |
-| **Größere bzw. gewerbliche Anbieter** (Tanzschulen, Sportstudios, Kulturbetriebe) | 4: Neukunden | 3 | 4 | 2: Risiko für die Neutralität | Mittel | P2: Transaktionsgebühr auf Buchungen; nie Ranking |
-| Krankenkassen / Prävention | 3: Einsamkeit als Gesundheitsthema [F] ([TK-Einsamkeitsreport](https://tk.de/resource/blob/2186830/73239d0d1b389491c47f1bf7960ed254/2024-tk-einsamkeitsreport-data.pdf)) | 3 | 1: lang, Wirkungsnachweis nötig | 4 | Später | P2, erst mit Wirkungsdaten aus 2+ Städten |
-| Arbeitgeber (Ruhestandsübergang) | 2–3 | 3 | 2 | 4 | Später | P2-Experiment |
-| Fördermittel | — | — | — | — | **Nicht als Basis** | Siehe unten |
-
-**Fördermittel (geprüft):** Das ESF-Plus-Bundesprogramm „Zusammenhalt stärken – Menschen verbinden“ lässt **nur Kommunen** als Antragsteller zu, nennt als ein Ziel die Teilhabe von Erwachsenen **zwischen 28 und 59 Jahren** und nimmt Bewerbungen bis Ende 2026 an [F] ([BMBFSFJ](https://www.bmbfsfj.bund.de/bmbfsfj/aktuelles/alle-meldungen/drei-millionen-euro-fuer-kommunen-gegen-einsamkeit-243616); [Paritätischer](https://www.der-paritaetische.de/alle-meldungen/esf-plus-programm-zusammenhalt-staerken-menschen-verbinden-zweiter-foerderaufruf/)). Für unsere Kernzielgruppe und unseren Zeitplan passt es **nicht**. Landesprogramme (z. B. Ideenwettbewerb Einsamkeit Baden-Württemberg 2025 [F], [Aufruf](https://sozialministerium.baden-wuerttemberg.de/fileadmin/redaktion/m-sm/intern/downloads/Downloads_Buergerengagement/Ideenwettbewerb-Einsamkeit_2025_Aufruf.pdf)) werden opportunistisch genutzt. **Fördergeld darf nie Voraussetzung für den Betrieb einer Stadt sein [E].**
-
-## 4. Preismodelle (Hypothesen)
-
-### 4.1 Kommune: Stadtlizenz mit Betrieb
-
-| Variante | Inhalt | Preis-Hypothese [H] |
-|---|---|---|
-| **Pilot (12 Monate)** | Aufbau + Betrieb + Abschlussbericht | **25.000–45.000 €** für eine Stadt mit 80.000–300.000 Einwohnern |
-| **Regelbetrieb** | Betrieb + Plattform + Quartalsberichte | **0,15–0,40 € pro Einwohner und Jahr**, Untergrenze 20.000 € |
-| **Kreis / Region** | Mehrere Gemeinden, ein Team | Staffelpreis; Einzelangebot |
-
-Zu testen: Wird pro Einwohner oder pauschal gedacht? Welche Kostenstelle zahlt (Soziales, Senioren, Quartier, Digitalisierung)? Vergaberecht: Die Wertgrenzen für Direktaufträge unterscheiden sich je nach Bundesland; das ist **vor** jedem Angebot zu klären [A].
-
-### 4.2 Wohnungsunternehmen: Quartierspaket
-
-| Inhalt | Preis-Hypothese [H] |
-|---|---|
-| SENCON für das Quartier + Aktivitäten in Gemeinschaftsräumen + Willkommensformat für neue Mieter + Bericht | **2–5 € pro Wohneinheit und Jahr**, Untergrenze 8.000 € |
-
-### 4.3 Bildungsträger und größere Anbieter (ab P1/P2)
-
-| Paket | Inhalt | Preis-Hypothese [H] |
-|---|---|---|
-| Anbieter Pro | Mehrere Benutzer, Import/Schnittstelle, erweiterte Berichte | 300–1.500 € pro Jahr |
-| Buchung (P2) | Zahlungsabwicklung für kostenpflichtige Angebote | 5–8 % Transaktionsgebühr (Vergleich: Meetup 7,5 % + 0,50 $ [F] ([Meetup](https://help.meetup.com/hc/en-us/articles/28677808413197)); Spond 2,99 % + Fixbetrag in Norwegen [F] ([Spond](https://help.spond.com/en/articles/58192-transaction-costs-for-payments-made-in-spond-club))) |
-
-**Regel [E]:** Pakete für Anbieter verkaufen Werkzeuge, **niemals** Sichtbarkeit.
-
-## 5. Kosten
-
-Alle Werte sind Schätzungen **[A]** für die Planung und werden im Pilot gemessen.
-
-### 5.1 Kosten pro Stadt (variabel)
-
-| Posten | Pilotjahr | Ab Jahr 2 (Ziel) | Treiber |
+| Zahler | Was belegt ist | Was angenommen wird | Rolle [E] |
 |---|---|---|---|
-| Community-Management | 1,0 Vollzeitstelle ≈ 60.000–70.000 € (Arbeitgeberkosten) | 0,4–0,5 Vollzeitstellen ≈ 25.000–35.000 € | Selbstpflege durch Anbieter, Importe, automatische Begleitvermittlung (P1) |
-| Offline-Formate, Druck, Material | 6.000–10.000 € | 3.000–5.000 € | Auftaktphase |
-| SMS, E-Mail, Infrastruktur anteilig | 1.000–3.000 € | 1.000–2.000 € | Anzahl Erinnerungen per SMS |
-| Reise und Sonstiges | 2.000–4.000 € | 1.000–2.000 € | |
-| **Summe pro Stadt** | **≈ 70.000–87.000 €** | **≈ 30.000–44.000 €** | |
+| **Kommunen / Kreise** | Einsamkeit ist politische Priorität des Bundes [F] ([BMFSFJ-Factsheet](https://www.bmfsfj.de/resource/blob/240424/9ecd4971c03a49960f102d161c4bab7b/20240530-factsheet-strategie-gegen-einsamkeit-data.pdf)). Kommunen setzen lokale Plattformen ein, z. B. Crossiety in 122 Gemeinden (Eigenangabe 2022) [F] ([BDO/Crossiety](https://ch-www.bdo.global/getmedia/950a794c-b47b-4313-b010-4db52b5dfbc1/BDO-Gemeindetagung-2022-%c2%a6-Referat-Joel-Singh.pdf.aspx)). Ein Kreis in NRW hat einen Rahmenvertrag für eine Dorf-App abgeschlossen und die Kosten auf die Dörfer umgelegt [F] ([kommunal.de](https://kommunal.de/index%2Ephp/dorfapp-baukasten-Kreis-Soest)). | Budget für einen betreuten Betrieb in Höhe von 20.000–40.000 € pro Jahr [H]. Vertriebszyklus 6–12 Monate [A]. Vergabe-Wertgrenzen je nach Bundesland [A, vor Angebot prüfen]. | **Primärer Zahler** |
+| **Wohnungsunternehmen** | Wohnungsunternehmen wollen Nachbarschaft fördern, manche mit eigenen Apps [F] ([vhw/DW 2018](https://www.vhw.de/fileadmin/user_upload/06_forschung/Stadtmacher/PDF/DW_Beitrag_Nachbarschaftsplattformen_2018.pdf)). **Keine** öffentlichen Preise für Nachbarschafts-Apps gefunden. Zum Vergleich der Größenordnung (andere Kategorie): Hausverwaltungssoftware z. B. 1 € je Verwaltungseinheit und Monat [F, Sekundärquelle] ([drweb.de](https://www.drweb.de/hausverwaltungssoftware-vergleich/)). | Zahlungsbereitschaft 2–5 € pro Wohneinheit und Jahr [H] | **Zweiter Zahler**; Fallback als Hauptzahler auf Quartiersebene |
+| Wohlfahrtsverbände | — | eigene Mittel knapp [A] | Partner und Anbieter, gemeinsame Förderanträge, **nicht** als Zahler einplanen |
+| Bildungsträger (VHS) | — | geringe Budgets [A] | Anbieter; kleine Pakete erst ab P1 |
+| Größere/gewerbliche Anbieter | Gebührenmodelle anderer Plattformen: Meetup 7,5 % + 0,50 $ [F] ([Meetup](https://help.meetup.com/hc/en-us/articles/28677808413197)); Spond 2,99 % + Fixbetrag (Norwegen) [F] ([Spond](https://help.spond.com/en/articles/58192-transaction-costs-for-payments-made-in-spond-club)) | — | P2 (Buchungsgebühr), nie Ranking |
+| Krankenkassen, Arbeitgeber | TK veröffentlicht einen Einsamkeitsreport [F] ([TK](https://tk.de/resource/blob/2186830/73239d0d1b389491c47f1bf7960ed254/2024-tk-einsamkeitsreport-data.pdf)) | Wirkungsnachweis aus mehreren Städten nötig [A] | P2 |
+| Fördermittel | ESF-Plus „Zusammenhalt stärken“: nur Kommunen als Antragsteller, Zielgruppe u. a. 28–59 Jahre, Bewerbung bis Ende 2026 [F] ([BMBFSFJ](https://www.bmbfsfj.bund.de/bmbfsfj/aktuelles/alle-meldungen/drei-millionen-euro-fuer-kommunen-gegen-einsamkeit-243616)) | — | **Nicht als Basis.** Opportunistisch über Partnerkommunen |
 
-### 5.2 Zentrale Kosten (fix)
+## 4. Preis-Hypothesen [H]
 
-| Posten | Annahme |
-|---|---|
-| Produkt, Entwicklung, Design (3–4 Vollzeitstellen) | 280.000–380.000 € pro Jahr |
-| Recht, Datenschutz, Versicherung, Buchhaltung | 25.000–40.000 € pro Jahr |
-| Vertrieb (Kommunen, Wohnungswirtschaft) | anfangs Gründungsteam; ab Jahr 2: 1 Vollzeitstelle ≈ 70.000–90.000 € |
-| **Summe** | **≈ 375.000–510.000 € pro Jahr** ab Jahr 2 |
-
-## 6. Wirtschaftlichkeit pro Stadt
-
-| Szenario | Umsatz pro Stadt [H] | Kosten pro Stadt [A] | Deckungsbeitrag |
+| Paket | Inhalt | Hypothese | Prüffrage |
 |---|---|---|---|
-| Pilot (1 Kommune) | 25.000–45.000 € | 70.000–87.000 € | **−25.000 bis −62.000 €** (Investition) |
-| Jahr 2, nur Kommune | 20.000–40.000 € | 30.000–44.000 € | ≈ −24.000 bis +10.000 € |
-| Jahr 2, Kommune + Wohnungsunternehmen | 30.000–60.000 € | 30.000–44.000 € | **≈ 0 bis +30.000 €** |
+| Kommune: Pilot (12 Monate) | Aufbau, Betrieb, Abschlussbericht | 25.000–45.000 € | Gibt es eine Kostenstelle, und reicht der Direktauftrag? |
+| Kommune: Regelbetrieb | Betrieb + Plattform + Quartalsberichte | 0,15–0,40 € pro Einwohner und Jahr, mindestens 20.000 € | Pauschal oder pro Einwohner? |
+| Kreis / Region | Mehrere Gemeinden, ein Team | Einzelangebot; Ziel ≥ 60.000 € pro Kreis | Ist das Kreismodell skalierbarer? (§6, S5) |
+| Wohnungsunternehmen: Quartierspaket | SENCON im Quartier + Aktivitäten in Gemeinschaftsräumen + Willkommensformat für neue Mieter + Bericht | 2–5 € pro Wohneinheit und Jahr, mindestens 8.000 € | Welches Budget (Sozialmanagement, Marketing)? |
+| Anbieter Pro (P1/P2) | Mehrere Benutzer, Import, Berichte | 300–1.500 € pro Jahr | Nur Werkzeuge, nie Sichtbarkeit |
 
-**Kritische Konsequenzen [E]:**
-1. **Eine Stadt trägt sich nur mit zwei Zahlern** (Kommune + Wohnungswirtschaft) **und** mit halbiertem Aufwand für das Community-Management. Beides ist ab dem Pilot gezielt zu messen und anzustreben.
-2. Bei einem Deckungsbeitrag von ≈ 25.000 € pro Stadt braucht SENCON **≈ 15–20 Städte**, um die zentralen Kosten zu tragen. Das ist ein Plan für 3–4 Jahre und erfordert eine Finanzierung (Business Angels, Impact-Investoren) für die Aufbauphase.
-3. **Der Hebel Nummer 1** ist der Aufwand für das Community-Management pro Stadt, nicht die Technik. Jede P1-Funktion wird daran gemessen, ob sie diesen Aufwand senkt (Importe, automatische Begleitvermittlung, Lotsen).
-4. Alternative, falls Kommunen nicht zahlen: **Wohnungswirtschaft als Hauptzahler auf Quartiersebene** (kleinere Einheiten, schnellere Entscheidungen [A]). Das ist als Fallback in den Vertriebsgesprächen mitzutesten.
+## 5. Kosten (transparentes Beispielmodell)
+
+### 5.1 Annahmen
+
+| # | Annahme | Wert | Grundlage |
+|---|---|---|---|
+| K1 | Arbeitgeberkosten Community-Management (1 Vollzeitstelle) | **62.000 €/Jahr** | Referenz: TVöD VKA E 9b Stufe 3 (2025): 4.089,07 €/Monat [F, Sekundärquelle, Tarifstand inzwischen überholt] ([oeffentlichen-dienst.de](https://oeffentlichen-dienst.de/entgelttabelle/vka/a/4297-vka-2025.html)) × 12 ≈ 49.100 € + Arbeitgeberanteile und Sonderzahlung ≈ +25 % [A] |
+| K2 | Arbeitgeberkosten Produkt/Entwicklung/Vertrieb pro Vollzeitstelle | 85.000 €/Jahr | [A], keine Quelle; stark marktabhängig |
+| K3 | SMS-Preis | 0,075 € netto | seven.io laut Vergleichsportal [F, Sekundärquelle] ([hackceleration](https://hackceleration.com/de/labs/funktion/sms-gateway-api)) |
+| K4 | SMS pro Stadt und Jahr | ≈ 4.000 (Codes, Erinnerungen, Absagen, Nachbereitung) → ≈ 300 € | [A] |
+| K5 | Infrastruktur zentral (EU-Hosting, E-Mail-Versand, Monitoring, Backups) | 3.000–8.000 €/Jahr bei Pilot- bis 20-Städte-Größe | [A] |
+| K6 | Material, Druck, Offline-Treffen pro Stadt | Jahr 1: 8.000 € · danach 3.000 € | [A] |
+| K7 | Reise pro Stadt | Jahr 1: 2.000 € · danach 1.000 € | [A] |
+| K8 | Recht, Datenschutz, Versicherung, Buchhaltung | 30.000 €/Jahr + einmalig 15.000 € vor dem Start | [A] |
+| K9 | Betreuungsaufwand pro Stadt | Pilot 1,0 VZÄ · Regelbetrieb 0,5 VZÄ · Ziel 0,3 VZÄ | [H]; der wichtigste unbekannte Wert, siehe [MVP_SCOPE §5.8](MVP_SCOPE.md#58-der-betreuungsaufwand-bleibt-vertretbar) |
+
+**Fazit zu den technischen Betriebskosten [A]:** SMS, Hosting und E-Mail kosten zusammen weniger als 1 % der Kosten pro Stadt. Die Wirtschaftlichkeit wird **ausschließlich** durch Personal bestimmt.
+
+### 5.2 Kosten pro Stadt
+
+| Posten | Aufbaujahr (1,0 VZÄ) | Regelbetrieb (0,5 VZÄ) | Ziel (0,3 VZÄ) |
+|---|---|---|---|
+| Community-Management | 62.000 € | 31.000 € | 18.600 € |
+| Material/Offline | 8.000 € | 3.000 € | 3.000 € |
+| Reise | 2.000 € | 1.000 € | 1.000 € |
+| SMS | 300 € | 300 € | 300 € |
+| **Summe** | **≈ 72.300 €** | **≈ 35.300 €** | **≈ 22.900 €** |
+
+### 5.3 Zentrale Kosten (ab Jahr 2, Regelbetrieb)
+
+| Posten | Wert |
+|---|---|
+| Produkt, Entwicklung, Design: 3 VZÄ × 85.000 € | 255.000 € |
+| Vertrieb Kommunen/Wohnungswirtschaft: 1 VZÄ | 85.000 € |
+| Recht, Datenschutz, Versicherung, Buchhaltung | 30.000 € |
+| Infrastruktur | 8.000 € |
+| Sonstiges (Werkzeuge, Reisen, Büro) | 20.000 € |
+| **Summe** | **≈ 398.000 €** |
+
+## 6. Wirtschaftlichkeit und Skalierung
+
+Formel: **Benötigte Städte = zentrale Kosten ÷ (Umsatz pro Stadt − Kosten pro Stadt).**
+
+| Szenario | Umsatz pro Stadt [H] | Kosten pro Stadt [A] | Deckungsbeitrag | Städte bis zur Deckung von 398.000 € |
+|---|---|---|---|---|
+| S1: nur Kommune, 0,5 VZÄ | 30.000 € | 35.300 € | −5.300 € | **nie** |
+| S2: Kommune + Wohnungsunternehmen, 0,5 VZÄ | 40.000 € | 35.300 € | 4.700 € | ≈ 85 |
+| S3: zwei Zahler, 0,3 VZÄ | 40.000 € | 22.900 € | 17.100 € | ≈ 23 |
+| **S4: zwei Zahler (obere Spanne), 0,3 VZÄ** | **50.000 €** | **22.900 €** | **27.100 €** | **≈ 15** |
+| S5: Kreismodell (5 Gemeinden, 1 VZÄ, 1 Kreisvertrag + 2 Wohnungsunternehmen) | 90.000 € | ≈ 72.300 € + 5.000 € Material | ≈ 12.700 € | ≈ 31 Kreise |
+
+**Bewertung [E]:**
+1. **15–20 Städte reichen nur in Szenario S4** (Umsatz ≥ 50.000 € pro Stadt bei ≤ 0,3 VZÄ). Das ist die **minimale Erfolgsbedingung** des Geschäftsmodells, nicht der erwartete Fall.
+2. Das Kreismodell (S5) senkt den Vertriebsaufwand, trägt aber nur bei deutlich höheren Kreispreisen. Es ist im Vertrieb mitzutesten und wird nicht als Basis geplant.
+3. Der Pilot muss deshalb **zwei** Zahlen liefern: Betreuungsstunden pro Woche bei definierter Größe (MVP_SCOPE §5.8) und die tatsächliche Zahlungsbereitschaft von zwei Zahlertypen.
+4. **Hebel, um 0,3 VZÄ zu erreichen:** Selbstpflege der Anbieter, 1-Klick-Bestätigungen, Importe (P1), Partnerinstitutionen übernehmen Telefon- und Offline-Aufgaben, kein Feature mit Moderationslast.
+
+### Finanzierungsbedarf (grobe Schätzung [A])
+
+| Phase | Annahmen | Ergebnis |
+|---|---|---|
+| Jahr 1 (Pilot) | Zentral: 2 Entwickler, 0,5 Design, Produkt aus dem Gründungsteam (unbezahlt angenommen) ≈ 215.000 € + Recht 45.000 € + Pilotstadt −72.300 € + Umsatz 25.000 € | **≈ −307.000 €** |
+| Jahr 2 | 4 Städte: 1 im Regelbetrieb (40.000 € Umsatz / 35.300 € Kosten), 3 im Aufbau (je 30.000 € / 72.300 €), zentral 398.000 € | **≈ −520.000 €** |
+| Bis zur Profitabilität (S4, ≈ 15 Städte, frühestens Jahr 4) | — | kumuliert **≈ 1,2–2 Mio. €** |
+
+Diese Zahlen sind Größenordnungen für die Finanzierungsplanung, keine Prognose.
 
 ## 7. Vertrieb im Pilot
 
 | Schritt | Ziel |
 |---|---|
-| 10–15 Gespräche mit Kommunen (Seniorenbeauftragte, Sozialdezernat, Quartiersmanagement) in 3–4 Städten | 1 Pilotstadt mit Absichtserklärung |
-| 5–8 Gespräche mit Wohnungsunternehmen in der Pilotstadt | 1 zweiter Partner bzw. Absichtserklärung |
-| Unterlage: 2 Seiten Nutzen + Kennzahlen, die wir berichten + Datenschutz | Keine Präsentation ohne vorher vereinbarte Erfolgskriterien |
+| 10–15 Gespräche mit Kommunen und Kreisen (Seniorenplanung, Soziales, Quartier) | 1 Pilotstadt mit **finanzieller Beteiligung** (Hypothese 25.000–45.000 €) oder klarer Gegenleistung + Absichtserklärung für den Regelbetrieb |
+| 5–8 Gespräche mit Wohnungsunternehmen in der Pilotstadt | 1 zweiter Partner (Absichtserklärung) |
+| In jedem Gespräch erfassen | Budgetquelle, Betrag, Entscheidungsweg, Vergabeform, gewünschte Nachweise |
 
-**Zahlungsbereitschaft als Test [E]:** Ein Pilot **ohne** finanzielle Beteiligung des Partners ist nur akzeptabel, wenn der Partner messbare Gegenleistungen erbringt (Räume, Kommunikationskanäle, Zugang zu Anbietern) **und** eine Absichtserklärung für den Regelbetrieb bei Erreichen der Ziele unterschreibt.
+**Abbruchsignal [E]:** Bei ≥ 10 qualifizierten Gesprächen mit Kommunen **und** Wohnungsunternehmen ohne eine einzige Zusage mit Betrag wird das Geschäftsmodell vor dem Ausbau grundsätzlich neu bewertet.

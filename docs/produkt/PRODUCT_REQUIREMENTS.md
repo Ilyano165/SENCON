@@ -1,9 +1,17 @@
 # SENCON: Produktanforderungen (PRD)
 
-**Stand:** 7. Dezember 2026 · **Gilt für:** Pilot (P0) und unmittelbar folgende Ausbaustufe (P1)
+**Stand:** 7. Dezember 2026 · **Version 2** (nach der zweiten Produktprüfung) · **Gilt für:** Pilot (P0) und Folgestufe (P1)
 Kennzeichnung: **[F]** Fakt · **[A]** Annahme · **[H]** Hypothese · **[E]** Entscheidung
-Prioritäten: **P0** = für den Pilotbetrieb zwingend · **P1** = nach ersten erfolgreichen Tests · **P2** = langfristig. Die Begründungen stehen in [FEATURE_PRIORITIES](FEATURE_PRIORITIES.md).
-Sicherheitsanforderungen (`SAF-…`) stehen in [SAFETY_AND_TRUST](SAFETY_AND_TRUST.md), Abläufe (`UF-…`) in [USER_FLOWS](USER_FLOWS.md).
+Prioritäten: **P0** = für den ersten Pilot zwingend · **P1** = sinnvoll, wird nach messbarem Auslöser gebaut · **P2** = erst nach erfolgreichem Pilot. Begründungen: [FEATURE_PRIORITIES](FEATURE_PRIORITIES.md). Entscheidungslog: [PRODUCT_DECISIONS](PRODUCT_DECISIONS.md).
+Sicherheitsanforderungen (`SAF-…`): [SAFETY_AND_TRUST](SAFETY_AND_TRUST.md) · Abläufe (`UF-…`): [USER_FLOWS](USER_FLOWS.md)
+
+**Wesentliche Änderungen gegenüber Version 1** (Begründungen in PRODUCT_DECISIONS):
+- Im Pilot sind **nur Aktivitäten mit „Neue willkommen“-Zusage** gelistet (D-05).
+- Die Sichtbarkeit von Teilnehmenden, das Doppelte Ja, Fotos und Kurzvorstellungen von Personen sind auf **P1** verschoben (D-09, D-10).
+- Die Begleitung „gemeinsam mit anderen Neuen“ ist auf **P1** verschoben (D-07).
+- Private Gastgeber sind auf **P2** verschoben (D-13).
+- Neu im P0: Abholbestätigung durch den Anbieter am Vortag, eine Vertretung für die Ansprechperson, der Ablauf „Niemand am Treffpunkt“, die Bestätigung des Erscheinens durch den Anbieter, eine Wiederkehr-Abfrage nach 21 Tagen und die telefonische Anmeldung über das Team.
+- Vereinfacht wurden: Warteliste, Filter (3 Hauptfilter + „Mehr“), keine Serienanmeldung, kein Web-Push.
 
 ---
 
@@ -13,42 +21,46 @@ Sicherheitsanforderungen (`SAF-…`) stehen in [SAFETY_AND_TRUST](SAFETY_AND_TRU
 |---|---|
 | **Person** | Registrierte Privatnutzerin oder registrierter Privatnutzer ab 18 Jahren |
 | **Gast** | Nicht angemeldete Besucherin oder nicht angemeldeter Besucher. Kann alles ansehen, aber sich nicht anmelden. |
-| **Anbieter** | Verifizierte Organisation oder Person, die Aktivitäten veröffentlicht. Typen: `Verein`, `Institution` (Kommune, VHS, Bibliothek, Wohlfahrtsverband, Kirchengemeinde, Stadtteilzentrum), `Initiative` (informelle Gruppe), `Gastgeber` (verifizierte Privatperson), `Gewerblich` (ab P1) |
+| **Anbieter** | Verifizierte Organisation, die Aktivitäten veröffentlicht. Typen im Pilot: `Verein`, `Institution` (Kommune, VHS, Bibliothek, Wohlfahrtsverband, Kirchengemeinde, Stadtteilzentrum), `Initiative` (informelle Gruppe **mit Referenzpartner**). Später: `Gewerblich` (P1), `Gastgeber` (Privatperson, P2). |
+| **Verantwortliche Person** | Die vom Anbieter benannte Person (Vor- und Nachname, Telefon, E-Mail), die gegenüber SENCON für die Angaben und die Ansprechpersonen einsteht |
 | **Aktivität** | Ein Angebot mit gleichbleibendem Inhalt, zum Beispiel „Lauftreff Stadtpark“. Einmalig oder wiederkehrend. |
-| **Termin** | Ein konkretes Datum mit Uhrzeit einer Aktivität. Anmeldungen beziehen sich immer auf einen Termin. |
+| **Termin** | Ein konkretes Datum mit Uhrzeit einer Aktivität. Anmeldungen beziehen sich immer auf genau einen Termin. |
 | **Erwartungskarte** | Strukturierte Pflichtangaben dazu, was einen bei der Aktivität erwartet (§5.3) |
-| **„Neue willkommen“** (NW) | Freiwillige, verbindliche Zusage eines Anbieters pro Aktivität: benannte Ansprechperson, Antwort auf Fragen innerhalb von 48 h, Neuen-Treffpunkt bei jedem Termin. Nur NW-Aktivitäten bieten die Erstbesuch-Funktionen. |
-| **Ansprechperson** | Namentlich benannte Person beim Anbieter, die Neue begrüßt und Fragen beantwortet. Sie braucht im P0 kein eigenes Konto. |
-| **Neuen-Treffpunkt** | Ein fester Ort, 10 Minuten vor Beginn, an dem die Ansprechperson alle Erstbesucher eines Termins abholt |
-| **Begleitwunsch** | Angabe einer Person bei der Anmeldung, dass sie nicht allein hingehen möchte (§5.6) |
-| **Doppeltes Ja** | Kontaktaustausch nur, wenn beide Personen nach einem gemeinsamen Termin unabhängig voneinander „Gern wiedersehen“ wählen |
-| **Community-Team** | SENCON-Mitarbeitende in der Pilotstadt (Anbieterpflege, Prüfung, Begleitvermittlung, Moderation) |
+| **„Neue willkommen“** (NW) | Verbindliche Zusage des Anbieters für jede Aktivität: Ansprechperson + Vertretung, Neuen-Treffpunkt bei jedem Termin, Antwort auf Fragen innerhalb von 48 h, Abholbestätigung am Vortag. **Im Pilot Voraussetzung für jede Aktivität.** |
+| **Ansprechperson** | Vom Anbieter benannte Person, die Neue am Treffpunkt abholt und Fragen beantwortet. Öffentlich sichtbar sind Vorname, Rolle und Foto. Dem Team sind voller Name und Telefon bekannt. Sie braucht im P0 kein eigenes Konto. |
+| **Vertretung** | Zweite benannte Ansprechperson, die einspringt, wenn die erste verhindert ist |
+| **Neuen-Treffpunkt** | Fester, öffentlicher Ort, an dem die Ansprechperson alle Erstbesucher 10 Minuten vor Beginn abholt |
+| **Erstbesuch** | Anmeldung einer Person zu einer Aktivität, bei der sie nach eigener Angabe noch nie war |
+| **Abholbestätigung** | 1-Klick-Bestätigung des Anbieters am Vortag, wer die angemeldeten Neuen abholt |
+| **Bestätigte Teilnahme** | Teilnahme, die durch die Person („war da“), durch den Anbieter (Erscheinensbestätigung) **oder** durch die Wiederkehr-Abfrage nach 21 Tagen belegt ist |
+| **Community-Team** | SENCON-Mitarbeitende in der Pilotstadt (Anbieterpflege, Prüfung, Telefon, Moderation) |
 | **Team-Konsole** | Internes Werkzeug des Community-Teams |
 
 ## 2. Zielgruppen und Priorisierung
 
 | Prio | Zielgruppe | Bedürfnis | Was das Produkt dafür leisten muss | Belege und Status |
 |---|---|---|---|---|
-| **1a** | **Übergang in den Ruhestand** (Kern 58–72) | Neue Struktur, neue Kontakte, Neues ausprobieren | Wochenübersicht, Einstieg über die Lebenssituation, Erstbesuch | Kontakte aus dem Beruf nehmen im Ruhestand ab [F] ([Apotheken Umschau / Uni Vechta](https://www.apotheken-umschau.de/gesund-bleiben/rente-warum-nachbarn-im-alter-wichtiger-werden-1252613.html)); Bedarf an SENCON [H] |
-| **1b** | **Neu Zugezogene** (55–75) | Anschluss vor Ort, Orientierung | Entdecken ohne Vorwissen, Erstbesuch, „Was gibt es hier?“ | [H] |
-| **1c** | **Anbieter mit NW-Zusage** (Vereine, Initiativen, VHS, Kommune) | Neue Mitglieder und Teilnehmende, wenig Aufwand | Pflege in unter 10 Minuten, Übernahme der Pflege durch das Team, Teilnehmerliste | Vereine: rund 616.000 e. V. [F] ([Statista/ZiviZ](https://de.statista.com/themen/11714/zivilgesellschaft-in-deutschland)); Nachwuchsbedarf [H] |
-| **2** | **Kommunen, Wohnungsunternehmen** | Teilhabe, Quartiersleben, Nachweisbarkeit | Pilotbetrieb, Auswertungen, Partnersichtbarkeit (ohne Werbung) | Zahlungsbereitschaft [H], siehe [BUSINESS_MODEL](BUSINESS_MODEL.md) |
-| 3 | Allgemein Kontaktsuchende | Gesellschaft | Werden durch 1a/1b mit abgedeckt | — |
-| 3 | Wohlfahrtsverbände, Bildungsträger | Reichweite für eigene Angebote | Als Anbieter vom Typ `Institution` | — |
-| 3 | Gewerbliche Anbieter | Kunden | Erst ab P1, mit Regeln (§6.5) | — |
+| **1a** | **Übergang in den Ruhestand** (Kern 58–72) | Neue Struktur, neue Kontakte, Neues ausprobieren | Wochenübersicht, Erstbesuch | Kontakte aus dem Beruf nehmen im Ruhestand ab [F] ([Apotheken Umschau / Uni Vechta](https://www.apotheken-umschau.de/gesund-bleiben/rente-warum-nachbarn-im-alter-wichtiger-werden-1252613.html)); Bedarf an SENCON [H] |
+| **1b** | **Neu Zugezogene** (55–75) | Anschluss vor Ort, Orientierung | Entdecken ohne Vorwissen, Erstbesuch | [H] |
+| **1c** | **Anbieter mit NW-Zusage** (Vereine, Initiativen, VHS, kommunale Einrichtungen) | Neue Mitglieder, wenig Aufwand | Pflege in unter 10 Minuten, Pflege durch das Team, druckbare Liste | rund 616.000 e. V. [F] ([Statista/ZiviZ](https://de.statista.com/themen/11714/zivilgesellschaft-in-deutschland)); Bedarf an Nachwuchs [H] |
+| **2** | **Kommunen, Kreise, Wohnungsunternehmen** | Teilhabe, Quartiersleben, Nachweis | Pilotbetrieb, aggregierte Berichte | Zahlungsbereitschaft [H], siehe [BUSINESS_MODEL](BUSINESS_MODEL.md) |
+| 3 | Allgemein Kontaktsuchende, Wohlfahrtsverbände, Bildungsträger | — | Werden mitbedient (als Personen bzw. Anbieter vom Typ `Institution`) | — |
+| — | Gewerbliche Anbieter, private Gastgeber | — | Nicht im Pilot | D-13 |
 
-**Ausdrücklich nicht** im Pilot gezielt gestaltet: hochaltrige, pflegebedürftige oder kaum digital erreichbare Menschen. Sie können über Angehörige und den Telefonkanal (P1) erreicht werden, aber das Produkt ist nicht für sie optimiert **[E]**. Grund: Sie brauchen andere Zugänge, und das Risiko für Schutzbedürftige ist höher.
+**Unterschiedliche digitale Fähigkeiten [E]:** Das Produkt muss vollständig nutzbar sein für Personen, die WhatsApp und E-Mail bedienen können, aber keine Apps installieren oder Profile pflegen wollen. Alle wiederkehrenden Handlungen (bestätigen, abmelden, wieder anmelden, Feedback) funktionieren **mit einem Tipp aus einer E-Mail oder SMS**. Wer gar nicht digital kann, wird im Pilot **telefonisch über das Team** angemeldet (OPS-10). Hochaltrige und pflegebedürftige Menschen sind nicht die Zielgruppe des Pilots.
 
 ## 3. Plattform und Kanäle [E]
 
 | ID | Anforderung | Prio |
 |---|---|---|
-| PLT-01 | **Responsive Web-App** (Mobil zuerst, auch am Desktop nutzbar), installierbar als PWA. **Keine nativen Apps im P0.** | P0 |
-| PLT-02 | Alles lässt sich ohne Installation nutzen. Jede Aktivität und jeder Termin hat eine teilbare URL mit Vorschau (Open Graph), damit sie per WhatsApp und E-Mail verbreitet werden kann. | P0 |
-| PLT-03 | Benachrichtigungskanäle: **E-Mail** (Standard), **SMS** (optional, für Erinnerungen und kurzfristige Absagen), **Web-Push** (optional) | P0 |
-| PLT-04 | Native Apps (iOS/Android) | P1 |
+| PLT-01 | Responsive Web-App (Mobil zuerst, auch am Desktop nutzbar). **Keine nativen Apps, keine Installation nötig.** | P0 |
+| PLT-02 | Jede Aktivität und jeder Termin hat eine teilbare URL mit Vorschau (Open Graph) für WhatsApp und E-Mail. | P0 |
+| PLT-03 | Benachrichtigungskanäle: **E-Mail** (Standard) und **SMS** (bei Registrierung per Mobilnummer oder auf Wunsch für Erinnerungen und kurzfristige Absagen) | P0 |
+| PLT-04 | Seite „So funktioniert SENCON“ (eine Seite, 5 Schritte mit Bildern) und Team-Telefon mit Sprechzeiten im Fuß jeder Seite | P0 |
+| PLT-05 | Web-Push, Installierbarkeit als PWA | P1 |
+| PLT-06 | Native Apps (iOS/Android) | P1 |
 
-**Begründung:** Eine Web-App ist am schnellsten gebaut, braucht keine Store-Freigabe, Links verbreiten sich über WhatsApp, und Anbieter pflegen ihre Daten oft am Laptop **[A]**. Nachteil: Web-Push funktioniert auf iOS nur, wenn die Web-App auf dem Home-Bildschirm installiert ist **[F]** ([WebKit](https://webkit.org/blog/13878/web-push-for-web-apps-on-ios-and-ipados/)). Deshalb sind E-Mail und SMS die verlässlichen Kanäle für Erinnerungen.
+Begründung für den Verzicht auf Web-Push: Auf iOS funktioniert Web-Push nur, wenn die Web-App auf dem Home-Bildschirm installiert ist [F] ([WebKit](https://webkit.org/blog/13878/web-push-for-web-apps-on-ios-and-ipados/)). Für den Pilot ist das unzuverlässig und erklärungsbedürftig.
 
 ## 4. Konto und Profil
 
@@ -56,46 +68,42 @@ Sicherheitsanforderungen (`SAF-…`) stehen in [SAFETY_AND_TRUST](SAFETY_AND_TRU
 
 | ID | Anforderung | Prio |
 |---|---|---|
-| ACC-01 | Gäste können alle Aktivitäten ansehen, suchen und filtern, ohne ein Konto anzulegen. | P0 |
-| ACC-02 | Ein Konto wird erst beim ersten „Ich komme“ angelegt, nicht vorher. | P0 |
-| ACC-03 | Pflichtangaben: **Vorname** (Anzeigename), **E-Mail-Adresse oder Mobilnummer**, **Postleitzahl oder Stadtteil**. Sonst nichts. | P0 |
-| ACC-04 | Anmeldung ohne Passwort über einen **6-stelligen Einmalcode** per E-Mail oder SMS. Der Code ist 10 Minuten gültig, höchstens 5 Versuche. | P0 |
-| ACC-05 | Sitzung auf dem eigenen Gerät bleibt 90 Tage angemeldet. „Überall abmelden“ ist möglich. | P0 |
-| ACC-06 | Passkeys als zusätzliche Anmeldemethode | P1 |
-| ACC-07 | Bestätigung „Ich bin mindestens 18 Jahre alt“ (Checkbox) und Zustimmung zu Nutzungsbedingungen und Gemeinschaftsregeln (kurz, in einfacher Sprache) | P0 |
+| ACC-01 | Gäste können alles ansehen, suchen und filtern, ohne ein Konto anzulegen. | P0 |
+| ACC-02 | Ein Konto entsteht erst beim ersten „Ich komme“. | P0 |
+| ACC-03 | Pflichtangaben: **Vorname**, **E-Mail-Adresse oder deutsche Mobilnummer**, **PLZ oder Stadtteil**. Sonst nichts. | P0 |
+| ACC-04 | Passwortloser Login per **6-stelligem Einmalcode** (E-Mail oder SMS); 10 Min. gültig; max. 5 Versuche. | P0 |
+| ACC-05 | Sitzung bleibt 90 Tage auf dem Gerät angemeldet; „Überall abmelden“. Links in E-Mails und SMS (Bestätigen, Abmelden, Feedback) funktionieren **ohne Login**: personengebunden, nur für diese eine Aktion, mit Ablaufdatum (SAF-08). | P0 |
+| ACC-06 | Bestätigung „mindestens 18 Jahre“ + Zustimmung zu Nutzungsbedingungen und Gemeinschaftsregeln (einfache Sprache) | P0 |
+| ACC-07 | Passkeys | P1 |
 
 **Akzeptanzkriterien:**
-- Von „Ich komme“ bis zur bestätigten Anmeldung (ohne die optionalen Funktionen Sichtbarkeit und Begleitwunsch B/C, die eine einmalige Nummernbestätigung brauchen können) braucht eine neue Person **höchstens 4 Bildschirme** und **unter 2 Minuten** (im Usability-Test gemessen; Ziel: 80 % der Testpersonen) **[H]**.
-- Ein Konto ist nur mit den Pflichtfeldern aus ACC-03 vollständig. Es gibt keinen Zwang, ein Foto, Interessen oder eine Vorstellung anzugeben.
-- Ohne Konto ist keine Funktion außer Suchen und Ansehen erreichbar. Der Wechsel von Ansehen zu Anmelden verliert den Kontext nicht (die Person landet nach dem Login wieder beim Termin).
+- Von „Ich komme“ bis zur bestätigten Anmeldung braucht eine neue Person höchstens **4 Bildschirme** (Kontakt, Code, Name/Ort, Bestätigen).
+- Ohne Konto ist nichts außer Ansehen, Suchen und „So funktioniert’s“ erreichbar. Nach dem Login landet die Person wieder beim gewählten Termin.
+- Die Testkriterien für Erfolgsquote und Dauer stehen in [MVP_SCOPE §5](MVP_SCOPE.md#5-testkriterien).
 
 ### 4.2 Profil
 
-Entscheidung: Das Profil ist **kein Selbstdarstellungsraum**, sondern bietet die minimale Information, damit sich Menschen beim Treffen wiedererkennen und Empfehlungen funktionieren **[E]**.
+Das Profil ist **kein Selbstdarstellungsraum**. Im P0 dient es nur Erreichbarkeit, Entfernung und Empfehlungen **[E]**.
 
 | ID | Feld | Pflicht? | Sichtbar für | Prio |
 |---|---|---|---|---|
-| PRO-01 | Vorname | ja | Ansprechperson des Anbieters; andere Teilnehmende nur bei Freigabe (SOC-01) | P0 |
-| PRO-02 | Ort (PLZ/Stadtteil) | ja | niemand (nur für Entfernungen) | P0 |
-| PRO-03 | Interessen (aus festem Katalog, §7.2) | nein | niemand (nur für Empfehlungen) | P0 |
-| PRO-04 | Zeitvorlieben (vormittags, nachmittags, abends, Wochenende) | nein | niemand | P0 |
-| PRO-05 | Lebenssituation („gerade im Ruhestand“, „neu hier“, „möchte Neues ausprobieren“) | nein | niemand (nur für Einstieg und Empfehlungen) | P0 |
-| PRO-06 | Foto | nein | nur andere Teilnehmende desselben Termins **und** nur bei Freigabe | P0 |
-| PRO-07 | Kurzvorstellung (max. 140 Zeichen) | nein | wie PRO-06 | P0 |
-| PRO-08 | Persönliche Mobilitäts- und Zugänglichkeitsfilter (z. B. „nur stufenlos“) | nein | niemand | P0 |
-| PRO-09 | Nachname, Geburtsdatum, Alter, Geschlecht | **wird nicht erhoben** | — | — |
+| PRO-01 | Vorname | ja | Anbieter (Teilnehmerliste), Team | P0 |
+| PRO-02 | PLZ / Stadtteil | ja | niemand (nur Entfernung); Team | P0 |
+| PRO-03 | Interessen (Katalog §7.2) | nein | niemand (nur Empfehlungen) | P0 |
+| PRO-04 | Zeitvorlieben | nein | niemand | P0 |
+| PRO-05 | Zugänglichkeitsvorlieben (stufenlos, Sitzmöglichkeit, ÖPNV) als harter Filter | nein | niemand | P0 |
+| PRO-06 | Lebenssituation („gerade im Ruhestand“, „neu hier“) | nein | niemand | P1 (mit REC-05) |
+| PRO-07 | Foto, Kurzvorstellung | nein | nur Mit-Angemeldete bei Freigabe | P1 (mit SOC-01) |
+| PRO-08 | Nachname, Geburtsdatum, Alter, Geschlecht | **wird nie erhoben** | — | — |
 
-**Entscheidungen zu weiteren sozialen Funktionen:**
+**Weitere soziale Funktionen:**
 
 | Funktion | Entscheidung | Grund |
 |---|---|---|
-| Teilnahmehistorie | **P0, nur für die Person selbst sichtbar** („Meine Termine“: kommend und vergangen) | Grundlage für Wiederkehr und Empfehlungen; öffentlich hätte sie keinen Nutzen, aber ein Risiko |
-| Favoriten („Merken“) | **P0** | Geringer Aufwand, hilft der zögernden Person, die noch nicht zusagen will |
-| Kontaktmöglichkeiten | **Nur über Doppeltes Ja** (SOC-04), keine freien Nachrichten | Schutz vor Betrug und Belästigung; die Moderationslast bleibt beherrschbar |
-| „Gemeinsame Aktivitäten“ | **P1:** „Mit X warst du bei …“ nur für Kontakte mit Doppeltem Ja | Ohne bestätigten Kontakt wäre das eine Überwachungsfunktion |
-| Öffentliche Bewertungen (Sterne) | **Nie** | Ehrenamtliche Gruppen werden durch Sterne beschädigt; erfundene Bewertungen; kein Mehrwert gegenüber der Erwartungskarte |
-| Erfahrungsberichte | **P1:** kurzes, vom Anbieter freigegebenes Zitat „Das sagen Neue“; **P0:** privates Feedback (FUP-03) | Sozialer Beweis ohne Pranger |
-| Follower, Likes, Feed, Profilbesucher | **Nie** | Kein Beitrag zu Teilnahmen |
+| Teilnahmehistorie („Meine Termine“: kommend, vergangen) | **P0, nur für die Person selbst** | Grundlage für „Wieder dabei“ |
+| Merken | **P0** | Geringer Aufwand; für Zögernde |
+| Sichtbarkeit anderer Teilnehmender, Doppeltes Ja | **P1** | Nutzen nicht belegt; Risiko des Ausforschens; erfordert Telefonverifizierung, Blockieren und Moderation. Bedarf wird im P0 per Frage gemessen (FUP-04). |
+| Öffentliche Bewertungen, Follower, Likes, Feed | **Nie** | Siehe [FEATURE_PRIORITIES](FEATURE_PRIORITIES.md#nie) |
 
 ## 5. Kernfunktionen für Personen
 
@@ -103,294 +111,266 @@ Entscheidung: Das Profil ist **kein Selbstdarstellungsraum**, sondern bietet die
 
 | ID | Anforderung | Prio |
 |---|---|---|
-| DIS-01 | Startseite „**Diese Woche in deiner Nähe**“: Termine der nächsten 7 Tage, sortiert nach Passung (§7.3), in Abschnitten: *Heute & morgen*, *Besonders gut für Neue*, *Jede Woche wieder*. | P0 |
-| DIS-02 | Filter als sichtbare Auswahlchips, nicht in einem versteckten Menü: **Wann** (heute, morgen, Wochenende, diese Woche, nächste Woche; vormittags, nachmittags, abends) · **Entfernung** (1, 3, 5, 10, 25 km) · **Interesse** (Katalog §7.2) · **Kosten** (kostenlos, bis 10 €, alle) · **Zugänglichkeit** (stufenlos, Sitzmöglichkeit, ÖPNV unter 300 m, WC vorhanden) · **Anstrengung** (leicht, mittel, anspruchsvoll) · **Gruppengröße** (klein bis 8, mittel 9–20, groß ab 21) · **Art** (einmalig, regelmäßig) · **„Neue willkommen“** | P0 |
-| DIS-03 | Freitextsuche über Titel, Beschreibung, Anbieter und Ort; tolerant gegenüber Tippfehlern | P0 |
-| DIS-04 | Listenansicht mit Karten-Kacheln: Titel, nächster Termin (Wochentag, Datum, Uhrzeit), Entfernung, Kosten, Symbol für Anstrengung, NW-Kennzeichen, Hinweis „x Neue angemeldet“ | P0 |
-| DIS-05 | Kartenansicht | P1 |
-| DIS-06 | Leere Ergebnisse nennen immer den Grund und eine Lösung („Keine Termine im Umkreis von 3 km. Auf 10 km erweitern?“) | P0 |
-| DIS-07 | Gespeicherte Filter („Meine Suche“) als Grundlage der Wochenübersicht | P1 |
+| DIS-01 | Startseite „**Diese Woche in Ihrer Nähe**“: Termine der nächsten 7 Tage nach Passung (§7.3), Abschnitte *Heute & morgen* und *Jede Woche wieder*. | P0 |
+| DIS-02 | **Drei Hauptfilter** immer sichtbar: **Wann** (heute, morgen, Wochenende, diese Woche, nächste Woche) · **Entfernung** (2, 5, 10, 25 km) · **Interesse** (Katalog §7.2). Unter „**Mehr Filter**“: Tageszeit, Kosten (kostenlos / bis 10 € / alle), Zugänglichkeit (stufenlos, Sitzmöglichkeit, ÖPNV < 300 m, WC), Anstrengung, Gruppengröße (bis 8 / 9–20 / ab 21), einmalig/regelmäßig. | P0 |
+| DIS-03 | Einfache Textsuche über Titel, Anbieter und Ort | P0 |
+| DIS-04 | Listen-Kachel: Titel, nächster Termin (Wochentag, Datum, Uhrzeit), Entfernung, Kosten, Anstrengung, „x Neue angemeldet“ | P0 |
+| DIS-05 | Leere Ergebnisse nennen Grund und Lösung („Auf 10 km erweitern?“). | P0 |
+| DIS-06 | Kartenansicht | P1 |
+| DIS-07 | Gespeicherte Suchen | P1 |
 
-**Akzeptanzkriterien:**
-- Die Startseite lädt auf einem Mittelklasse-Smartphone im 4G-Netz in **unter 2,5 s** (Largest Contentful Paint, Median) **[E]**.
-- Jeder Filter lässt sich mit einem Tipp setzen und lösen. Aktive Filter sind immer sichtbar, mit „Alle Filter zurücksetzen“.
-- Im Usability-Test finden 80 % der Testpersonen innerhalb von **60 Sekunden** eine Aktivität, die zu einer vorgegebenen Aufgabe passt („Etwas Kostenloses am Samstagvormittag, nicht weiter als 5 km“) **[H]**.
-- Ein Termin, der vorbei oder abgesagt ist, erscheint nie in den Ergebnissen.
+**Akzeptanzkriterien:** Startseite LCP < 2,5 s (Median, Mittelklasse-Smartphone, 4G). Aktive Filter sind immer sichtbar und mit einem Tipp lösbar. Vergangene, abgesagte oder nicht aktuell bestätigte Termine erscheinen nie in den Ergebnissen.
 
 ### 5.2 Aktivitätsseite
 
 | ID | Anforderung | Prio |
 |---|---|---|
-| ACT-01 | Oben: Titel, Anbieter (mit Verifizierungskennzeichen), **nächster Termin**, Ort mit Adresse und Link „Route“, Kosten, NW-Kennzeichen, primäre Schaltfläche **„Ich komme“** | P0 |
-| ACT-02 | **Erwartungskarte** (§5.3) direkt darunter, vor der freien Beschreibung | P0 |
-| ACT-03 | Freie Beschreibung (max. 1.500 Zeichen) | P0 |
-| ACT-04 | Fotos des Ortes bzw. der Gruppe (max. 5), mindestens ein **Foto des Treffpunkts** für NW-Aktivitäten | P0 |
-| ACT-05 | Bei wiederkehrenden Aktivitäten: Liste der nächsten 6 Termine, jeder einzeln wählbar | P0 |
-| ACT-06 | Teilnahmehinweis: „**8 über SENCON angemeldet, davon 3 zum ersten Mal**“. Zusätzlich sichtbare Teilnehmende gemäß SOC-01 (nur für Angemeldete). | P0 |
-| ACT-07 | Ansprechperson mit Vorname, Rolle und Foto (bei NW Pflicht) sowie Schaltfläche **„Frage stellen“** (NEW-04) | P0 |
-| ACT-08 | „Merken“, „Teilen“ (System-Teilen-Dialog bzw. Link kopieren), „In Kalender“ (.ics) | P0 |
-| ACT-09 | „Stand der Angaben: vom Anbieter bestätigt am TT.MM.JJJJ“ | P0 |
-| ACT-10 | „Problem melden“ (falsche Angaben, findet nicht statt, unangemessen) | P0 |
-| ACT-11 | „Das sagen Neue“ (vom Anbieter freigegebene Zitate) | P1 |
+| ACT-01 | Kopf: Titel, Anbieter mit Verifizierungskennzeichen, nächster Termin, Ort + „Route“, Kosten, **„Ich komme“** | P0 |
+| ACT-02 | Erwartungskarte (§5.3) vor der freien Beschreibung | P0 |
+| ACT-03 | Block **„Für Neue“**: Ansprechperson (Vorname, Rolle, Foto), Neuen-Treffpunkt (Text + Foto, Uhrzeit = Beginn − 10 Min.), „**Frage stellen**“ | P0 |
+| ACT-04 | Freie Beschreibung (max. 1.500 Zeichen, **keine Links**; einziger Link: verifizierte Webseite des Anbieters) | P0 |
+| ACT-05 | Fotos (max. 5) | P0 |
+| ACT-06 | Bei Serien: die nächsten 6 Termine, jeweils einzeln wählbar | P0 |
+| ACT-07 | Teilnahmehinweis: „**8 über SENCON angemeldet, davon 3 zum ersten Mal**“ (nur Zahlen) | P0 |
+| ACT-08 | Merken, Teilen, „In Kalender“ (.ics) | P0 |
+| ACT-09 | „Angaben bestätigt am TT.MM.JJJJ“ | P0 |
+| ACT-10 | „Problem melden“ (falsche Angaben, findet nicht statt, unangemessen, Verkauf/Werbung, Sonstiges) | P0 |
+| ACT-11 | „Das sagen Neue“ (freigegebene Zitate) | P1 |
 
-### 5.3 Erwartungskarte (Pflichtfelder für jede Aktivität)
+### 5.3 Erwartungskarte (Pflicht für jede Aktivität)
 
-| Feld | Werte / Format | Pflicht |
+| Feld | Format | Pflicht |
 |---|---|---|
-| Was passiert? | 1–3 Sätze, klar und konkret („Wir gehen 5 km in gemütlichem Tempo, danach Kaffee im Café X.“) | ja |
-| Ablauf | Bis zu 5 Zeilen mit Uhrzeit („10:00 Treffen am Eingang · 10:15 Start · 12:00 Einkehr“) | ja |
+| Was passiert? | 1–3 konkrete Sätze | ja |
+| Ablauf | bis zu 5 Zeilen mit Uhrzeit | ja |
 | Dauer | Minuten | ja |
-| Anstrengung | leicht / mittel / anspruchsvoll + optional ein erklärender Satz | ja |
-| Gruppengröße | üblich: von–bis | ja |
-| Altersmischung | „meist 60–75“ / „gemischt“ / frei (optional, hilft der Einschätzung) | nein |
-| Kosten | kostenlos / Betrag + wofür / „Spende erwünscht“; Zahlung vor Ort bar oder per Karte | ja |
+| Anstrengung | leicht / mittel / anspruchsvoll + optional ein Satz | ja |
+| Gruppengröße | üblich von–bis | ja |
+| Altersmischung | „meist 60–75“ / „gemischt“ / frei | nein |
+| Kosten | kostenlos / Betrag + wofür / „Spende erwünscht“. **Zahlung nur vor Ort.** | ja |
 | Mitbringen | Freitext oder „nichts“ | ja |
 | Vorkenntnisse | keine / Grundkenntnisse / erfahren | ja |
-| Anmeldung | „Anmeldung erforderlich (max. N Plätze)“ oder „Einfach kommen, Anmeldung hilft uns bei der Planung“ | ja |
-| Zugänglichkeit | stufenlos (ja/nein/teilweise), Sitzmöglichkeit, WC, ÖPNV-Haltestelle + Entfernung, Parken | ja (mind. stufenlos + ÖPNV) |
-| Bei schlechtem Wetter | findet statt / Ausweichort / fällt aus (nur bei Aktivitäten draußen) | bedingt |
-| Neue willkommen | ja/nein; bei ja: Ansprechperson und Neuen-Treffpunkt (Beschreibung + Foto) | ja |
+| Anmeldung | „Plätze begrenzt (N)“ oder „Einfach kommen, Anmeldung hilft bei der Planung“ | ja |
+| Zugänglichkeit | stufenlos (ja/nein/teilweise), Sitzmöglichkeit, WC, ÖPNV-Haltestelle + Entfernung | ja |
+| Bei schlechtem Wetter | findet statt / Ausweichort / fällt aus | bei Aktivitäten draußen |
 
-**Akzeptanzkriterien:**
-- Eine Aktivität kann ohne alle Pflichtfelder nicht zur Prüfung eingereicht werden.
-- Die Erwartungskarte wird immer in derselben Reihenfolge und mit denselben Symbolen angezeigt. Fehlende optionale Felder werden ausgeblendet, nicht als „k. A.“ angezeigt.
+Die Erwartungskarte wird immer in derselben Reihenfolge mit denselben Symbolen angezeigt. Leere optionale Felder werden ausgeblendet. Die Verständlichkeitskriterien stehen in [MVP_SCOPE §5](MVP_SCOPE.md#5-testkriterien).
 
 ### 5.4 Anmeldung
 
 | ID | Anforderung | Prio |
 |---|---|---|
-| REG-01 | „Ich komme“ meldet die Person verbindlich für **einen Termin** an. Bei wiederkehrenden Aktivitäten zusätzlich: „Auch für die folgenden Termine?“ (nein / die nächsten 4). | P0 |
-| REG-02 | Teil der Anmeldung (ein Bildschirm, alles optional): „**Möchten Sie nicht allein hingehen?**“ → Begleitwunsch (§5.6) · „Frage an die Ansprechperson?“ · „Für andere Teilnehmende sichtbar sein?“ (SOC-01). Die Teilnahme lässt sich auch ohne diese Angaben abschließen. | P0 |
-| REG-03 | Bei begrenzten Plätzen: Platz garantiert, solange frei; sonst **Warteliste** mit automatischem Nachrücken und Benachrichtigung (Rückmeldefrist 24 h, bei weniger als 48 h vor Beginn: 4 h) | P0 |
-| REG-04 | Abmelden mit einem Tipp, bis zum Beginn möglich. Kein Rechtfertigungszwang; optional ein Grund aus einer Liste. | P0 |
-| REG-05 | „Ich bringe jemanden mit“: Anzahl der Begleitpersonen ohne Konto (max. 2) | P0 |
-| REG-06 | Bezahlte Buchung über SENCON | P2 |
+| REG-01 | „Ich komme“ meldet für **genau einen Termin** an. Keine Serienanmeldung (wiederholte Teilnahme läuft über „Wieder dabei“, FUP-02). | P0 |
+| REG-02 | Anmeldebildschirm (ein Bildschirm): Termin · „**Waren Sie schon einmal dabei?**“ (nein = Erstbesuch, Standard) · „Ich bringe jemanden mit: 0/1/2“ · optional „**Ich hätte vorher gern einen kurzen Anruf**“ (NEW-03) · optional „Frage an die Ansprechperson“ | P0 |
+| REG-03 | Begrenzte Plätze: Wenn ausgebucht, „**Benachrichtigen, wenn ein Platz frei wird**“. Bei Freiwerden erhalten alle Vorgemerkten gleichzeitig eine Nachricht; wer zuerst zusagt, bekommt den Platz. Keine Reservierungsfristen. | P0 |
+| REG-04 | Abmelden mit einem Tipp (in der App und per Link aus jeder Nachricht), bis Beginn; optionaler Grund | P0 |
+| REG-05 | Bezahlte Buchung | P2 |
 
-**Akzeptanzkriterien:**
-- Nach der Anmeldung erhält die Person **sofort** eine Bestätigung (Bildschirm und E-Mail bzw. SMS) mit allen Angaben aus NOT-01.
-- Der Anbieter sieht die Anmeldung **sofort** in seiner Teilnehmerliste (ANB-08).
-- Eine Person kann denselben Termin nicht doppelt buchen. Überschneidungen mit eigenen Terminen werden als Hinweis angezeigt, aber nicht blockiert.
+**Akzeptanzkriterien:** Bestätigung (Bildschirm + E-Mail bzw. SMS) sofort nach der Anmeldung. Die Anmeldung erscheint sofort in der Teilnehmerliste. Doppelte Anmeldung zum selben Termin ist nicht möglich.
 
 ### 5.5 Kennenlernen
 
-| ID | Anforderung | Prio |
-|---|---|---|
-| SOC-01 | **Sichtbarkeit pro Termin:** Die Person entscheidet bei jeder Anmeldung: „Für andere Angemeldete dieses Termins sichtbar (Vorname, Foto, Kurzvorstellung)“. **Standard: aus.** Sichtbar nur für Personen, die für **denselben Termin** angemeldet sind, nie für Gäste. Voraussetzung: verifizierte Mobilnummer (SAF-06); wer per E-Mail registriert ist, bestätigt beim ersten Einschalten einmalig seine Nummer per Code. | P0 |
-| SOC-02 | Bei NW-Aktivitäten zusätzlich die Kennzeichnung „zum ersten Mal dabei“ (nur bei Sichtbarkeit) | P0 |
-| SOC-03 | **Keine** freien Direktnachrichten zwischen Personen | P0 |
-| SOC-04 | **Doppeltes Ja:** Nach einem gemeinsam besuchten Termin (beide haben „Ich war da“ bestätigt) kann jede Person bei anderen sichtbaren Teilnehmenden „Gern wiedersehen“ wählen. Nur bei Gegenseitigkeit erhalten beide eine Nachricht und können freiwillig eine Kontaktart freigeben (E-Mail oder Telefon). Ohne Gegenseitigkeit erfährt niemand etwas von der Wahl. | P0 |
-| SOC-05 | Termin-Chat für Angemeldete (Ankündigungen, „Wer nimmt den Bus um 9:40?“), moderiert, mit Meldefunktion | P1 |
-| SOC-06 | 1:1-Nachrichten nur zwischen Kontakten mit Doppeltem Ja | P1 |
-
-### 5.6 Der erste Besuch (das Herzstück)
-
-Ziel: Jede Person, die nicht allein hingehen möchte, hat **vor** dem Termin eine konkrete Verabredung mit einem Menschen. Der vollständige Ablauf steht in [USER_FLOWS UF-06/07](USER_FLOWS.md).
-
-Es gibt drei Wege, nach steigendem Aufwand geordnet. Alle gelten nur für NW-Aktivitäten **[E]**:
-
-| Weg | Was passiert | Wer organisiert es im P0 | Automatisierung |
-|---|---|---|---|
-| **A: Neuen-Treffpunkt** (Standard) | Jeder NW-Termin hat einen Treffpunkt 10 Minuten vor Beginn. Die Ansprechperson holt dort **alle** Erstbesucher ab. Die Person sieht vorab Namen, Foto und Treffpunktfoto. | Anbieter (Teil der NW-Zusage) | P0 vollständig automatisch (Information, Liste für den Anbieter) |
-| **B: Gemeinsam mit anderen Neuen** | Wer „Ich gehe lieber mit jemandem zusammen hin“ wählt, wird mit anderen Neuen desselben Termins für die gemeinsame Anreise oder ein Treffen vorher verbunden. | **Community-Team manuell** (Team-Konsole zeigt offene Wünsche; das Team ruft an oder schreibt, Kontaktdaten werden nur mit Einwilligung weitergegeben) | P1: automatischer Vorschlag + Doppelte Bestätigung |
-| **C: Persönlicher Kontakt vorab** | Wer möchte, bekommt vorher einen Anruf von der Ansprechperson oder vom Community-Team („Ich ruf Sie kurz an und erzähle, wie es abläuft“). | Anbieter oder Community-Team, manuell | Bleibt bewusst manuell; P1: Terminbuchung für den Rückruf |
+Im P0 findet das Kennenlernen **offline** statt: Neue treffen sich am Neuen-Treffpunkt mit der Ansprechperson und untereinander. Digitale Kennenlern-Funktionen sind bewusst P1 **[E, D-09]**.
 
 | ID | Anforderung | Prio |
 |---|---|---|
-| NEW-01 | Jede NW-Aktivität hat Ansprechperson (Vorname, Rolle, Foto) und Neuen-Treffpunkt (Text + Foto). Ohne diese Angaben gibt es keine NW-Kennzeichnung. | P0 |
-| NEW-02 | Begleitwunsch bei der Anmeldung: (a) „Ich nutze den Neuen-Treffpunkt“ (Standard bei Erstbesuch), (b) „Ich möchte mit anderen Neuen zusammen hingehen“, (c) „Ich hätte gern vorher einen kurzen Anruf“. Für (b) und (c) ist eine verifizierte Mobilnummer nötig (SAF-06), die bei Bedarf in diesem Schritt einmalig per Code bestätigt wird. | P0 |
-| NEW-03 | Begleitwünsche (b) und (c) erscheinen in der Team-Konsole mit Frist (Termin minus 48 h) und Status *offen / in Arbeit / vermittelt / nicht möglich*. Die Person erhält in jedem Fall bis spätestens 24 h vor dem Termin eine Rückmeldung. | P0 |
-| NEW-04 | **„Frage stellen“**: Die Frage geht per E-Mail an den Anbieter (die Ansprechperson antwortet über einen Link, ohne Login). Die Antwort erscheint bei der Person (E-Mail + „Meine Termine“). Bleibt die Frage 48 h unbeantwortet, wird sie an das Community-Team eskaliert. | P0 |
-| NEW-05 | Ansicht „Mein erster Besuch“ in der Erinnerung und auf der Terminseite: Treffpunktfoto, Uhrzeit (10 Min. vorher), Ansprechperson mit Foto, eventuelle Begleitung, „Was mitbringen“, Telefonnummer für den Notfall (vom Anbieter freigegeben, alternativ Community-Team) | P0 |
-| NEW-06 | Kurzfristig verhindert? „Ich komme doch nicht“ benachrichtigt automatisch die vermittelte Begleitung und den Anbieter. | P0 |
-| NEW-07 | Ehrenamtliche **SENCON-Lotsen**, die Neue zum ersten Termin begleiten (verifiziert, geschult) | P1 (manuelles Pilotprogramm bei Bedarf schon in P0) |
+| SOC-01 | Sichtbarkeit pro Termin für Mit-Angemeldete (Vorname, Foto, Kurzvorstellung); Standard aus; verifizierte Mobilnummer nötig | P1 |
+| SOC-02 | Doppeltes Ja (gegenseitiges „Gern wiedersehen“ → freiwilliger Austausch von Kontaktdaten) | P1 |
+| SOC-03 | Freie Direktnachrichten zwischen Personen | **Nie** |
+| SOC-04 | Termin-Chat (moderiert) | P1, nur bei belegtem Bedarf |
+
+**Auslöser für P1:** In der Nachbereitung (FUP-04) antworten ≥ 30 % der Erstbesucher mit „Ja, ich würde gern jemanden wiedersehen, hatte aber keine Gelegenheit, Kontakt auszutauschen“.
+
+### 5.6 Der erste Besuch (Herzstück)
+
+**Prinzip [E]:** Ein einziger Standardweg für alle, der Neuen-Treffpunkt. Dazu kommen zwei Sicherheitsnetze für Unsichere: Frage stellen und Vorab-Anruf. Keine Vermittlung zwischen Personen im P0 (D-07).
+
+| ID | Anforderung | Prio |
+|---|---|---|
+| NEW-01 | Jede Aktivität hat Ansprechperson + Vertretung (jeweils Vorname, Rolle, Foto; dem Team bekannt: voller Name, Telefon) und einen Neuen-Treffpunkt (öffentlicher Ort, Text + Foto). | P0 |
+| NEW-02 | Bei jedem Erstbesuch enthält die Bestätigung automatisch „**Ihr erster Besuch**“: Treffpunkt mit Foto, Uhrzeit (Beginn − 10 Min.), Ansprechperson mit Foto, Mitbringen, Route und den Ablauf „**Niemand da?**“ (NEW-06). | P0 |
+| NEW-03 | **Vorab-Anruf** (optional bei der Anmeldung): Die Person gibt ihre Mobil- oder Festnetznummer an und bestätigt ausdrücklich „[Anbieter] darf mich einmal anrufen“. Hat der Anbieter „Wir rufen selbst an“ hinterlegt, sieht die Ansprechperson die Nummer bis zum Termin (protokolliert). Sonst ruft das Team an. Frist: Anruf spätestens 24 h vor dem Termin. | P0 |
+| NEW-04 | **Frage stellen**: Die Frage geht per E-Mail an den Anbieter; die Antwort läuft über einen Link ohne Login (ANB-09). Die Person erhält die Antwort per E-Mail bzw. SMS und unter „Meine Termine“. Nach 48 h ohne Antwort: Eskalation an das Team. Bei Fragen weniger als 48 h vor dem Termin: sofortige Kopie an das Team. | P0 |
+| NEW-05 | **Abholbestätigung**: Am Vortag um 10 Uhr (bei Terminen am Montag: Samstag 10 Uhr) erhält der Anbieter, wenn Neue angemeldet sind: „Morgen kommen 2 Neue (Monika, Ingrid). Wer holt sie ab? [Gerd] [Vertretung: Helga] [Termin fällt aus]“. Ohne Bestätigung bis 15 Uhr ruft das Team an ✋. Ist bis 17 Uhr niemand erreichbar, erhalten die Neuen mit der Erinnerung den Hinweis: „Die Abholung ist noch nicht bestätigt. Bitte melden Sie sich direkt beim Startpunkt, und im Zweifel erreichen Sie uns unter [Team-Telefon].“ | P0 |
+| NEW-06 | **„Niemand da?“-Ablauf** (in Bestätigung, Erinnerung und „Ihr erster Besuch“): 1. bis Beginn + 5 Min. am Treffpunkt warten; 2. Treffpunkt-Telefon anrufen (Diensttelefon des Anbieters oder Telefon der Ansprechperson **mit deren Zustimmung**, sonst Team-Telefon); 3. sonst direkt zum Startpunkt gehen oder abbrechen, ohne Nachteile. In der Nachbereitung erscheint dann automatisch „Wurden Sie abgeholt?“ (FUP-03). | P0 |
+| NEW-07 | Kurzfristige Abmeldung eines Erstbesuchers erscheint in der Abholbestätigung bzw. wird dem Anbieter mitgeteilt (wenn < 24 h). | P0 |
+| NEW-08 | Gemeinsam mit anderen Neuen hingehen (Vermittlung) | P1 |
+| NEW-09 | Ehrenamtliche SENCON-Lotsen | P2 |
 
 **Akzeptanzkriterien:**
-- **100 %** der Begleitwünsche (b)/(c) haben 24 h vor dem Termin den Status *vermittelt* oder *nicht möglich*, wobei *nicht möglich* der Person mitgeteilt wird, mit Angebot von Weg A **[E]**.
-- Mindestens **90 %** der Fragen werden innerhalb von 48 h beantwortet (vom Anbieter oder vom Team).
-- Rückmeldung nach dem Termin: Mindestens **85 %** der Erstbesucher eines NW-Termins geben an, dass sie abgeholt bzw. begrüßt wurden **[H]** (Zielwert wie in MVP_SCOPE §5). Liegt ein Anbieter wiederholt darunter, verliert er das NW-Kennzeichen (ANB-12).
+- 100 % der Anrufwünsche sind 24 h vor dem Termin erledigt oder als „nicht erreicht“ dokumentiert, mit Nachricht an die Person.
+- 100 % der Termine mit angemeldeten Neuen haben bis 17 Uhr am Vortag eine Abholbestätigung **oder** die Neuen haben den Hinweis aus NEW-05 erhalten.
+- Ziele für Antwortzeit und Begrüßung: [MVP_SCOPE §5](MVP_SCOPE.md#5-testkriterien).
 
 ### 5.7 Nachbereitung und Wiederkehr
 
 | ID | Anforderung | Prio |
 |---|---|---|
-| FUP-01 | Am Tag nach dem Termin um 10 Uhr: „**Wie war’s?**“ mit einer Frage und drei Antworten: *War da, komme wieder* · *War da, war nicht meins* · *War nicht da*. Beantwortbar mit einem Tipp direkt aus der E-Mail. | P0 |
-| FUP-02 | Bei *komme wieder*: nächster Termin derselben Aktivität mit „**Wieder dabei**“ (1 Tipp) + Option „Jede Woche merken“ | P0 |
-| FUP-03 | Optional: privates Feedback in 2 Fragen („Wurden Sie begrüßt?“ ja/nein · „Möchten Sie dem Anbieter etwas sagen?“ Freitext). Der Anbieter sieht Antworten nur gesammelt und erst ab 3 Antworten. Freitext wird ohne Namen weitergegeben. | P0 |
-| FUP-04 | „Gern wiedersehen“ (SOC-04) für sichtbare Mit-Teilnehmende | P0 |
-| FUP-05 | Bei *war nicht meins*: optionaler Grund (zu anstrengend, zu groß, zu weit, Menschen passten nicht, anderes) → 2 alternative Vorschläge, die diesen Grund berücksichtigen | P0 |
-| FUP-06 | Bei *war nicht da*: keine Nachfrage, kein Vorwurf. Nur das Angebot „Nächster Termin?“. | P0 |
+| FUP-01 | **Tag + 1, 10 Uhr:** „Wie war’s?“: *War da, komme wieder* · *War da, war nicht meins* · *War nicht da*. Ein Tipp aus E-Mail bzw. SMS genügt. | P0 |
+| FUP-02 | Bei *komme wieder*: nächster Termin mit „**Wieder dabei**“ (1 Tipp). | P0 |
+| FUP-03 | Bei Erstbesuch und *war da*: „**Wurden Sie am Treffpunkt abgeholt?**“ ja/nein. Bei *nein*: automatische Meldung an das Team (Folgeanruf innerhalb von 1 Werktag, ANB-12). Optional Freitext an den Anbieter (anonymisiert, Weitergabe erst ab 3 Antworten pro Aktivität). | P0 |
+| FUP-04 | Bei *war da*: „Haben Sie jemanden kennengelernt, den Sie gern wiedersehen würden?“ *Ja, Kontakt ausgetauscht* · *Ja, aber keine Gelegenheit* · *Nein*. Dient nur der Messung (Auslöser für P1, SOC-02). | P0 |
+| FUP-05 | Bei *war nicht meins*: optionaler Grund (zu anstrengend · zu groß · zu weit · Menschen passten nicht · **anders als beschrieben** · anderes) → 2 Alternativen; der Grund fließt in die Passung ein (§7.3). „Anders als beschrieben“ geht zusätzlich an das Team (Qualität der Erwartungskarte). | P0 |
+| FUP-06 | Bei *war nicht da*: kein Vorwurf, nur „Nächster Termin?“ | P0 |
+| FUP-07 | **Tag + 21:** „Waren Sie seit Ihrem ersten Besuch wieder bei [Aktivität]?“ *Ja, mehrmals* · *Ja, einmal* · *Nein*. Nur nach Erstbesuchen, nur einmal. Grund: Wer zu einer wöchentlichen Gruppe wiederkommt, meldet sich meist nicht erneut über SENCON an [A], ohne diese Frage würde Wiederkehr systematisch unterschätzt. | P0 |
+| FUP-08 | **Erscheinensbestätigung durch den Anbieter**: Tag + 1, eine E-Mail: „Sind diese Neuen gekommen? Monika [ja/nein] · Ingrid [ja/nein]“. Optional, 1 Klick pro Person. | P0 |
 
 ### 5.8 Empfehlungen
 
 | ID | Anforderung | Prio |
 |---|---|---|
-| REC-01 | Regelbasierte Passung (§7.3), **keine Black Box**, kein Machine Learning im P0/P1 | P0 |
-| REC-02 | „Ähnliche Aktivitäten“ auf jeder Aktivitätsseite (3 Stück) | P0 |
-| REC-03 | Nach FUP-01: „Das könnte Ihnen auch gefallen“ (2 Stück) | P0 |
-| REC-04 | Erklärung „Warum sehe ich das?“ (z. B. „Weil Sie *Wandern* gewählt haben und es 2 km entfernt ist“) | P1 |
-| REC-05 | Einstiegsplan für neue Personen: „Ihre ersten 4 Wochen“ mit 3 Schnupperterminen aus der Lebenssituation (PRO-05) | P1 |
+| REC-01 | Regelbasierte Passung (§7.3), kein Machine Learning | P0 |
+| REC-02 | „Ähnliche Aktivitäten“ (3) auf jeder Aktivitätsseite | P0 |
+| REC-03 | 2 Vorschläge in der Nachbereitung | P0 |
+| REC-04 | „Warum sehe ich das?“ | P1 |
+| REC-05 | Einstiegsplan „Ihre ersten 4 Wochen“ | P1 |
 
 ### 5.9 Benachrichtigungen
 
-Der vollständige Plan mit Zeitpunkten steht in [USER_FLOWS §Benachrichtigungsplan](USER_FLOWS.md#benachrichtigungsplan).
+Zeitplan: [USER_FLOWS §Benachrichtigungsplan](USER_FLOWS.md#benachrichtigungsplan).
 
-| ID | Anforderung | Prio |
-|---|---|---|
-| NOT-01 | **Anmeldebestätigung** sofort: Titel, Datum, Uhrzeit, Ort, Route, Kosten, Mitbringen, Neuen-Treffpunkt, Ansprechperson, .ics-Datei, Abmeldelink | P0 |
-| NOT-02 | **Erinnerung** am Vortag um 17 Uhr (Beginn vor 13 Uhr) bzw. am Termintag um 9 Uhr (Beginn ab 13 Uhr); Kanal nach Wahl (E-Mail, SMS, Push) | P0 |
-| NOT-03 | **Änderung oder Absage** sofort an alle Angemeldeten, bei weniger als 48 h vor dem Termin zusätzlich per SMS, sofern eine Nummer vorliegt | P0 |
-| NOT-04 | **Wochenübersicht** (opt-in, Standard: an bei Konten mit Interessen): einmal pro Woche, Donnerstag 16 Uhr **[H, Zeitpunkt wird getestet]**, max. 5 Vorschläge + eigene kommende Termine | P0 |
-| NOT-05 | **Nachbereitung** gemäß FUP-01 | P0 |
-| NOT-06 | **Warteliste:** Platz frei | P0 |
-| NOT-07 | **Antwort auf Frage** (NEW-04) und **Begleitung vermittelt** (NEW-03) | P0 |
-| NOT-08 | **Doppeltes Ja** bestätigt | P0 |
+| ID | Nachricht | Art | Prio |
+|---|---|---|---|
+| NOT-01 | Anmeldebestätigung inklusive „Ihr erster Besuch“ (bei Erstbesuch), .ics, Abmeldelink | transaktional | P0 |
+| NOT-02 | Erinnerung: Vortag 17 Uhr (Beginn vor 13 Uhr) bzw. Termintag 9 Uhr (Beginn ab 13 Uhr) | transaktional | P0 |
+| NOT-03 | Änderung oder Absage: sofort; bei < 48 h zusätzlich SMS, falls Nummer vorhanden | transaktional | P0 |
+| NOT-04 | Antwort auf Frage; Ergebnis des Vorab-Anrufs („nicht erreicht“) | transaktional | P0 |
+| NOT-05 | Platz frei (REG-03) | transaktional | P0 |
+| NOT-06 | Nachbereitung Tag + 1 (FUP-01) und Tag + 21 (FUP-07) | Service, abbestellbar | P0 |
+| NOT-07 | **Wochenübersicht**: **ausdrückliches Opt-in** (nicht vorausgewählt); Donnerstag 16 Uhr **[H]**; max. 5 Vorschläge + eigene Termine | Empfehlung, abbestellbar | P0 |
 
-**Regeln (verbindlich) [E]:**
-1. **Höchstens eine** nicht-transaktionale Nachricht pro Woche (= Wochenübersicht). Transaktional sind nur NOT-01/02/03/05/06/07/08.
-2. Keine Benachrichtigungen zwischen **20 und 8 Uhr**. Ausnahme: Absage am selben Tag.
-3. Jede Nachrichtenart lässt sich einzeln abbestellen, direkt aus der Nachricht, mit einem Klick.
-4. Verboten: „Du hast X verpasst“, „Y hat dein Profil angesehen“, Countdown-Druck, Streaks und Abzeichen, künstliche Verknappung.
-5. Nach 8 Wochen ohne Öffnung pausiert die Wochenübersicht automatisch, mit einer letzten Nachricht „Wir pausieren die Übersicht, hier wieder einschalten“.
+**Regeln [E]:**
+1. Empfehlungsnachrichten: höchstens **1 pro Woche** (= Wochenübersicht). Service-Nachrichten: höchstens 2 pro Termin (Tag + 1, Tag + 21).
+2. Ruhefenster **20–8 Uhr**. Ausnahme: Absage am selben Tag.
+3. Jede abbestellbare Nachrichtenart lässt sich mit einem Klick aus der Nachricht abbestellen.
+4. Verboten: Verlustangst-Formulierungen, Profilbesuche, Countdowns, Streaks, Abzeichen, künstliche Verknappung.
+5. Wochenübersicht pausiert nach 8 Wochen ohne Öffnung, mit einer letzten Hinweisnachricht.
 
-**Akzeptanzkriterien:** Ein automatisierter Test prüft für einen simulierten Monat, dass keine Person mehr als die erlaubten nicht-transaktionalen Nachrichten erhält und keine Nachricht im Ruhefenster versendet wird.
+**Akzeptanzkriterium:** Ein automatisierter Test simuliert einen Monat und belegt die Einhaltung der Regeln 1–2.
 
 ## 6. Anbieter
 
 ### 6.1 Wie Aktivitäten auf SENCON gelangen [E]
 
-| Quelle | Weg im P0 | Weg ab P1 | Wer pflegt |
+| Quelle | Weg im Pilot | Ab P1 | Pflege |
 |---|---|---|---|
-| **Vereine** | Persönliche Ansprache durch das Community-Team → Selbstpflege im Anbieterbereich **oder** Pflege durch das Team mit Freigabe per Link | Selbstpflege | Anbieter |
-| **Kommunale Einrichtungen** (Seniorenbüro, Stadtteilzentrum, Bibliothek) | Partnerschaft → das Team überträgt das Programm, die Einrichtung bestätigt | iCal-/CSV-Import | Team → Import |
-| **Volkshochschule** | Das Team überträgt ausgewählte Kurse (nur solche mit „Neue willkommen“-Charakter, z. B. offene Treffs, Schnupperkurse) | Import aus Kursdaten (Format klären) | Team → Import |
-| **Wohlfahrtsverbände, Kirchengemeinden** | Wie kommunale Einrichtungen | Wie oben | Team → Anbieter |
-| **Freizeitgruppen / Initiativen** (Stammtisch, Wandergruppe ohne e. V.) | Persönliches Gespräch, Verifizierung einer verantwortlichen Person | Selbstpflege | Anbieter |
-| **Private Organisatoren** (Gastgeber) | **Nur nach persönlichem Kennenlernen** durch das Team, Gastgeber-Vereinbarung; nur an öffentlichen Orten | Gastgeber-Programm mit Schulung | Gastgeber |
-| **Gewerbliche Anbieter** (Tanzschule, Fitnessstudio, Café-Veranstaltung) | **Nicht im Pilot** | Zugelassen mit Regeln (§6.5) und Kennzeichnung „gewerblich“ | Anbieter |
+| Vereine | Persönliche Ansprache → Selbstpflege **oder** Pflege durch das Team mit Freigabe per Link | Selbstpflege | Anbieter |
+| Kommunale Einrichtungen, Wohlfahrt, Kirchengemeinden | Partnerschaft → das Team überträgt, die Einrichtung gibt frei | iCal/CSV-Import | Team → Import |
+| VHS | Das Team überträgt **nur** offene Treffs und Schnupperangebote; die Kursleitung ist die Ansprechperson | Import | Team → Import |
+| Initiativen (ohne Rechtsform) | **Nur mit Referenzpartner** (Seniorenbüro, Gemeinde, Kirchengemeinde, Verband), der die Gruppe kennt | Selbstpflege | Anbieter |
+| Gewerbliche Anbieter | nicht im Pilot | P1 mit Regeln (§6.5) | — |
+| Private Gastgeber | nicht im Pilot | P2 | — |
 
-### 6.2 Anbieterbereich (Web, Desktop und Mobil)
+### 6.2 Anbieterbereich
 
 | ID | Anforderung | Prio |
 |---|---|---|
-| ANB-01 | Anbieterregistrierung: Name, Typ, verantwortliche Person (Vor- und Nachname, E-Mail, Telefon), Webseite bzw. Nachweis | P0 |
-| ANB-02 | **Verifizierung** vor der ersten Veröffentlichung, siehe [SAFETY_AND_TRUST §4](SAFETY_AND_TRUST.md#4-verifizierung-von-anbietern) | P0 |
-| ANB-03 | Aktivität anlegen: geführtes Formular in 4 Schritten (Grundlagen → Erwartungskarte → Termine → Neue willkommen), Entwurf speicherbar, Vorschau wie für Personen | P0 |
-| ANB-04 | Termine: einmalig oder wiederkehrend (wöchentlich, 14-täglich, monatlich am n-ten Wochentag), Ausnahmen einzelner Termine | P0 |
-| ANB-05 | Aktivität duplizieren | P0 |
-| ANB-06 | Termin absagen (Pflichtgrund, kurzer Text an Angemeldete) / Aktivität pausieren / beenden | P0 |
-| ANB-07 | Änderungen an Zeit, Ort oder Kosten lösen NOT-03 aus; sonstige Änderungen nicht | P0 |
-| ANB-08 | **Teilnehmerliste pro Termin:** Vorname, „zum ersten Mal“, Begleitwunsch, mitgebrachte Personen, offene Fragen. Druck- und PDF-Ansicht. **Keine** E-Mail-Adressen oder Telefonnummern der Personen. Einzige Ausnahme: Bei einem Anrufwunsch (Weg C), den der Anbieter selbst übernimmt, wird nur diese Telefonnummer bis zum Termin angezeigt, und der Zugriff wird protokolliert (SAF-Matrix §5.1). | P0 |
-| ANB-09 | Fragen beantworten über einen Link aus der E-Mail, ohne Login (Link nur für diese Frage gültig, 14 Tage) | P0 |
-| ANB-10 | Kennzahlen pro Aktivität: Anmeldungen, Erstbesucher, Anteil „komme wieder“, gesammeltes Feedback (FUP-03) | P0 (einfach) |
-| ANB-11 | **Aktualitätsprüfung:** Für jede laufende Aktivität alle 6 Wochen die E-Mail „Läuft das noch so?“ mit 1-Klick-Bestätigung. Ohne Bestätigung nach 14 Tagen: Erinnerung + Info an das Team; nach 21 Tagen wird die Aktivität automatisch verborgen (kein Löschen). | P0 |
-| ANB-12 | NW-Kennzeichen wird entzogen, wenn innerhalb von 8 Wochen ≥ 2 Erstbesucher melden, nicht begrüßt worden zu sein, oder Fragen wiederholt unbeantwortet bleiben (Entscheidung durch das Team nach Rücksprache) | P0 (manuell) |
-| ANB-13 | Mehrere Benutzer pro Anbieter (Rollen: Verwaltung, Ansprechperson) | P1 |
-| ANB-14 | Import iCal/CSV | P1 |
-| ANB-15 | Schnittstelle zu Vereinssoftware und VHS-Systemen | P2 |
+| ANB-01 | Registrierung: Name, Typ, verantwortliche Person (Vor- und Nachname, E-Mail, Telefon), Webseite bzw. Nachweis | P0 |
+| ANB-02 | Verifizierung vor der ersten Veröffentlichung ([SAFETY_AND_TRUST §4](SAFETY_AND_TRUST.md#4-verifizierung-von-anbietern-und-ansprechpersonen)) | P0 |
+| ANB-03 | Aktivität anlegen in 4 Schritten (Grundlagen → Erwartungskarte → Termine → Für Neue), Entwurf, Vorschau | P0 |
+| ANB-04 | Termine einmalig oder wiederkehrend (wöchentlich, 14-täglich, monatlich am n-ten Wochentag), Ausnahmen | P0 |
+| ANB-05 | Ansprechpersonen verwalten (Vorname, Rolle, Foto, Telefon, ob Anrufe übernommen werden) **mit Bestätigung durch die verantwortliche Person** | P0 |
+| ANB-06 | Termin absagen (Grund + kurzer Text) / Aktivität pausieren / beenden | P0 |
+| ANB-07 | Änderung von Zeit oder Kosten → NOT-03. **Änderung des Ortes oder Treffpunkts → erneute Prüfung vor Veröffentlichung** (SAF-34) + NOT-03. | P0 |
+| ANB-08 | Teilnehmerliste pro Termin: Vorname, Erstbesuch ja/nein, mitgebrachte Personen, offene Fragen, Anrufwunsch. Druck- und PDF-Ansicht. **Keine Kontaktdaten** außer der Nummer bei einem Anrufwunsch, den der Anbieter übernimmt (bis zum Termin, protokolliert). | P0 |
+| ANB-09 | Fragen beantworten über einen Link ohne Login (gilt für diese Frage, 14 Tage) | P0 |
+| ANB-10 | Abholbestätigung (NEW-05) und Erscheinensbestätigung (FUP-08) per 1-Klick-Link | P0 |
+| ANB-11 | **Aktualitätsprüfung** alle 6 Wochen pro Aktivität (1 Klick). Ohne Bestätigung: Erinnerung nach 7 Tagen und Info an das Team; nach 14 Tagen automatisch verborgen. | P0 |
+| ANB-12 | Qualitätsregeln „Neue willkommen“ (Nichterscheinen der Ansprechperson, unbeantwortete Fragen): siehe [SAFETY_AND_TRUST §6.3](SAFETY_AND_TRUST.md#63-wenn-die-ansprechperson-nicht-erscheint) | P0 (manuell) |
+| ANB-13 | Übersicht pro Aktivität: Anmeldungen, Erstbesucher, erschienen, „komme wieder“ | P0 (einfach) |
+| ANB-14 | Monatsbericht per E-Mail, mehrere Benutzer pro Anbieter, Import iCal/CSV | P1 |
+| ANB-15 | Schnittstellen zu Vereinssoftware und VHS-Systemen | P2 |
 
 **Akzeptanzkriterien:**
-- Ein verifizierter Anbieter legt eine wöchentliche Aktivität mit Erwartungskarte und NW in **unter 10 Minuten** an (Usability-Test mit 5 Vereinsvertretern; Ziel 4 von 5) **[H]**.
-- Pflege durch das Team: Der Anbieter erhält eine E-Mail mit Vorschau und den Optionen „Passt, veröffentlichen“ / „Korrektur“. Ohne Freigabe wird nichts veröffentlicht.
-- Nach Ablauf der Frist in ANB-11 ist eine nicht bestätigte Aktivität in keiner Suche mehr sichtbar. Aufruf über einen geteilten Link zeigt „Derzeit nicht aktuell bestätigt“.
+- Pflege durch das Team: Nichts wird ohne Freigabe der verantwortlichen Person veröffentlicht.
+- Nach Ablauf der Frist in ANB-11 ist eine Aktivität in keiner Suche sichtbar; geteilte Links zeigen „Derzeit nicht aktuell bestätigt“.
+- Anlegezeit und Zufriedenheit: [MVP_SCOPE §5](MVP_SCOPE.md#5-testkriterien).
 
-### 6.3 Prüfung und Freigabe von Aktivitäten
+**Anbieter-Benachrichtigungen:** tägliche Sammel-E-Mail um 18 Uhr (nur bei neuen Anmeldungen), sofort bei Fragen und Anrufwünschen, Abholbestätigung am Vortag, Erscheinensbestätigung Tag + 1, Aktualitätsprüfung.
+
+### 6.3 Prüfung und Freigabe
 
 | Situation | Prüfung | Frist |
 |---|---|---|
-| Neuer Anbieter, erste **3** Aktivitäten | Vorab durch das Team (Vollständigkeit, Regeln §6.5, Plausibilität des Ortes) | 2 Werktage |
-| Verifizierter Anbieter, weitere Aktivitäten | Sofort online, **Stichprobe** von 20 % durch das Team innerhalb von 3 Werktagen | — |
-| Änderungen bestehender Aktivitäten | Sofort online; Änderungen an Titel und Beschreibung im Protokoll sichtbar für das Team | — |
-| Gastgeber (Privatperson) | **Jede** Aktivität vorab, Ort muss öffentlich sein | 2 Werktage |
-| Meldung durch Personen (ACT-10) | Siehe [SAFETY_AND_TRUST §6](SAFETY_AND_TRUST.md#6-moderation-und-meldungen) | — |
+| Neuer Anbieter: alle Aktivitäten der ersten **8 Wochen** | vorab durch das Team | 2 Werktage |
+| Danach: neue Aktivität | sofort online, Stichprobe 20 % | 3 Werktage |
+| **Änderung von Ort oder Treffpunkt** | **immer vorab** | 2 Werktage (bei Absage-Notfällen: Telefon) |
+| Änderung anderer Felder | sofort online, protokolliert | — |
+| Meldung | [SAFETY_AND_TRUST §6](SAFETY_AND_TRUST.md#6-moderation-und-meldungen) | — |
 
 ### 6.4 Entfernung
 
-- Der Anbieter beendet eine Aktivität → sie ist sofort unsichtbar. Angemeldete künftiger Termine erhalten eine Absage.
-- Das Team entfernt eine Aktivität bei Regelverstoß → Begründung an den Anbieter, Widerspruch per E-Mail möglich.
-- Beendete Aktivitäten werden nach 12 Monaten gelöscht, Teilnahmedaten anonymisiert (siehe [SAFETY_AND_TRUST §8](SAFETY_AND_TRUST.md#8-datenlöschung-und-aufbewahrung)).
+Beendete Aktivität → sofort unsichtbar, Absage an Angemeldete. Entfernung durch das Team bei Regelverstoß → Begründung, Widerspruch per E-Mail. Löschfristen: [SAFETY_AND_TRUST §8](SAFETY_AND_TRUST.md#8-datenlöschung-und-aufbewahrung).
 
-### 6.5 Inhaltsregeln für Aktivitäten [E]
+### 6.5 Inhaltsregeln [E]
 
-Nicht zugelassen: Verkaufsveranstaltungen (inklusive „Kaffeefahrten“), Finanz-, Versicherungs- und Anlageberatung, Heilsversprechen oder Gesundheitsbehandlungen, Strukturvertrieb, Partnervermittlung und Dating, parteipolitische Werbeveranstaltungen (im Pilot), religiöse Werbung (Gottesdienste und offene Gemeindeangebote sind zulässig, wenn sie offen für alle sind), Treffen in Privatwohnungen beim **ersten** Kontakt, Aktivitäten ohne festen Ort.
-
-Gewerbliche Anbieter (ab P1): nur mit offen ausgewiesenem Preis, kein Abschluss vor Ort, eine kostenlose oder Schnupperteilnahme muss möglich sein.
+Nicht zugelassen: Verkaufsveranstaltungen (inklusive Kaffeefahrten), Finanz-, Versicherungs- und Anlageberatung, Heilsversprechen und Behandlungen, Strukturvertrieb, Partnervermittlung und Dating, parteipolitische Veranstaltungen (im Pilot), religiöse Werbung (offene Gemeindeangebote sind zulässig), **Vorauszahlung oder Überweisung** an den Anbieter (im Pilot nur Zahlung vor Ort), externe Anmelde- oder Bezahllinks, Privatwohnungen, Orte ohne feste Adresse.
 
 ## 7. Entdeckungslogik
 
-### 7.1 Datenqualität vor Algorithmus [E]
+### 7.1 Datenqualität vor Algorithmus
+Strukturierte Pflichtfelder, Aktualitätsprüfung, Problemmeldungen.
 
-Empfehlungen sind nur so gut wie die Angaben. Deshalb: strukturierte Pflichtfelder (§5.3), Aktualitätsprüfung (ANB-11), Problemmeldungen (ACT-10).
+### 7.2 Interessenkatalog (12 Kategorien)
+Bewegung & Sport · Wandern & Natur · Radfahren · Tanzen · Musik & Singen · Kreativ & Handwerk · Kultur & Ausflüge · Sprachen & Lernen · Spiele & Denksport · Essen, Kochen & Geselligkeit · Garten & Umwelt · Engagement & Helfen. Jede Aktivität hat 1–2 Kategorien.
 
-### 7.2 Interessenkatalog (fest, 12 Kategorien) [E]
+### 7.3 Passung (P0)
 
-Bewegung & Sport · Wandern & Natur · Radfahren · Tanzen · Musik & Singen · Kreativ & Handwerk · Kultur & Ausflüge · Sprachen & Lernen · Spiele & Denksport · Essen, Kochen & Geselligkeit · Garten & Umwelt · Engagement & Helfen
+Harte Filter: Termin in der Zukunft, nicht abgesagt, Aktivität aktuell bestätigt, innerhalb der Entfernung, Zugänglichkeitsvorlieben (PRO-05) erfüllt.
 
-Jede Aktivität gehört zu 1–2 Kategorien. Der Katalog wird nach dem Pilot anhand der Suchbegriffe überprüft.
-
-### 7.3 Passung (Ranking-Regel für P0)
-
-Harte Filter: Termin in der Zukunft und nicht abgesagt, Aktivität aktuell bestätigt, innerhalb der gewählten Entfernung, persönliche Zugänglichkeitsfilter (PRO-08) erfüllt.
-
-Punktwert (0–100):
-
-| Faktor | Gewicht | Regel |
+| Faktor | Gewicht [A] | Regel |
 |---|---|---|
-| Interesse | 35 | Kategorie in PRO-03 = 35; keine Interessen angegeben = 15 für alle |
-| Entfernung | 25 | linear: 0 km = 25 … gewählter Radius = 0 |
-| Zeit | 15 | passt zu PRO-04 = 15; sonst 5 |
-| Neue willkommen | 15 | NW = 15 (bei Personen ohne Teilnahmen); 5 sonst |
-| Wiederkehrend | 10 | regelmäßige Aktivität = 10 (begünstigt Gewohnheitsbildung) |
+| Interesse | 40 | Kategorie in PRO-03 = 40; keine Interessen angegeben = 20 für alle |
+| Entfernung | 30 | linear: 0 km = 30 … Radius = 0 |
+| Zeit | 20 | passt zu PRO-04 = 20; sonst 5; keine Angabe = 10 |
+| Regelmäßig | 10 | wiederkehrende Aktivität = 10 |
 
-Abzug: Kategorie und Gründe aus „war nicht meins“ (FUP-05) −20 für 60 Tage. Gleichstand: früherer Termin zuerst.
-**Vielfalt:** max. 2 Termine desselben Anbieters in den ersten 10 Ergebnissen.
-Die Gewichte sind Annahmen **[A]** und werden nach 6 Pilotwochen anhand der Anmeldequote pro Position überprüft.
+Abzug −20 für 60 Tage bei Kategorie und Grund aus FUP-05. Gleichstand: früherer Termin zuerst. Vielfalt: höchstens 2 Termine pro Anbieter unter den ersten 10. Die Gewichte werden nach 6 Wochen anhand der Anmeldequote pro Listenposition überprüft.
 
 ## 8. Team-Konsole (intern)
 
 | ID | Anforderung | Prio |
 |---|---|---|
-| OPS-01 | Anbieterprüfung (Warteschlange, Nachweise, Status, Notizen) | P0 |
-| OPS-02 | Aktivitätsprüfung (Vorab-Warteschlange, Stichproben) | P0 |
-| OPS-03 | Pflege im Auftrag des Anbieters + Freigabe-Mail | P0 |
-| OPS-04 | Begleitwünsche (NEW-03) mit Fristen und Kontaktdaten (nur bei Einwilligung) | P0 |
-| OPS-05 | Eskalierte Fragen (NEW-04) | P0 |
-| OPS-06 | Meldungen und Sperren ([SAFETY_AND_TRUST §6](SAFETY_AND_TRUST.md#6-moderation-und-meldungen)) | P0 |
-| OPS-07 | Aktualitätsstatus aller Aktivitäten | P0 |
-| OPS-08 | Kennzahlenübersicht (§10) | P0 |
-| OPS-09 | Protokoll aller Team-Zugriffe auf personenbezogene Daten | P0 |
+| OPS-01 | Anbieter- und Ansprechpersonen-Prüfung (Warteschlange, Nachweise, Status, Notizen) | P0 |
+| OPS-02 | Aktivitätsprüfung (Vorab-Warteschlange, Ortsänderungen, Stichproben) | P0 |
+| OPS-03 | Pflege im Auftrag + Freigabe-Mail | P0 |
+| OPS-04 | Tagesliste: Anrufwünsche (NEW-03), fehlende Abholbestätigungen (NEW-05), eskalierte Fragen (NEW-04), „nicht abgeholt“-Meldungen (FUP-03) | P0 |
+| OPS-05 | Meldungen und Sperren | P0 |
+| OPS-06 | Aktualitätsstatus | P0 |
+| OPS-07 | Kennzahlen (§10) | P0 |
+| OPS-08 | Protokoll aller Zugriffe auf personenbezogene Daten | P0 |
+| OPS-09 | **Zeiterfassung pro Aufgabentyp** (einfaches Formular oder Tabelle) | P0 |
+| OPS-10 | **Telefonische Anmeldung**: Das Team legt mit dokumentierter mündlicher Einwilligung ein Konto an und meldet an; Bestätigung und Erinnerung gehen per SMS an die angegebene Mobilnummer. Personen nur mit Festnetz werden im Pilot **nicht** unterstützt (bewusste Grenze, D-20). | P0 |
 
-**Entscheidung:** Die Team-Konsole darf im P0 einfach sein (ein Admin-Framework bzw. generierte Oberflächen). Was wenige Male pro Woche vorkommt, darf über Tabellen und Telefon laufen. Siehe [MVP_SCOPE §3](MVP_SCOPE.md#3-manuell--automatisiert--später).
+Die Team-Konsole darf schlicht sein (Admin-Framework). Selten vorkommende Fälle laufen per Telefon und Tabelle.
 
-## 9. Barrierefreiheit (verbindlich, P0) [E]
+## 9. Barrierefreiheit (P0) [E]
 
-- WCAG 2.2 Stufe AA für alle Oberflächen für Personen und Anbieter.
-- Funktioniert mit 200 % Systemschriftgröße ohne horizontales Scrollen oder abgeschnittene Texte.
-- Mindestgröße für Touch-Ziele 44 × 44 px. Keine Funktion ist ausschließlich über Gesten erreichbar.
-- Kontrast mindestens 4,5:1 (Text) bzw. 3:1 (große Schrift, Bedienelemente).
-- Tests mit VoiceOver (iOS) und TalkBack (Android) vor dem Start.
-- Sprache: einfache, aber erwachsene Sprache; Sie-Form als Standard **[E]** (wird in den Interviews getestet **[H]**).
-- Rechtslage: Kleinstunternehmen, die Dienstleistungen erbringen, sind vom BFSG ausgenommen **[F]** ([IHK Schwaben](https://www.ihk.de/schwaben/produktmarken/beratung-und-service/recht-und-steuern/onlinerecht/barrierefreiheitsstaerkungsgesetz-6292836)). Ob SENCON überhaupt in den Anwendungsbereich fällt, ist ungeklärt. **Unabhängig davon gilt der Standard oben, weil er für die Zielgruppe produktentscheidend ist.**
+WCAG 2.2 AA · 200 % Schriftgröße ohne Umbruchfehler · Touch-Ziele ≥ 44 × 44 px · keine reine Gestensteuerung · Kontrast ≥ 4,5:1 · Tests mit VoiceOver und TalkBack · Sie-Form, einfache, erwachsene Sprache · jede Aktion aus E-Mail und SMS mit einem Tipp.
+Rechtslage: Kleinstunternehmen, die Dienstleistungen erbringen, sind vom BFSG ausgenommen [F] ([IHK Schwaben](https://www.ihk.de/schwaben/produktmarken/beratung-und-service/recht-und-steuern/onlinerecht/barrierefreiheitsstaerkungsgesetz-6292836)). Ob SENCON in den Anwendungsbereich fiele, ist **nicht geprüft**. Der Standard gilt unabhängig davon.
 
 ## 10. Messung (P0)
 
 | Ereignis | Zweck |
 |---|---|
-| Aktivitätsseite angesehen, Anmeldung, Abmeldung, Begleitwunsch (Art) | Trichter |
-| „Wie war’s?“-Antwort (inklusive „war nicht da“) | Teilnahme und Wiederkehr (Nordstern) |
-| Frage gestellt / beantwortet / Antwortzeit | NW-Qualität |
-| Doppeltes Ja angefragt / bestätigt | Kontaktentstehung |
-| Wochenübersicht geöffnet / Klick / Anmeldung aus der Übersicht | Kanalwirkung |
-| Aktualitätsbestätigung des Anbieters / Fristablauf | Datenqualität |
+| Startseite/Suche → Aktivitätsseite → Anmeldung (Trichter); Abmeldung | Finden und Anmelden |
+| Erstbesuch, Anrufwunsch, Frage, Antwortzeit | Erstbesuch-Qualität |
+| Abholbestätigung (Zeitpunkt, wer), „Wurden Sie abgeholt?“ | Willkommen |
+| „War da“ (Person) / Erscheinensbestätigung (Anbieter) / Tag-21-Antwort | Bestätigte Teilnahme, Wiederkehr |
+| FUP-04-Antwort | Bedarf an Kennenlern-Funktionen |
+| Wochenübersicht: Öffnung, Klick, Anmeldung | Kanalwirkung |
+| Aktualitätsbestätigung, Fristablauf | Datenqualität |
+| Teamzeit pro Aufgabentyp (OPS-09) | Betreuungsaufwand |
 
-Datenschutzfreundliche Messung ohne Tracking durch Dritte und ohne Werbe-IDs; Details in [SAFETY_AND_TRUST §7](SAFETY_AND_TRUST.md#7-datenschutz).
+Ohne Drittanbieter-Tracking; Ereignisse pseudonymisiert ([SAFETY_AND_TRUST §7](SAFETY_AND_TRUST.md#7-datenschutz)).
 
 ## 11. Nicht-funktionale Anforderungen
 
 | ID | Anforderung |
 |---|---|
-| NFR-01 | Hosting und alle Auftragsverarbeiter mit Datenverarbeitung in der EU/im EWR |
-| NFR-02 | Verfügbarkeit ≥ 99,5 % pro Monat (Pilot); Versand von Erinnerungen hat Vorrang (Warteschlange mit Wiederholung) |
-| NFR-03 | Backups täglich, verschlüsselt, Wiederherstellung getestet vor dem Start |
-| NFR-04 | Alle Zeiten in Europe/Berlin; Sommer- und Winterzeit korrekt bei Serienterminen |
-| NFR-05 | Mehrsprachigkeit: im P0 nur Deutsch; die Architektur erlaubt weitere Sprachen |
-| NFR-06 | Unterstützte Browser: aktuelle und vorherige Hauptversion von Safari (iOS), Chrome (Android), Edge, Firefox |
+| NFR-01 | Hosting und Auftragsverarbeiter in EU/EWR |
+| NFR-02 | Verfügbarkeit ≥ 99,5 %/Monat; zeitgesteuerte Nachrichten über eine Warteschlange mit Wiederholung; Ausfall des Versands wird innerhalb von 30 Min. bemerkt (Monitoring) |
+| NFR-03 | Tägliche verschlüsselte Backups, Wiederherstellung vor dem Start getestet |
+| NFR-04 | Zeitzone Europe/Berlin, Sommer- und Winterzeit korrekt bei Serien |
+| NFR-05 | Nur Deutsch im P0; Texte extern verwaltet (später Mehrsprachigkeit) |
+| NFR-06 | Aktuelle und vorherige Hauptversion von Safari (iOS), Chrome (Android), Edge, Firefox |

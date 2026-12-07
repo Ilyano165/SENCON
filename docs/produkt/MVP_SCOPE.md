@@ -1,118 +1,202 @@
-# SENCON: MVP-Umfang und Pilot
+# SENCON: MVP-Umfang, Pilot und Testkriterien
 
-**Stand:** 7. Dezember 2026
+**Stand:** 7. Dezember 2026 · **Version 2** (nach der zweiten Produktprüfung; ersetzt Version 1)
 Kennzeichnung: **[F]** Fakt · **[A]** Annahme · **[H]** Hypothese · **[E]** Entscheidung
 
 ---
 
-## 1. Was das MVP beweisen muss
+## 1. Was der Pilot beweisen muss
 
-| # | Hypothese | Messung | Ziel im Pilot |
-|---|---|---|---|
-| H1 | Menschen in der Lebensphase rund um den Ruhestand melden sich über SENCON zu Aktivitäten an, die sie vorher nicht kannten. | Anmeldungen von Personen, die noch nie bei diesem Anbieter waren | siehe §5 |
-| H2 | Die Erstbesuch-Funktionen (Erwartungskarte, Treffpunkt, Begleitung) führen dazu, dass Menschen tatsächlich erscheinen. | Anteil „war da“ an allen Antworten zur Nachbereitung | ≥ 70 % |
-| H3 | Ein relevanter Teil kommt wieder. | Erstbesucher mit zweiter Teilnahme innerhalb von 30 Tagen | ≥ 35 % |
-| H4 | Anbieter machen mit und halten ihre Daten aktuell. | Aktive Anbieter, Aktualitätsquote | ≥ 40 Anbieter; ≥ 85 % aktuell |
-| H5 | Eine Institution zahlt für den Betrieb. | Unterschriebene Absichtserklärung oder Vertrag | ≥ 1 |
-
-Alle Zielwerte sind **gesetzte Annahmen [A]**, keine Branchenwerte. Sie werden mit dem Pilotpartner vereinbart, bevor der Pilot startet.
+| # | Hypothese | Testbereich (§5) |
+|---|---|---|
+| H1 | Menschen finden über SENCON passende Aktivitäten, die sie vorher nicht kannten. | 5.1, 5.3 |
+| H2 | Die Erwartungskarte macht die Aktivität so verständlich, dass Unsicherheit sinkt. | 5.2 |
+| H3 | Neue erscheinen tatsächlich und fühlen sich willkommen. | 5.4, 5.5 |
+| H4 | Ein relevanter Teil kommt wieder. | 5.6 |
+| H5 | Anbieter erleben SENCON als Gewinn, nicht als Last. | 5.7 |
+| H6 | Der Betreuungsaufwand pro Stadt kann auf ein wirtschaftliches Maß sinken. | 5.8 + [BUSINESS_MODEL §6](BUSINESS_MODEL.md#6-wirtschaftlichkeit-und-skalierung) |
+| H7 | Mindestens ein Zahlertyp zahlt. | [BUSINESS_MODEL §7](BUSINESS_MODEL.md#7-vertrieb-im-pilot) |
 
 ## 2. Pilot-Setup [E]
 
-| Punkt | Entscheidung | Begründung |
-|---|---|---|
-| Ort | **Eine** Stadt mit 80.000–300.000 Einwohnern, mit kooperationswilliger Kommune oder einem großen Wohnungsunternehmen, Pendeldistanz zum Team | Dichte vor Reichweite; Großstädte sind teuer, Dörfer zu dünn [A]. |
-| Dauer | 12 Wochen Live-Betrieb nach einer Vorbereitung von 8–10 Wochen | Genug Zyklen wöchentlicher Aktivitäten für die Wiederkehr-Messung (30 Tage) |
-| Angebot zum Start | ≥ 40 Anbieter, ≥ 80 laufende Aktivitäten, davon ≥ 50 % „Neue willkommen“ | Weniger ergibt leere Ergebnisse bei 5 km Radius [A]. |
-| Team | 1 Person Community-Management in Vollzeit vor Ort (+ studentische Hilfe zur Akquise in der Vorbereitung), Produkt und Entwicklung zentral | Siehe Kosten in [BUSINESS_MODEL §5](BUSINESS_MODEL.md#5-kosten) |
-| Nutzergewinnung | Über die Anbieter (sie teilen ihren SENCON-Link), Seniorenbüro und VHS, Lokalpresse, Aushänge mit QR-Code, monatliches Offline-Kennenlerntreffen, Angehörige | Vertraute Kanäle vor bezahlter Werbung |
+| Punkt | Entscheidung |
+|---|---|
+| Ort | Eine Stadt mit 80.000–300.000 Einwohnern, kooperierende Kommune oder großes Wohnungsunternehmen |
+| Angebot zum Start | ≥ 40 verifizierte Anbieter, ≥ 80 laufende Aktivitäten, **alle mit „Neue willkommen“-Zusage** (D-05) |
+| Team | 1 Vollzeitstelle Community-Management vor Ort; Rufbereitschaft am Wochenende geteilt mit dem Gründungsteam; zentral 2 Entwickler, 0,5 Design, Produkt |
+| Nutzergewinnung | Anbieter teilen ihren Link, Partnerinstitutionen (Seniorenbüro, VHS, Wohnungsunternehmen), Lokalpresse, Aushänge mit QR-Code, monatliches Offline-Treffen |
+| Messung | Alle Kennzahlen aus §5 ab Tag 1; Teamzeit wird pro Aufgabentyp erfasst (OPS-09) |
 
 ### Zeitplan
 
-| Woche | Produkt und Technik | Betrieb in der Pilotstadt |
+| Woche | Produkt | Betrieb und Vertrieb |
 |---|---|---|
-| 0–2 | Klickbarer Prototyp der Kernabläufe (UF-03 bis UF-09, UF-A2); 8 Usability-Tests mit der Zielgruppe, 5 mit Anbietern | Pilotpartner gewinnen; 25 Interviews ([Validierungsplan im Strategiebericht](../strategie/SENCON_Strategiebericht.md#anhang-a-offene-hypothesen-validierungs-backlog)) |
-| 2–10 | Bau des P0 (siehe §4) | Anbieterakquise: 40+ Anbieter, Daten erfassen (zuerst in einer Tabelle, Übernahme beim Start) |
-| 8–10 | Barrierefreiheitstest, Sicherheitsprüfung, geschlossene Beta mit 30 Personen aus dem Umfeld der Anbieter | Gastgeber und Ansprechpersonen schulen (1 Stunde, vor Ort) |
-| 10 | **Start** | Pressetermin, Aushänge, Auftakt-Treffen |
-| 10–22 | Wöchentliche Auswertung, Fehlerbehebung, keine großen neuen Funktionen | Betrieb nach dem Wochenplan (UF-T) |
-| 16 | Zwischenauswertung: Rankinggewichte, Zeitpunkt der Wochenübersicht, Anteil der Begleitwünsche | |
-| 22 | **Entscheidung** (§6) | |
+| 0–3 | **UX-Prototyp** (klickbar) der Abläufe UF-01 bis UF-09 und UF-A2; Usability-Tests (§5, Prototyp-Kriterien) mit 10 Personen der Zielgruppe und 5 Anbietern | Pilotpartner gewinnen; 20–25 Interviews |
+| 3 | **Umfang eingefroren** (Änderungen nur noch aus den Testergebnissen) | |
+| 3–11 | Bau P0 (8 Wochen) | Anbieterakquise, Datenerfassung in einer Tabelle, Briefings |
+| 11–12 | Puffer, Barrierefreiheits- und Sicherheitsprüfung, geschlossene Beta (30 Personen) | Rechtsprüfung abgeschlossen (siehe [SAFETY_AND_TRUST §11](SAFETY_AND_TRUST.md#11-rechtliche-punkte-stand-der-recherche-keine-rechtsprüfung)) |
+| 13 | **Start** | Presse, Aushänge, Auftakt-Treffen |
+| 13–25 | Wöchentliche Auswertung, nur Fehlerbehebung | Betrieb nach UF-T |
+| 19 | Zwischenauswertung (Ranking, Zeitpunkt der Wochenübersicht, Teamzeit) | |
+| 25 | **Entscheidung** (§6) | |
 
-**Bewusst parallel statt nacheinander [E]:** Der Strategiebericht empfahl, zuerst konzierge-basiert zu validieren. Wir ziehen das zusammen: Anbieterakquise und Interviews laufen **parallel** zum Bau, weil beides ohnehin Voraussetzung für den Start ist. Die Interviews in Woche 0–2 können den P0-Umfang noch ändern. Danach wird der Umfang eingefroren.
+**Startvoraussetzungen (Gate, alle erfüllt) [E]:** Rechtsprüfung der Punkte in SAFETY §10/§11 · Sicherheitsreview ohne offene hohe oder kritische Befunde · Barrierefreiheitstest bestanden · ≥ 40 Anbieter und ≥ 80 Aktivitäten freigegeben · alle Ansprechpersonen gebrieft · Rufbereitschaft geplant.
 
 ## 3. Manuell / automatisiert / später
 
 | Bereich | Manuell im Pilot ✋ | Automatisiert im P0 ⚙ | Später |
 |---|---|---|---|
-| Anbieterakquise | Persönliche Ansprache, Besuche | — | Stadt-Playbook, Partnerverbände (Jahr 2) |
-| Verifizierung von Anbietern | Prüfung von Nachweisen, Telefonat | Status, Kennzeichen, Freischaltung | Teilautomatische Registerabfrage (P2) |
-| Erfassung der Aktivitäten | Das Team trägt für Institutionen und auf Wunsch ein | Formular, Freigabe-Mail, Vorschau | Import iCal/CSV (P1), Schnittstellen (P2) |
-| Prüfung der Aktivitäten | Vorabprüfung der ersten 3, Stichproben 20 % | Prüfwarteschlange, Pflichtfeldprüfung | Regelbasierte Vorprüfung (P1) |
-| Aktualität | Nachtelefonieren bei Fristablauf | 6-Wochen-Prüfung, Erinnerung, automatisches Verbergen | — |
-| Entdecken und Empfehlungen | — | vollständig (regelbasiert) | Erklärungen, Einstiegsplan (P1) |
-| Anmeldung, Warteliste, Erinnerungen | — | vollständig | — |
-| Neuen-Treffpunkt (Weg A) | Begrüßung durch den Anbieter vor Ort | Information, Teilnehmerliste | — |
-| Begleitung mit anderen Neuen (Weg B) | **Vermittlung per Telefon/E-Mail** | Erfassung, Fristen, Status, Benachrichtigung | Automatischer Vorschlag + Doppelte Bestätigung (P1) |
-| Vorab-Anruf (Weg C) | Anruf durch Anbieter oder Team | Erfassung, Zuordnung | Buchung von Rückruf-Zeitfenstern (P1) |
-| Fragen vorab | Eskalation nach 48 h | Weiterleitung, Antwortlink ohne Login | — |
-| Nachbereitung, Doppeltes Ja | — | vollständig | — |
-| Moderation, Meldungen | Bearbeitung durch das Team | Meldeformular, Warteschlange, Sperrfunktion | Musterbasierte Vorfilter (P1) |
-| Datenlöschung | — | Selbstlöschung, Fristen | — |
-| Kennzahlen | Wöchentliche Auswertung | Ereigniserfassung, einfache Übersicht | Anbieter- und Kommunenberichte (P1/P2) |
-| Support | Telefon- und E-Mail-Sprechzeiten des Teams | Hilfeseite (FAQ) | — |
+| Anbieterakquise | Ansprache, Besuche | — | Stadt-Playbook (Jahr 2) |
+| Verifizierung von Anbietern und Ansprechpersonen | Nachweise, Rückruf, Briefing | Status, Bestätigungslinks | — |
+| Erfassung von Aktivitäten | Team trägt für Institutionen ein | Formular, Freigabe-Mail | Import (P1) |
+| Prüfung | Vorab 8 Wochen, Ortsänderungen, Stichproben | Warteschlange, Pflichtfeldprüfung | Regelbasierte Vorprüfung (P1) |
+| Aktualität | Nachtelefonieren | 6-Wochen-Prüfung, automatisches Verbergen | — |
+| Entdecken, Anmelden, Erinnern | — | vollständig | — |
+| Erster Besuch | Abholung durch den Anbieter | Info „Ihr erster Besuch“, Abholbestätigung, „Niemand da?“ | — |
+| Abholbestätigung fehlt | Anruf durch das Team um 15 Uhr | Erkennung, Hinweis an Neue um 17 Uhr | — |
+| Vorab-Anruf | Anruf durch Anbieter oder Team | Erfassung, Fristen, Status | — |
+| Fragen | Eskalation > 48 h | Weiterleitung, Antwortlink, Musterprüfung | — |
+| Nachbereitung und Wiederkehr | — | Tag + 1, Tag + 21, Anbieterbestätigung | — |
+| „Nicht abgeholt“ | Folgeanruf ≤ 1 Werktag | Erkennung, Tagesliste | — |
+| Telefonische Anmeldung | vollständig manuell | Konto-Anlage in der Konsole | — |
+| Moderation | Bearbeitung, Rufbereitschaft | Meldeformular, Warteschlange, Sperrfunktion | — |
+| Berichte an Partner | Quartalsbericht aus Kennzahlen | Kennzahlenübersicht | Automatischer Bericht (P1) |
 
-## 4. Umfang P0 (eingefroren ab Woche 2)
+## 4. Endgültiger P0-Umfang
 
-Vollständige Liste mit Begründungen: [FEATURE_PRIORITIES §P0](FEATURE_PRIORITIES.md#p0-pilotbetrieb).
+Vollständige Einordnung mit Begründungen: [FEATURE_PRIORITIES](FEATURE_PRIORITIES.md).
 
-**Für Personen:** Entdecken (Startseite, Filter, Suche) · Aktivitätsseite mit Erwartungskarte · Konto per Code · Anmeldung, Warteliste, Abmeldung · Neue willkommen (Treffpunkt, Ansprechperson, Frage stellen, Begleitwunsch A/B/C) · Sichtbarkeit pro Termin · Erinnerungen · Nachbereitung · Doppeltes Ja · Empfehlungen (regelbasiert) · Wochenübersicht · Meine Termine, Merken · Einstellungen (Sichtbarkeit, Benachrichtigungen, Konto löschen, Daten herunterladen) · Melden und Blockieren.
+**Personen (Web-App, ohne Installation)**
+1. Entdecken: Startseite, 3 Hauptfilter + „Mehr Filter“, Textsuche, Liste
+2. Aktivitätsseite mit Erwartungskarte und Block „Für Neue“
+3. Konto per Einmalcode (E-Mail oder SMS), Minimalprofil
+4. Anmeldung (ein Termin), „ausgebucht → benachrichtigen“, Abmeldung
+5. Erster Besuch: „Ihr erster Besuch“, Frage stellen, Vorab-Anruf, „Niemand da?“
+6. Erinnerung und Änderungen (E-Mail/SMS)
+7. Nachbereitung Tag + 1 und Tag + 21, „Wieder dabei“, „Etwas ist vorgefallen“
+8. Empfehlungen (regelbasiert), Wochenübersicht (Opt-in)
+9. Meine Termine, Merken, Vorlieben, „Was andere über Sie sehen“, Daten exportieren, Konto löschen
+10. „So funktioniert SENCON“, Team-Telefon
 
-**Für Anbieter:** Registrierung · Verifizierung · Aktivität anlegen (4 Schritte) · Serien · Absagen · Teilnehmerliste (druckbar) · Fragen beantworten ohne Login · Aktualitätsprüfung · Monatsbericht.
+**Anbieter**
+11. Registrierung, Verifizierung, Ansprechpersonen mit Vertretung
+12. Aktivität anlegen (4 Schritte), Serien, Absagen, Ortsänderung mit Prüfung
+13. Teilnehmerliste (druckbar), Fragen per Link beantworten
+14. Abholbestätigung, Erscheinensbestätigung, Aktualitätsprüfung (je 1 Klick)
+15. Einfache Übersicht pro Aktivität
 
-**Für das Team:** Konsole mit Prüfung, Pflege im Auftrag, Begleitwünschen, Eskalationen, Meldungen, Aktualität, Kennzahlen, Zugriffsprotokoll.
+**Team**
+16. Konsole: Prüfung, Pflege im Auftrag, Tagesliste, Meldungen und Sperren, Aktualität, Kennzahlen, Zeiterfassung, telefonische Anmeldung, Zugriffsprotokoll
 
-**Nicht im P0:** alles aus P1/P2/Nie in [FEATURE_PRIORITIES](FEATURE_PRIORITIES.md).
+**Nicht im P0:** Sichtbarkeit von Teilnehmenden, Doppeltes Ja, Chat, Vermittlung zwischen Neuen, Lotsen, Gastgeber, gewerbliche Anbieter, Web-Push, native Apps, Karte, Serienanmeldung, Importe, Zahlungen.
 
-### Technische Leitplanken (Empfehlung, keine Detailarchitektur) [A]
+### Technische Leitplanken [A]
 
-| Thema | Empfehlung | Grund |
-|---|---|---|
-| Client | Eine responsive Web-App (PWA-fähig) für Personen und Anbieter, getrennte Bereiche | Eine Codebasis, kein Store, teilbare Links |
-| Backend | Relationale Datenbank mit Geodaten-Erweiterung (z. B. PostgreSQL + PostGIS), eine schlanke API | Umkreissuche, Serientermine, Transaktionen bei Wartelisten |
-| Dienste | E-Mail- und SMS-Versand über EU-Anbieter mit Auftragsverarbeitungsvertrag; Job-Queue für zeitgesteuerte Nachrichten | Erinnerungen dürfen nicht verloren gehen (NFR-02). |
-| Team-Konsole | Admin-Framework bzw. generierte Oberflächen, keine eigene UX-Arbeit | Interne Nutzung durch 1–3 Personen |
-| Bewusst nicht | Microservices, eigene Chat-Infrastruktur, ML-Empfehlungen, native Apps | Kein Nutzen im Pilot |
+| Thema | Empfehlung |
+|---|---|
+| Client | Eine responsive Web-App für Personen und Anbieter |
+| Backend | Relationale Datenbank mit Geodaten (z. B. PostgreSQL + PostGIS), schlanke API |
+| Nachrichten | E-Mail- und SMS-Dienst mit EU-Verarbeitung; Job-Queue mit Wiederholung und Monitoring |
+| Aktionslinks | Signierte Einmal-Tokens (SAF-08) |
+| Team-Konsole | Admin-Framework, keine eigene UX-Arbeit |
+| Bewusst nicht | Microservices, Chat-Infrastruktur, ML, native Apps |
 
-**Kernobjekte des Datenmodells:** Person · Anbieter · Verifizierung · Ansprechperson · Aktivität · Serie/Terminregel · Termin · Anmeldung (inklusive Begleitwunsch, Sichtbarkeit, Status) · Frage/Antwort · Nachbereitung · Wiedersehen-Wunsch · Meldung · Sperre · Benachrichtigung · Protokolleintrag.
+**Kernobjekte:** Person · Anbieter · Verantwortliche Person · Ansprechperson · Verifizierung · Aktivität · Terminregel · Termin · Anmeldung · Frage/Antwort · Abholbestätigung · Erscheinensbestätigung · Nachbereitung · Meldung · Sperre · Benachrichtigung · Zeiteintrag · Protokolleintrag.
 
-**Aufwandsschätzung [A]:** P0 mit 2 Personen in der Entwicklung (Full-Stack), 1 Person für Design und UX (Teilzeit), 1 Person für Produkt (Gründungsteam) in **8 Wochen** Bauzeit. Das ist ambitioniert, aber realistisch, wenn der Umfang eingefroren bleibt und die Team-Konsole schlicht bleibt. Puffer: 2 Wochen.
+**Aufwand [A]:** 8 Wochen Bau mit 2 Full-Stack-Entwicklern, 0,5 Design, 1 Produkt; 1 Woche Puffer. Die Streichungen dieser Version (Sichtbarkeit, Doppeltes Ja, Vermittlung, Serienanmeldung, Warteliste mit Fristen, Web-Push) machen den Zeitplan realistischer als in Version 1.
 
-## 5. Erfolgskriterien
+## 5. Testkriterien
 
-Gemessen nach 12 Wochen Live-Betrieb in der Pilotstadt:
+**Zwei Messphasen:** **Prototyp** = moderierte Usability-Tests in Woche 0–3 (10 Personen der Zielgruppe mit gemischten digitalen Fähigkeiten, davon mindestens 3 mit geringer Erfahrung; 5 Anbieter). **Pilot** = Live-Betrieb in Woche 13–25.
+**Mindestwert** = darunter wird der Bereich vor einem Ausbau überarbeitet. **Ambitioniert** = Zielwert für einen überzeugenden Pilot.
+Alle Werte sind gesetzte Annahmen **[A]**, keine Branchenwerte. Mit dem Pilotpartner werden sie vor dem Start vereinbart.
 
-| Kennzahl | Definition | Ziel [A] | Untergrenze („Kill“) |
+### 5.1 Nutzer finden eine passende Aktivität
+
+| Kennzahl | Phase | Mindest | Ambitioniert |
 |---|---|---|---|
-| **Nordstern** | Personen mit ≥ 2 bestätigten Teilnahmen im letzten Pilotmonat | ≥ 120 | < 40 |
-| Registrierte Personen | Konten in der Pilotstadt | ≥ 500 | < 150 |
-| Bestätigte Teilnahmen gesamt | „War da“ in der Nachbereitung | ≥ 600 | < 150 |
-| Erscheinensquote | „war da“ / alle Antworten | ≥ 70 % | < 50 % |
-| Wiederkehr von Erstbesuchern | zweite Teilnahme (beliebige Aktivität) innerhalb von 30 Tagen | ≥ 35 % | < 20 % |
-| Begrüßungsquote bei NW | „Wurde begrüßt“ = ja | ≥ 85 % | < 65 % |
-| Antwortquote auf Fragen ≤ 48 h | | ≥ 90 % | < 70 % |
-| Aktive Anbieter | ≥ 1 kommender Termin und Aktualität bestätigt | ≥ 40 | < 20 |
-| Datenaktualität | Aktivitäten mit gültiger Bestätigung | ≥ 85 % | < 70 % |
-| Sicherheitsvorfälle | schwere Vorfälle (Belästigung beim Treffen, Betrugsversuch mit Schaden) | 0 | ≥ 1 ungeklärter Vorfall → sofortige Überprüfung |
-| Zahlender Partner | Absichtserklärung oder Vertrag | ≥ 1 | 0 bei ≥ 5 qualifizierten Gesprächen → Geschäftsmodell neu denken |
+| Aufgabe „Etwas Kostenloses am Samstagvormittag, höchstens 5 km“ ohne Hilfe gelöst, ≤ 60 s | Prototyp | 7 von 10 | 9 von 10 |
+| Anteil der Startseitenbesuche, die eine Aktivitätsseite öffnen | Pilot | ≥ 40 % | ≥ 60 % |
+| Suchen bzw. Filterkombinationen ohne Ergebnis | Pilot | ≤ 15 % | ≤ 5 % |
 
-**Teamaufwand messen:** Stunden pro Woche für Akquise, Pflege, Begleitvermittlung, Moderation. Das ist die Grundlage der Wirtschaftlichkeit pro Stadt ([BUSINESS_MODEL §6](BUSINESS_MODEL.md#6-wirtschaftlichkeit-pro-stadt)).
+### 5.2 Nutzer verstehen die Erwartungskarte
 
-## 6. Entscheidung nach dem Pilot
+| Kennzahl | Phase | Mindest | Ambitioniert |
+|---|---|---|---|
+| 5 Verständnisfragen nach 60 s Lesen (Treffpunkt + Uhrzeit, Kosten, Anstrengung, Mitbringen, Wetter) richtig beantwortet | Prototyp | ≥ 80 % der Antworten | ≥ 95 % |
+| Selbsteinschätzung „Ich weiß, was mich erwartet“ (1–5) | Prototyp | Mittelwert ≥ 4,0 | ≥ 4,5 |
+| Anteil der „Frage stellen“-Fragen, die schon in der Erwartungskarte beantwortet waren (Einordnung durch das Team) | Pilot | ≤ 50 % | ≤ 25 % |
+| „War nicht meins“ mit Grund „anders als beschrieben“, bezogen auf alle „war da“ | Pilot | ≤ 10 % | ≤ 5 % |
+
+### 5.3 Nutzer melden sich erfolgreich an
+
+| Kennzahl | Phase | Mindest | Ambitioniert |
+|---|---|---|---|
+| Erstanmeldung inklusive Konto ohne Hilfe abgeschlossen | Prototyp | 8 von 10 | 10 von 10 |
+| Dauer der Erstanmeldung (Median) | Prototyp | ≤ 2:00 min | ≤ 1:30 min |
+| Code angefordert → Konto angelegt | Pilot | ≥ 80 % | ≥ 90 % |
+| Supportanfragen zur Anmeldung, bezogen auf neue Konten | Pilot | ≤ 5 % | ≤ 2 % |
+| Konten in der Pilotstadt nach 12 Wochen | Pilot | ≥ 250 | ≥ 600 |
+
+### 5.4 Neue Teilnehmer erscheinen tatsächlich
+
+| Kennzahl | Phase | Mindest | Ambitioniert |
+|---|---|---|---|
+| **Erscheinensquote Erstbesuch**: bestätigt erschienen (Person oder Anbieter) ÷ Erstbesuch-Anmeldungen ohne rechtzeitige Abmeldung | Pilot | ≥ 60 % | ≥ 75 % |
+| **Rücklaufquote** (Antwort der Person **oder** des Anbieters) zu Erstbesuchen. **Voraussetzung dafür, dass die übrigen Werte aussagekräftig sind.** | Pilot | ≥ 50 % | ≥ 70 % |
+| Bestätigte Teilnahmen gesamt | Pilot | ≥ 300 | ≥ 800 |
+
+### 5.5 Neue Teilnehmer fühlen sich willkommen
+
+| Kennzahl | Phase | Mindest | Ambitioniert |
+|---|---|---|---|
+| „Am Treffpunkt abgeholt“ = ja | Pilot | ≥ 85 % | ≥ 95 % |
+| Abholbestätigung durch den Anbieter ohne Teamanruf | Pilot | ≥ 80 % | ≥ 95 % |
+| Fragen in ≤ 48 h beantwortet | Pilot | ≥ 90 % | ≥ 98 % |
+| „Ich habe mich willkommen gefühlt“ (Kurzumfrage nach 12 Wochen, 1–5) | Pilot | Mittelwert ≥ 4,0 | ≥ 4,5 |
+
+### 5.6 Nutzer nehmen erneut teil
+
+| Kennzahl | Phase | Mindest | Ambitioniert |
+|---|---|---|---|
+| **Wiederkehr**: Erstbesucher mit zweiter bestätigter Teilnahme in ≤ 30 Tagen (SENCON-Anmeldung + „war da“, Anbieterbestätigung **oder** Tag-21-Antwort „ja“) | Pilot | ≥ 30 % | ≥ 45 % |
+| **Nordstern**: Personen mit ≥ 2 bestätigten Teilnahmen im letzten Pilotmonat | Pilot | ≥ 60 | ≥ 150 |
+| Anmeldungen aus „Wieder dabei“ bzw. der Wochenübersicht | Pilot | ≥ 20 % aller Anmeldungen | ≥ 35 % |
+
+### 5.7 Anbieter empfinden SENCON als hilfreich
+
+| Kennzahl | Phase | Mindest | Ambitioniert |
+|---|---|---|---|
+| Wöchentliche Aktivität angelegt in ≤ 10 Min. | Prototyp | 4 von 5 | 5 von 5 |
+| Aktive Anbieter mit ≥ 1 erschienenem Erstbesuch | Pilot | ≥ 60 % | ≥ 80 % |
+| „Wir möchten weitermachen“ (Abschlussbefragung) | Pilot | ≥ 70 % der aktiven Anbieter | ≥ 90 % |
+| Eigener Aufwand für SENCON ≤ 30 Min./Monat (Selbsteinschätzung) | Pilot | ≥ 70 % stimmen zu | ≥ 90 % |
+| Aktualitätsquote (gültig bestätigte Aktivitäten) | Pilot | ≥ 85 % | ≥ 95 % |
+| Aktive Anbieter am Ende | Pilot | ≥ 35 | ≥ 60 |
+
+### 5.8 Der Betreuungsaufwand bleibt vertretbar
+
+Gemessen in Pilotwoche 5–12 (nach der Startspitze), **ohne** Akquise und Vertrieb.
+
+| Kennzahl | Phase | Mindest | Ambitioniert |
+|---|---|---|---|
+| Teamzeit für den Betrieb (Prüfung, Pflege, Tagesliste, Telefon, Moderation, Aktualität) | Pilot | ≤ 30 h/Woche | ≤ 15 h/Woche |
+| Teamminuten pro bestätigter Teilnahme | Pilot | ≤ 30 Min. | ≤ 10 Min. |
+| Termine mit Neuen, die einen Teamanruf wegen fehlender Abholbestätigung brauchen | Pilot | ≤ 20 % | ≤ 5 % |
+| Anteil der Aktivitäten, die das Team statt des Anbieters pflegt | Pilot | ≤ 50 % | ≤ 25 % |
+| Sicherheitsrelevante Meldungen mit Erstreaktion ≤ 24 h | Pilot | 100 % | 100 % |
+| Kritische Vorfälle ohne Abschluss | Pilot | 0 | 0 |
+
+**Einordnung:** ≤ 15 h/Woche entspricht etwa 0,4 VZÄ. Erst dann wird das Szenario S3/S4 im Geschäftsmodell realistisch (0,3 VZÄ im Regelbetrieb nach weiteren Automatisierungen).
+
+## 6. Entscheidung nach dem Pilot (Woche 25)
 
 | Ergebnis | Konsequenz |
 |---|---|
-| Alle Ziele oder Nordstern + Wiederkehr + zahlender Partner erreicht | P1 beginnen, zweite Stadt vorbereiten |
-| Nordstern erreicht, kein zahlender Partner | Produkt funktioniert, Geschäftsmodell nicht: 3 Monate Fokus auf Vertrieb und Prüfung alternativer Zahler, keine neue Stadt |
-| Anmeldungen ja, Wiederkehr < 20 % | Erstbesuch-Erlebnis oder Angebotsqualität untersuchen (Interviews mit Abbrechern), Pilot um 8 Wochen verlängern |
-| Unter mehreren Kill-Grenzen | Konzept grundsätzlich überarbeiten; kein Ausbau |
+| Alle Mindestwerte erreicht **und** ≥ 1 zahlender Partner **und** Teamzeit ≤ 15 h/Woche | P1 beginnen, zweite Stadt vorbereiten |
+| Mindestwerte erreicht, Teamzeit > 15 h/Woche | Keine neue Stadt; 3 Monate Fokus auf Automatisierung des Betriebs |
+| Mindestwerte erreicht, kein zahlender Partner | Keine neue Stadt; Vertrieb und Zahlertypen neu prüfen ([BUSINESS_MODEL §7](BUSINESS_MODEL.md#7-vertrieb-im-pilot)) |
+| 5.4 oder 5.5 unter dem Mindestwert | Erstbesuch-Erlebnis überarbeiten (Interviews mit Nicht-Erschienenen und Nicht-Abgeholten), Pilot um 8 Wochen verlängern |
+| 5.6 unter dem Mindestwert, Rest erfüllt | Angebotsqualität und Wiederkehr-Mechanik untersuchen, P1-Kennenlern-Funktionen prüfen (FUP-04-Daten) |
+| Nordstern < 40 **oder** Erscheinensquote < 50 % **oder** Wiederkehr < 20 % | Konzept grundsätzlich überarbeiten; kein Ausbau |
+| Ein kritischer Sicherheitsvorfall mit Ursache im Produkt bzw. Prozess | Sofortige Prüfung; Fortsetzung nur nach Behebung |

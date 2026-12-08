@@ -1,0 +1,119 @@
+/* SENCON Designsystem: Tokens
+   Alle Farben, Größen und Abstände der Oberfläche kommen aus diesen Variablen.
+   Dokumentation: docs/design/DESIGN_SYSTEM.md */
+
+@font-face {
+  font-family: "Atkinson Next";
+  src: url("../../assets/fonts/atkinson-hyperlegible-next-latin-400-normal.woff2") format("woff2");
+  font-weight: 400; font-style: normal; font-display: swap;
+}
+@font-face {
+  font-family: "Atkinson Next";
+  src: url("../../assets/fonts/atkinson-hyperlegible-next-latin-600-normal.woff2") format("woff2");
+  font-weight: 600; font-style: normal; font-display: swap;
+}
+@font-face {
+  font-family: "Atkinson Next";
+  src: url("../../assets/fonts/atkinson-hyperlegible-next-latin-700-normal.woff2") format("woff2");
+  font-weight: 700; font-style: normal; font-display: swap;
+}
+@font-face {
+  font-family: "Fraunces";
+  src: url("../../assets/fonts/fraunces-latin-variable.woff2") format("woff2-variations");
+  font-weight: 100 900; font-style: normal; font-display: swap;
+}
+
+:root {
+  /* Flächen */
+  --c-bg: #F6F3EC;            /* Papier: Seitenhintergrund */
+  --c-surface: #FFFFFF;       /* Karten, Formulare */
+  --c-surface-2: #EFEAE0;     /* abgesetzte Bereiche, Filterleisten */
+  --c-surface-3: #E6DFD2;     /* Hover auf Flächen */
+  --c-border: #D8D0C2;        /* Trennlinien, Kartenrand */
+  --c-border-strong: #8C8476; /* Eingabefelder (3:1 zum Hintergrund) */
+
+  /* Text */
+  --c-ink: #1B2420;           /* Haupttext, 15,1:1 auf Weiß */
+  --c-ink-2: #4A5550;         /* Nebentext, 7,1:1 auf Weiß, 6,4:1 auf Papier */
+  --c-ink-inverse: #FFFFFF;
+
+  /* Marke */
+  --c-primary: #1F5248;       /* Tannengrün: Hauptaktionen, Links. 8,9:1 auf Weiß */
+  --c-primary-hover: #163D35;
+  --c-primary-pressed: #10302A;
+  --c-primary-soft: #E1ECE8;  /* Auswahl, aktive Filter */
+  --c-primary-line: #9DBFB6;
+
+  --c-accent: #B4472A;        /* Ziegel: ausschließlich „Neue willkommen“ / Abholung. 5,3:1 auf Weiß */
+  --c-accent-soft: #F8E6DD;
+  --c-accent-line: #E7B9A6;
+
+  --c-sun: #F3CF7A;           /* nur als Fläche, nie als Textfarbe */
+
+  /* Status */
+  --c-success: #2D6A43; --c-success-soft: #E2F0E6;
+  --c-warning: #7F5300; --c-warning-soft: #FBEFD2;
+  --c-danger:  #A3261C; --c-danger-soft:  #FBE6E3;
+  --c-info:    #22557C; --c-info-soft:    #E3EDF5;
+
+  /* Fokus */
+  --focus-ring: 0 0 0 3px var(--c-bg), 0 0 0 6px #1B2420;
+
+  /* Typografie */
+  --font-ui: "Atkinson Next", "Atkinson Hyperlegible", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-display: "Fraunces", Georgia, "Times New Roman", serif;
+
+  --fs-xs: 0.875rem;   /* 14 px – nur Team-Bereich, Metadaten */
+  --fs-sm: 1rem;       /* 16 px */
+  --fs-base: 1.125rem; /* 18 px – Fließtext */
+  --fs-md: 1.25rem;    /* 20 px */
+  --fs-lg: 1.5rem;     /* 24 px */
+  --fs-xl: 1.875rem;   /* 30 px */
+  --fs-2xl: 2.375rem;  /* 38 px */
+  --fs-3xl: 3rem;      /* 48 px */
+
+  --lh-tight: 1.2;
+  --lh-snug: 1.35;
+  --lh-body: 1.55;
+
+  /* Abstände (Basis 4 px) */
+  --s-1: 4px;  --s-2: 8px;  --s-3: 12px; --s-4: 16px;
+  --s-5: 20px; --s-6: 24px; --s-8: 32px; --s-10: 40px;
+  --s-12: 48px; --s-16: 64px; --s-20: 80px;
+
+  /* Form */
+  --r-sm: 8px;
+  --r-md: 12px;
+  --r-lg: 18px;
+  --r-xl: 26px;
+  --r-pill: 999px;
+
+  --shadow-1: 0 1px 2px rgba(27, 36, 32, 0.06), 0 1px 1px rgba(27, 36, 32, 0.04);
+  --shadow-2: 0 6px 20px rgba(27, 36, 32, 0.08), 0 2px 6px rgba(27, 36, 32, 0.05);
+  --shadow-3: 0 18px 48px rgba(27, 36, 32, 0.18);
+
+  /* Bedienelemente */
+  --tap: 48px;          /* Mindestgröße jeder Trefffläche */
+  --btn-h: 52px;
+  --btn-h-sm: 48px;         /* auch kleine Schaltflächen erfüllen die 48-px-Trefffläche */
+  --field-h: 54px;
+
+  /* Layout */
+  --page-max: 1140px;
+  --page-narrow: 720px;
+  --gutter: 20px;
+  --header-h: 68px;
+  --tabbar-h: 72px;
+  --demobar-h: 44px;
+
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --dur: 160ms;
+}
+
+@media (min-width: 900px) {
+  :root { --gutter: 32px; --header-h: 76px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root { --dur: 0ms; }
+}

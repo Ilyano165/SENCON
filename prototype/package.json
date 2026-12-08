@@ -1,0 +1,14 @@
+{
+  "name": "sencon-prototyp",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Klickbarer UX-Prototyp für SENCON (simulierte Daten, keine echten Integrationen)",
+  "type": "module",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "license": "UNLICENSED"
+}

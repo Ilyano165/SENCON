@@ -823,7 +823,7 @@ export async function createApi({ db, config, clock = () => new Date(), secret, 
   events.setDeletions(deletions); tickets.setDeletions(deletions); communities.setDeletions(deletions); // Phase 22: Aussetzen, Absagen, Stornieren, Weitergeben, Sperren
   const municipalities = registerMunicipalities({ on, db, clock, requireUser, currentUser, requireTeam, tenancy, events, notify, media, orgAccess, deletions, ipOf });
   const orgs = registerOrganizations({ on, db, clock, requireUser, currentUser, requireTeam, orgAccess, events, notify, media, municipalityLinks: municipalities.links, communities, deletions, ipOf });
-  const offers = registerOffers({ on, db, clock, orgs, notify });
+  const offers = registerOffers({ on, db, clock, orgs, notify, deletions });
   registerPayments({ on, db, clock, requireUser, requireTeam, orgAccess });
   const social = registerSocial({ on, db, clock, requireUser, requireTeam, currentUser, communities, events, tenancy, orgAccess, media, notify, deletions });
   const chat = registerChat({ on, db, clock, requireUser, currentUser, communities, events, media, notify, social, deletions });

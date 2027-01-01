@@ -41,6 +41,8 @@ test('Rechteentzug und Gründungsfreigabe überstehen eine alte Sicherung', { ti
     assert.equal(created.status, 200, JSON.stringify(created.body));
     const ev = created.body.event.id;
     await s.db.prepare("INSERT INTO event_staff (activity_id, user_id, role, granted_by, created_at) VALUES (?, ?, 'checkin', NULL, now())").run(ev, monika);
+    await s.db.prepare("UPDATE providers SET publication = 'published' WHERE id = 'p12'").run();
+    await s.db.prepare("UPDATE org_offers SET valid_until = '2027-01-31' WHERE id = 'of-seed-1'").run();
     const dump = join(work, 'alt.dump');
     await run('pg_dump', ['--format=custom', '--file', dump, '--dbname', s.database.url]);
     const before = entries(log).length;
@@ -52,9 +54,13 @@ test('Rechteentzug und Gründungsfreigabe überstehen eine alte Sicherung', { ti
     { const x = await gerd.post(`/api/communities/wanderfreunde-musterstadt/members/${erika}/remove`, {}); assert.equal(x.status, 200, `L47 ${JSON.stringify(x.body)}`); }
     { const x = await gerd.post(`/api/events/${ev}/staff/${monika}/remove`); assert.equal(x.status, 200, `L48 ${JSON.stringify(x.body)}`); }
     { const x = await team.post(`/api/team/organizations/${BOOKS}/disallow_communities`, { reason: 'Vertrag beendet, keine neuen.' }); assert.equal(x.status, 200, `L49 ${JSON.stringify(x.body)}`); }
+    const monikaC = await login(s.base, 'monika@example.org');
+    const rep = await monikaC.post('/api/reports', { targetType: 'offer', targetId: 'of-seed-1', reason: 'fraud', details: 'Der Rabatt gilt im Laden gar nicht.' });
+    assert.equal(rep.status, 200, JSON.stringify(rep.body));
+    { const x = await team.post(`/api/team/reports/${rep.body.report.id}/measure`, { measure: 'remove_offer', reason: 'Angebot irreführend, Vertrag geprüft' }); assert.equal(x.status, 200, JSON.stringify(x.body)); }
     // Hochstufen wird nicht protokolliert (nur Entzug): Gerd macht Tom wieder zur Redaktion → kein Eintrag
     const fresh = entries(log).slice(before).map((e) => e.ref.split(':')[0]);
-    assert.deepEqual(fresh.sort(), ['commdisallow', 'commrole', 'commrole', 'orgrole', 'staffrole', 'tenantrole'].sort());
+    assert.deepEqual(fresh.sort(), ['commdisallow', 'commrole', 'commrole', 'modoffer', 'orgrole', 'staffrole', 'tenantrole'].sort());
     for (const e of entries(log).slice(before)) {
       assert.ok(!JSON.stringify(e).includes('@'), 'keine E-Mail-Adressen im Protokoll');
       assert.ok(!/Vertrag/.test(JSON.stringify(e)), 'keine Begründung im Protokoll');
@@ -73,6 +79,8 @@ test('Rechteentzug und Gründungsfreigabe überstehen eine alte Sicherung', { ti
     assert.equal(await g("SELECT 1 AS x FROM community_members WHERE community_id = 'c-wanderfreunde' AND user_id = ?", erika), undefined);
     assert.equal(await g('SELECT 1 AS x FROM event_staff WHERE activity_id = ? AND user_id = ? AND revoked_at IS NULL', ev, monika), undefined);
     assert.equal((await g("SELECT communities_allowed FROM providers WHERE slug = ?", BOOKS)).communities_allowed, 0);
+    assert.equal((await g("SELECT status FROM org_offers WHERE id = 'of-seed-1'")).status, 'removed');
+    assert.ok(!(await (await login(r.base, 'monika@example.org')).get('/api/offers')).body.offers.some((o) => o.id === 'of-seed-1'), 'nicht wieder öffentlich');
     // Ines (Inhaberin der Buchhandlung) kann deshalb nach der Wiederherstellung keine Community gründen
     const ines2 = await login(r.base, 'ines@example.org');
     const c = await ines2.post('/api/communities', { name: 'Lesekreis am Markt', description: 'Einmal im Monat sprechen wir über ein Buch. Alle sind willkommen.', category: 'kultur', visibility: 'public', joinPolicy: 'open', operator: BOOKS });

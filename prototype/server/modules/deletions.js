@@ -50,6 +50,7 @@ export const STATE_CHECKS = {
   orgunverify: V("JOIN providers p ON p.id = x.id", "(p.verified = 1 OR p.publication = 'published')"),
   // Gründungsfreigabe: erteilen und widerrufen sind protokolliert (Gruppe), sonst setzt sie niemand → keine Fehlalarme
   commdisallow: V("JOIN providers p ON p.id = x.id", 'p.communities_allowed = 1'),
+  modoffer: V("JOIN org_offers o ON o.id = x.id", "o.status <> 'removed'"), // entfernt bleibt entfernt (Organisation kann nicht zurück)
   // Sperre je Person: Verstoß nur, wenn Community/Kanal UND Konto noch existieren, die Sperre aber fehlt
   commban: V("JOIN communities c ON c.id = x.id JOIN users u ON u.id = x.acc", "NOT EXISTS (SELECT 1 FROM community_bans b WHERE b.community_id = x.id AND b.user_id = x.acc)"),
   chatban: V("JOIN chat_channels c ON c.id = x.id JOIN users u ON u.id = x.acc", "NOT EXISTS (SELECT 1 FROM chat_bans b WHERE b.channel_id = x.id AND b.user_id = x.acc)"),
@@ -103,7 +104,7 @@ export function createDeletions({ db, config, clock, secret, tickets, media }) {
     'commban', 'communban', 'chatban', 'chatunban', 'orgverify', 'orgunverify', 'tenantpause', 'tenantresume', 'checkin',
     // Phase 23: Rechte entzogen (Rückstufung/Entfernen, Verweis „<Objekt>.<neue Stufe|none>“, Konto = betroffene Person)
     // und Gründungsfreigabe für Communities erteilt/widerrufen
-    'orgrole', 'tenantrole', 'commrole', 'staffrole', 'commallow', 'commdisallow']);
+    'orgrole', 'tenantrole', 'commrole', 'staffrole', 'commallow', 'commdisallow', 'modoffer']);
   const onContent = (type, fn) => { contentHandlers[type] = fn; };
 
   /** Schritt 1+2: Löschung ins externe Protokoll (in der laufenden Transaktion aufrufen, VOR dem Löschen) */

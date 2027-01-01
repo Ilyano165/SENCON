@@ -41,7 +41,15 @@ export async function listPublicOffers(db, today, { providerIds = null, type = '
     .map((o) => ({ ...publicOffer(o, { slug: o.p_slug, name: o.p_name, kind: o.p_kind, district: o.p_district }), providerId: o.provider_id }));
 }
 
-export function registerOffers({ on, db, clock, orgs, notify }) {
+export function registerOffers({ on, db, clock, orgs, notify, deletions = null }) {
+  // Phase 23: vom Team entfernte Angebote bleiben entfernt, auch nach einer Wiederherstellung (Begründung nicht im Protokoll)
+  if (deletions) {
+    deletions.onContent('modoffer', async (id) => {
+      const o = await db.prepare("UPDATE org_offers SET status = 'removed', status_reason = ?, updated_at = ? WHERE id = ? AND status <> 'removed' RETURNING provider_id, title").get('Nach einer Wiederherstellung aus dem Protokoll übernommen.', clock().toISOString(), id);
+      if (o) await orgs.log(o.provider_id, 'offer_removed_by_team', null, 'system', { target: id, detail: o.title });
+      return !!o;
+    });
+  }
   const now = () => clock().toISOString();
   const today = () => clock().toISOString().slice(0, 10);
   const createLimit = limiter(db, 'offers.createLimit', 40, 24 * 3600 * 1000, 'Sie haben heute schon viele Angebote angelegt. Bitte versuchen Sie es morgen wieder.');
@@ -173,6 +181,7 @@ export function registerOffers({ on, db, clock, orgs, notify }) {
     remove: async (u, id, reason) => {
       const o = await db.prepare('SELECT * FROM org_offers WHERE id = ?').get(id);
       if (!o || o.status === 'removed') throw conflict('gone', 'Das Angebot ist schon entfernt.');
+      if (deletions) await deletions.moderated('modoffer', id, 'team'); // zuerst ins Protokoll, sonst nichts entfernt (503)
       await db.prepare("UPDATE org_offers SET status = 'removed', status_reason = ?, updated_at = ? WHERE id = ?").run(reason, now(), id);
       await orgs.log(o.provider_id, 'offer_removed_by_team', u, 'team', { target: o.id, detail: `${o.title}: ${reason}` });
       const p = await db.prepare('SELECT name, slug FROM providers WHERE id = ?').get(o.provider_id);

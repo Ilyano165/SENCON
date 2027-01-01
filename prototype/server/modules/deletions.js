@@ -15,6 +15,69 @@ import { HttpError } from '../http.js';
 
 const LOCK = 0x43494445; // „CIDE“: Reihenfolge der Protokolleinträge
 
+/**
+ * Phase 23: Nachprüfung der Zustände nach dem Abgleich. Für jeden einschränkenden Eintrag prüft eine Abfrage, ob die
+ * Datenbank den protokollierten Zustand wirklich hat (Zeile = Verstoß). Gegenläufige Einträge (z. B. Aussetzen/Freigeben)
+ * bilden eine Gruppe; geprüft wird nur der LETZTE Eintrag je Gruppe und Objekt. Für freigebende Einträge (reincommunity,
+ * reinevent, tenantresume, orgverify, communban, chatunban) gibt es bewusst keine Prüfung: Ein später nicht protokollierter,
+ * erlaubter Schritt darf sie wieder einschränken (z. B. Archivieren), das ist kein Sicherheitsproblem.
+ * Keine Regel erzeugt Fehlalarme aus erlaubten Abläufen: Die geprüften Zustände lassen sich ohne Protokolleintrag nicht
+ * zurückdrehen (ausgesetzte Communities sind nicht archivierbar, entfernte Beiträge kehren nie zu „veröffentlicht“ zurück,
+ * eingelöste oder stornierte Tickets werden nie wieder gültig). Gleiche Abfragen im Abgleich und in scripts/deletion-log.js status.
+ */
+export const STATE_GROUP = { reincommunity: 'suspcommunity', reinevent: 'suspevent', eventcancel: 'suspevent', tenantresume: 'tenantpause',
+  orgverify: 'orgunverify', communban: 'commban', chatunban: 'chatban' };
+// Je Art eine Abfrage über alle betroffenen Objekte (ids = $1, Konten = $2, gleich lang): liefert die Laufnummern-Indizes der
+// Verstöße. Eine Abfrage je Art statt je Objekt – der Abgleich hält dabei die globale Sperre, das muss kurz bleiben.
+const V = (from, where) => `SELECT x.i FROM unnest($1::text[], $2::text[]) WITH ORDINALITY AS x(id, acc, i) ${from} WHERE ${where}`;
+export const STATE_CHECKS = {
+  checkin: V("JOIN tickets t ON t.id = x.id", "t.status = 'valid'"),
+  ticketcancel: V("JOIN tickets t ON t.id = x.id", "t.status = 'valid'"),
+  // Weitergabe: gültig nur noch bei der zuletzt protokollierten Inhaberin (sonst ungültig – dann kein Verstoß)
+  tickettransfer: V("JOIN tickets t ON t.id = x.id", "t.status = 'valid' AND t.holder_user_id IS DISTINCT FROM NULLIF(x.acc, '')"),
+  suspcommunity: V("JOIN communities c ON c.id = x.id", "c.status = 'active'"),
+  suspevent: V("JOIN activities a ON a.id = x.id", "a.status IN ('published', 'approved')"),
+  eventcancel: V("JOIN activities a ON a.id = x.id", "a.status <> 'cancelled'"),
+  tenantpause: V("JOIN tenants t ON t.id = x.id", "t.status = 'active'"),
+  orgunverify: V("JOIN providers p ON p.id = x.id", "(p.verified = 1 OR p.publication = 'published')"),
+  // Sperre je Person: Verstoß nur, wenn Community/Kanal UND Konto noch existieren, die Sperre aber fehlt
+  commban: V("JOIN communities c ON c.id = x.id JOIN users u ON u.id = x.acc", "NOT EXISTS (SELECT 1 FROM community_bans b WHERE b.community_id = x.id AND b.user_id = x.acc)"),
+  chatban: V("JOIN chat_channels c ON c.id = x.id JOIN users u ON u.id = x.acc", "NOT EXISTS (SELECT 1 FROM chat_bans b WHERE b.channel_id = x.id AND b.user_id = x.acc)"),
+  post: V("JOIN community_posts p ON p.id = x.id", "p.status <> 'deleted'"),
+  comment: V("JOIN post_comments c ON c.id = x.id", "c.status <> 'deleted'"),
+  modpost: V("JOIN community_posts p ON p.id = x.id", "p.status IN ('published', 'pending')"),
+  moddecline: V("JOIN community_posts p ON p.id = x.id", "p.status IN ('published', 'pending')"),
+  modcomment: V("JOIN post_comments c ON c.id = x.id", "c.status = 'published'"),
+  modimage: V("JOIN media m ON m.id = x.id", 'true'),
+  chat: V("JOIN chat_messages m ON m.seq::text = x.id", "m.status <> 'deleted'"),
+  modchat: V("JOIN chat_messages m ON m.seq::text = x.id", "m.status = 'published'"),
+};
+
+/**
+ * Verstöße gegen protokollierte Zustände (leere Liste = alles in Ordnung). query(sql, params) → { rows } (db.query der
+ * Datenbankschicht, ?-Platzhalter). Im Systemkontext aufrufen (RLS). Die Ausgabe nennt nur Art und Laufnummer, keine Konto-
+ * oder Inhalts-IDs (landet in Logs).
+ */
+export async function stateViolations(query, entries) {
+  const last = new Map();
+  for (const e of entries) {
+    if (e.kind !== 'content') continue;
+    const [type, ...rest] = e.ref.split(':'); const id = rest.join(':');
+    const group = STATE_GROUP[type] || type;
+    // Sperren je Person (commban/chatban) gelten je Objekt UND Konto
+    last.set(`${group}|${id}|${group === 'commban' || group === 'chatban' ? e.account : ''}`, { type, id, e });
+  }
+  const byType = new Map();
+  for (const x of last.values()) if (STATE_CHECKS[x.type]) (byType.get(x.type) || byType.set(x.type, []).get(x.type)).push(x);
+  const out = [];
+  for (const [type, list] of byType) {
+    const sql = STATE_CHECKS[type].replace('$1::text[]', '?::text[]').replace('$2::text[]', '?::text[]');
+    const rows = (await query(sql, [list.map((x) => x.id), list.map((x) => x.e.account || '')])).rows;
+    for (const r of rows) out.push({ seq: list[Number(r.i) - 1].e.seq, type });
+  }
+  return out.sort((a, b) => a.seq - b.seq);
+}
+
 export function createDeletions({ db, config, clock, secret, tickets, media }) {
   // Schlüssel: im Betrieb Pflicht und eigenständig (config); in Entwicklung/Tests aus dem Serverschlüssel abgeleitet
   const key = config.deletionLog?.key || createHmac('sha256', String(secret)).update('ciruno-deletion-log').digest('hex');
@@ -149,6 +212,12 @@ export function createDeletions({ db, config, clock, secret, tickets, media }) {
         await db.prepare('INSERT INTO account_deletions (seq, entry_hash, account_id, deleted_at, applied_at, source) VALUES (?,?,?,?,?,?)')
           .run(e.seq, e.hash, e.account || '', e.at, iso(), 'reconcile');
         stats.applied++;
+      }
+      // Phase 23: Jeder protokollierte einschränkende Zustand muss jetzt in der Datenbank gelten (Selbstprüfung). Sonst bricht
+      // der Abgleich ab – die Instanz startet nicht, restore.sh gibt den Zugang nicht frei.
+      const bad = await stateViolations(db.query, entries);
+      if (bad.length) {
+        throw new DeletionLogError('verify', `Abgleich unvollständig: ${bad.length} protokollierte Zustände gelten nicht (${bad.slice(0, 5).map((b) => `${b.type} #${b.seq}`).join(', ')}${bad.length > 5 ? ' …' : ''}).`);
       }
       // Keine Spur gelöschter Konten darf übrig sein (Selbstprüfung)
       const ids = [...new Set(entries.filter((e) => e.kind === 'account').map((e) => e.account))];

@@ -12,6 +12,7 @@
 import { loadConfig } from '../server/config.js';
 import { createDeletionLog, DeletionLogError } from '../server/deletion-log.js';
 import { createDatabase } from '../server/db.js';
+import { stateViolations } from '../server/modules/deletions.js';
 
 const [cmd, ...rest] = process.argv.slice(2);
 const out = (o) => console.log(JSON.stringify(o));
@@ -47,11 +48,14 @@ try {
         const mismatch = applied.find((a) => entries[Number(a.seq) - 1]?.hash !== a.entry_hash);
         const ids = [...new Set(entries.filter((e) => e.kind === 'account').map((e) => e.account))];
         const present = ids.length ? (await db.query('SELECT count(*)::int AS n FROM users WHERE id = ANY(?)', [ids])).rows[0].n : 0;
-        return { applied, mismatch, present };
+        // Phase 23: gelten alle protokollierten Zustände (Einlass, Stornierung, Aussetzen, Entfernen …) wirklich?
+        const violations = await stateViolations(db.query, entries);
+        return { applied, mismatch, present, violations };
       }), { readOnly: true });
-      const ok = !r.mismatch && r.present === 0 && r.applied.length === entries.length;
+      const ok = !r.mismatch && r.present === 0 && r.applied.length === entries.length && r.violations.length === 0;
       out({ ok, entries: entries.length, appliedInDatabase: r.applied.length, missing: entries.length - r.applied.length,
-        deletedAccountsStillPresent: r.present, mismatchAtSeq: r.mismatch ? Number(r.mismatch.seq) : null });
+        deletedAccountsStillPresent: r.present, mismatchAtSeq: r.mismatch ? Number(r.mismatch.seq) : null,
+        stateViolations: r.violations.length, firstViolations: r.violations.slice(0, 10) });
       if (!ok) process.exitCode = 2; // restore.sh bricht dann ab, der Zugang bleibt gesperrt
     } finally { await db.close(); }
   } else if (cmd === 'apply' && rest.includes('--after-restore')) {

@@ -20,7 +20,7 @@ Diese Anleitung ordnet die Schritte in eine ausführbare Reihenfolge.
 | Inkrementelle Routineprüfung (Anfragen gezählt) | ja, im Arbeitsspeicher und mit moto | **nein**, Kosten und Latenz messen |
 | Einlass mit Protokolleintrag: Durchsatz | ja, lokal mit Verzeichnisprotokoll (200 Scans gleichzeitig) | **nein**, mit S3 messen (siehe 4.3) |
 | PostgreSQL mit App-Rolle ohne Superuser, RLS, zwei Instanzen | ja, PostgreSQL 16 lokal, Docker-Probe (Phase 18/20) | **nein** (P1–P5) |
-| Backup, `restore.sh`, Rückfallebene | ja, Docker-Probe Phase 20/21 | **nein** (B2–B4) |
+| Backup, `restore.sh`, Rückfallebene | ja, Docker-Probe Phase 20/21 und **Phase 23** (Stand mit 023, zwei Instanzen, verkürztes Protokoll → Zugang gesperrt) | **nein** (B2–B4) |
 | PITR des Hosters | – | **nein** (B4) |
 | TLS, DNS, HSTS, Caddy mit echter Domain | Caddy lokal ohne Zertifikat | **nein** (N1–N4) |
 | E-Mail: SPF, DKIM, DMARC, Zustellung | Prüfskript gegen erfundene Domains | **nein** (M1–M5) |
@@ -135,6 +135,13 @@ Nichts Gemeinsames liegt im Arbeitsspeicher einer Instanz.
 4. Rollback-Probe: das Image aus Phase 22 gegen die Datenbank mit Migration 023 starten. Es muss den Start verweigern
    (`checkMigrationOrder`).
 5. Rückfallebene nach Prüfung löschen (`drop-fallback.sh --drop`, Frist D5).
+6. **Manuelle Eingriffe am Protokoll** nur mit erhaltenem Besitzer und erhaltenen Rechten.
+   - Die Instanzen laufen als `node`. Eine als root zurückkopierte Eintragsdatei ist für sie nicht lesbar, und
+     CIRUNO bleibt gesperrt (EACCES). Das ist in der Docker-Probe Phase 23 aufgetreten.
+   - Für Verzeichnisprotokolle deshalb `cp -p` und `chown` auf den ursprünglichen Besitzer.
+   - Bei S3 stellt sich die Frage nicht: Dort sind Einträge ohnehin unveränderlich.
+7. `restore.sh` gibt den Zugang zuletzt frei. Caddy antwortet etwa 2 s später (gemessen); eine Prüfung direkt danach
+   kann also noch „nicht erreichbar“ melden.
 
 ## 6. Was diese Anleitung nicht abdeckt
 

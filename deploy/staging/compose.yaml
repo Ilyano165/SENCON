@@ -1,0 +1,145 @@
+# CIRUNO – Staging-Umgebung (Phase 18)
+# Vollständig getrennt von Entwicklung und Betrieb: eigene Datenbank (ciruno_staging), eigene Geheimnisse (./secrets),
+# Pilotbetrieb erzwungen (CIRUNO_DEPLOYMENT=staging), echte Mails nur an freigegebene Team-Adressen, Zugang per Passwort.
+#
+# Start:   ./init-secrets.sh            (einmalig: Zufallspasswörter, Schlüssel, Zertifikate – nichts davon ins Repository)
+#          cp staging.env.example staging.env && Werte eintragen
+#          docker compose --env-file staging.env up -d --build
+# Prüfen:  docker compose ps            (alle „healthy“)
+#
+# Aufbau:  caddy (TLS, Passwortschutz, Lastverteilung) → app1, app2 (je eine CIRUNO-Instanz) → db (PostgreSQL 16, TLS)
+#          migrate läuft vor den Instanzen einmal als Eigentümerin der Datenbank; die Instanzen kennen nur die App-Rolle.
+name: ciruno-staging
+
+x-app: &app
+  image: ciruno:${CIRUNO_IMAGE_TAG:-staging}
+  build:
+    context: ../../prototype
+  restart: unless-stopped
+  read_only: true                 # Container-Dateisystem schreibgeschützt; Bilder liegen in PostgreSQL
+  tmpfs: [/tmp]
+  cap_drop: [ALL]
+  security_opt: [no-new-privileges:true]
+  environment: &appenv
+    NODE_ENV: production
+    CIRUNO_DEPLOYMENT: staging
+    CIRUNO_OPERATION: pilot
+    CIRUNO_PILOT_ALLOWLIST: nur-einladungen
+    CIRUNO_PUBLIC_URL: ${CIRUNO_PUBLIC_URL:?CIRUNO_PUBLIC_URL fehlt (staging.env)}
+    CIRUNO_TRUST_PROXY: "1"
+    CIRUNO_DB_SSL: verify-full
+    NODE_EXTRA_CA_CERTS: /run/secrets/db_ca.crt
+    DATABASE_URL_FILE: /run/secrets/database_url
+    SENCON_SECRET_FILE: /run/secrets/sencon_secret
+    CIRUNO_DB_POOL_MAX: "10"
+    CIRUNO_CONTACT_PHONE: ${CIRUNO_CONTACT_PHONE:?CIRUNO_CONTACT_PHONE fehlt (staging.env)}
+    CIRUNO_CONTACT_PHONE_HOURS: ${CIRUNO_CONTACT_PHONE_HOURS:?CIRUNO_CONTACT_PHONE_HOURS fehlt (staging.env)}
+    CIRUNO_CONTACT_EMAIL: ${CIRUNO_CONTACT_EMAIL:?CIRUNO_CONTACT_EMAIL fehlt (staging.env)}
+    # E-Mail: ohne Freigabe kein Versand (none). Für Tests mit echtem Versand siehe staging.env.example.
+    CIRUNO_MAIL_PROVIDER: ${CIRUNO_MAIL_PROVIDER:-none}
+    CIRUNO_MAIL_FROM: ${CIRUNO_MAIL_FROM:-}
+    CIRUNO_MAIL_PROJECT_ID: ${CIRUNO_MAIL_PROJECT_ID:-}
+    CIRUNO_MAIL_RECIPIENT_ALLOWLIST: ${CIRUNO_MAIL_RECIPIENT_ALLOWLIST:-}
+    # Phase 19: Löschprotokoll außerhalb der Datenbank. Staging: eigenes Volume (nicht im Datenbank-Volume, nicht im pg_dump).
+    # Betrieb: besser ein S3-Bucket mit Versionierung + Objektsperre bei getrenntem Konto (siehe 20_DEPLOYMENT_ANLEITUNG.md).
+    CIRUNO_DELETION_LOG: ${CIRUNO_DELETION_LOG:-dir:/var/lib/ciruno/deletion-log}
+    CIRUNO_DELETION_LOG_KEY_FILE: /run/secrets/deletion_log_key
+    # Phase 20: Zeuge (Kontrollpunkte gegen ein verkürztes Protokoll) – eigenes Volume. Im Betrieb: zweiter S3-Bucket mit Objektsperre.
+    CIRUNO_DELETION_LOG_WITNESS: ${CIRUNO_DELETION_LOG_WITNESS:-dir:/var/lib/ciruno/deletion-log-witness}
+    CIRUNO_DELETION_LOG_CHECK_SECONDS: ${CIRUNO_DELETION_LOG_CHECK_SECONDS:-300}   # Staging: alle 5 Minuten (Betrieb: nach Kosten des Speichers festlegen)
+  secrets: [database_url, sencon_secret, db_ca.crt, deletion_log_key]
+  volumes:
+    - deletionlog:/var/lib/ciruno/deletion-log   # gemeinsam für alle Instanzen (gleiches Protokoll)
+    - deletionwitness:/var/lib/ciruno/deletion-log-witness
+  depends_on:
+    migrate: { condition: service_completed_successfully }
+  networks: [intern, egress]   # egress: nur ausgehend (Mailanbieter), keine veröffentlichten Ports
+
+services:
+  db:
+    image: postgres:16-bookworm
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ciruno_admin                    # nur für die Einrichtung; CIRUNO selbst nutzt es nie
+      POSTGRES_PASSWORD_FILE: /run/secrets/db_admin_password
+      POSTGRES_DB: postgres
+      POSTGRES_INITDB_ARGS: --auth-host=scram-sha-256
+    secrets: [db_admin_password, db_owner_password, db_app_password, db_server.crt, db_server.key]
+    volumes:
+      - dbdata:/var/lib/postgresql/data
+      - ./db-init:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ciruno_admin -d ciruno_staging -h 127.0.0.1"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+    networks: [intern]
+    # kein „ports:“ – die Datenbank ist nur im internen Netz erreichbar
+
+  migrate:
+    image: ciruno:${CIRUNO_IMAGE_TAG:-staging}
+    build:
+      context: ../../prototype
+    command: ["node", "scripts/db-migrate.js"]
+    restart: "no"
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    environment:
+      NODE_ENV: production
+      CIRUNO_DB_SSL: verify-full
+      NODE_EXTRA_CA_CERTS: /run/secrets/db_ca.crt
+      DATABASE_URL_FILE: /run/secrets/database_url                 # nur, um die App-Rolle für die Rechtevergabe zu kennen
+      CIRUNO_MIGRATION_DATABASE_URL_FILE: /run/secrets/migration_database_url
+    secrets: [database_url, migration_database_url, db_ca.crt]
+    depends_on:
+      db: { condition: service_healthy }
+    networks: [intern]
+
+  app1: *app
+  app2: *app
+
+  caddy:
+    image: caddy:2
+    restart: unless-stopped
+    ports:
+      - "${CADDY_HTTP_PORT:-80}:80"
+      - "${CADDY_HTTPS_PORT:-443}:443"
+    environment:
+      SITE_ADDRESS: ${SITE_ADDRESS:?SITE_ADDRESS fehlt (staging.env)}
+      CADDY_TLS: ${CADDY_TLS:-internal}
+      STAGING_USER: ${STAGING_USER:?STAGING_USER fehlt (staging.env)}
+      STAGING_PASSWORD_HASH: ${STAGING_PASSWORD_HASH:?STAGING_PASSWORD_HASH fehlt (init-secrets.sh)}
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddydata:/data
+      - caddyconfig:/config
+    depends_on:
+      app1: { condition: service_healthy }
+      app2: { condition: service_healthy }
+    networks: [intern, extern]
+
+secrets:
+  database_url: { file: ./secrets/database_url }
+  migration_database_url: { file: ./secrets/migration_database_url }
+  sencon_secret: { file: ./secrets/sencon_secret }
+  deletion_log_key: { file: ./secrets/deletion_log_key }
+  db_admin_password: { file: ./secrets/db_admin_password }
+  db_owner_password: { file: ./secrets/db_owner_password }
+  db_app_password: { file: ./secrets/db_app_password }
+  db_ca.crt: { file: ./secrets/db_ca.crt }
+  db_server.crt: { file: ./secrets/db_server.crt }
+  db_server.key: { file: ./secrets/db_server.key }
+
+volumes:
+  dbdata:
+  deletionwitness:
+  deletionlog:
+  caddydata:
+  caddyconfig:
+
+networks:
+  intern:
+    internal: true    # Datenbank, Migration, Instanzen, Proxy untereinander – ohne Weg ins Internet
+  egress: {}          # nur die Instanzen: ausgehend zum Mailanbieter
+  extern: {}          # nur Caddy: eingehend 80/443

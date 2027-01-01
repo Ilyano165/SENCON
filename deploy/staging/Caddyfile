@@ -1,0 +1,35 @@
+# CIRUNO Staging – Reverse Proxy (Caddy 2)
+# TLS: CADDY_TLS=internal (eigene lokale CA, für Tests ohne Domain) oder eine E-Mail-Adresse für Let's Encrypt (echte Domain).
+# Zugang nur mit Passwort (basic_auth) – Staging ist keine öffentliche Seite.
+{
+	admin off
+}
+
+{$SITE_ADDRESS} {
+	tls {$CADDY_TLS}
+	encode gzip
+
+	basic_auth {
+		{$STAGING_USER} {$STAGING_PASSWORD_HASH}
+	}
+
+	# Zwei Instanzen; Caddy prüft sie selbst und schickt keine Anfragen an eine Instanz ohne Lebenszeichen
+	reverse_proxy app1:4000 app2:4000 {
+		lb_policy round_robin
+		lb_try_duration 5s
+		health_uri /api/health
+		health_interval 10s
+		health_timeout 3s
+		# Echtzeit (Chat) läuft über lang offene Antworten: sofort weiterreichen
+		flush_interval -1
+	}
+
+	# Zusätzlich zu robots.txt und X-Robots-Tag aus CIRUNO: Staging nie in Suchmaschinen
+	header >X-Robots-Tag "noindex, nofollow"
+
+	log {
+		output stdout
+		format json
+		# keine Kopfzeilen mit Zugangsdaten oder Sitzungen im Protokoll
+	}
+}

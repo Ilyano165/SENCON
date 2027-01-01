@@ -1,0 +1,13 @@
+# Nur nach ausdrücklicher Freigabe des echten Versands: ergänzt den API-Schlüssel des Mailanbieters als Docker-Secret.
+# Voraussetzung: ./secrets/mail_api_key (nur der Schlüssel, eine Zeile), in staging.env CIRUNO_MAIL_PROVIDER=scaleway,
+# CIRUNO_MAIL_FROM, CIRUNO_MAIL_PROJECT_ID und CIRUNO_MAIL_RECIPIENT_ALLOWLIST (nur Team-Adressen!) gesetzt.
+# Start: docker compose -f compose.yaml -f compose.mail.yaml --env-file staging.env up -d
+x-mail: &mail
+  environment:
+    CIRUNO_MAIL_API_KEY_FILE: /run/secrets/mail_api_key
+  secrets: [database_url, sencon_secret, db_ca.crt, mail_api_key]
+services:
+  app1: *mail
+  app2: *mail
+secrets:
+  mail_api_key: { file: ./secrets/mail_api_key }

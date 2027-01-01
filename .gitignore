@@ -1,0 +1,25 @@
+# CIRUNO – was nie ins Repository gehört (gilt für das ganze Projekt)
+# Zugangsdaten und Umgebungen
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+*.p12
+secrets/
+staging.env
+# Lokale Daten, Datenbanken, Sicherungen, Uploads
+/prototype/data/
+*.sqlite
+*.sqlite3
+*.db
+*.dump
+*.sql.gz
+*.tar.gz
+backups/
+# Abhängigkeiten, Testartefakte, Editoren
+node_modules/
+test-results/
+playwright-report/
+.DS_Store
+*.log

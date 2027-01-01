@@ -1,0 +1,4 @@
+# Geheimnisse, lokale Einstellungen und Sicherungen der Staging-Umgebung: nie ins Repository
+secrets/
+staging.env
+backups/

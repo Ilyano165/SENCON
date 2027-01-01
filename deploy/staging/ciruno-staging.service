@@ -1,0 +1,21 @@
+# systemd-Unit: startet den Staging-Stack nach einem Serverneustart (zusätzlich zu „restart: unless-stopped“).
+# Installation (auf dem Server, als root):
+#   cp ciruno-staging.service /etc/systemd/system/ && systemctl daemon-reload
+#   systemctl enable --now docker ciruno-staging
+# Pfad /opt/ciruno/deploy/staging an den tatsächlichen Ort anpassen.
+[Unit]
+Description=CIRUNO Staging (Docker Compose)
+Requires=docker.service
+After=docker.service network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+WorkingDirectory=/opt/ciruno/deploy/staging
+ExecStart=/usr/bin/docker compose --env-file staging.env up -d --no-build --wait
+ExecStop=/usr/bin/docker compose --env-file staging.env stop
+TimeoutStartSec=300
+
+[Install]
+WantedBy=multi-user.target

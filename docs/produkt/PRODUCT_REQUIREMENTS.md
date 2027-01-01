@@ -1,4 +1,4 @@
-# SENCON: Produktanforderungen (PRD)
+# CIRUNO: Produktanforderungen (PRD)
 
 **Stand:** 7. Dezember 2026 · **Version 2** (nach der zweiten Produktprüfung) · **Gilt für:** Pilot (P0) und Folgestufe (P1)
 Kennzeichnung: **[F]** Fakt · **[A]** Annahme · **[H]** Hypothese · **[E]** Entscheidung
@@ -22,7 +22,7 @@ Sicherheitsanforderungen (`SAF-…`): [SAFETY_AND_TRUST](SAFETY_AND_TRUST.md) ·
 | **Person** | Registrierte Privatnutzerin oder registrierter Privatnutzer ab 18 Jahren |
 | **Gast** | Nicht angemeldete Besucherin oder nicht angemeldeter Besucher. Kann alles ansehen, aber sich nicht anmelden. |
 | **Anbieter** | Verifizierte Organisation, die Aktivitäten veröffentlicht. Typen im Pilot: `Verein`, `Institution` (Kommune, VHS, Bibliothek, Wohlfahrtsverband, Kirchengemeinde, Stadtteilzentrum), `Initiative` (informelle Gruppe **mit Referenzpartner**). Später: `Gewerblich` (P1), `Gastgeber` (Privatperson, P2). |
-| **Verantwortliche Person** | Die vom Anbieter benannte Person (Vor- und Nachname, Telefon, E-Mail), die gegenüber SENCON für die Angaben und die Ansprechpersonen einsteht |
+| **Verantwortliche Person** | Die vom Anbieter benannte Person (Vor- und Nachname, Telefon, E-Mail), die gegenüber CIRUNO für die Angaben und die Ansprechpersonen einsteht |
 | **Aktivität** | Ein Angebot mit gleichbleibendem Inhalt, zum Beispiel „Lauftreff Stadtpark“. Einmalig oder wiederkehrend. |
 | **Termin** | Ein konkretes Datum mit Uhrzeit einer Aktivität. Anmeldungen beziehen sich immer auf genau einen Termin. |
 | **Erwartungskarte** | Strukturierte Pflichtangaben dazu, was einen bei der Aktivität erwartet (§5.3) |
@@ -33,14 +33,14 @@ Sicherheitsanforderungen (`SAF-…`): [SAFETY_AND_TRUST](SAFETY_AND_TRUST.md) ·
 | **Erstbesuch** | Anmeldung einer Person zu einer Aktivität, bei der sie nach eigener Angabe noch nie war |
 | **Abholbestätigung** | 1-Klick-Bestätigung des Anbieters am Vortag, wer die angemeldeten Neuen abholt |
 | **Bestätigte Teilnahme** | Teilnahme, die durch die Person („war da“), durch den Anbieter (Erscheinensbestätigung) **oder** durch die Wiederkehr-Abfrage nach 21 Tagen belegt ist |
-| **Community-Team** | SENCON-Mitarbeitende in der Pilotstadt (Anbieterpflege, Prüfung, Telefon, Moderation) |
+| **Community-Team** | CIRUNO-Mitarbeitende in der Pilotstadt (Anbieterpflege, Prüfung, Telefon, Moderation) |
 | **Team-Konsole** | Internes Werkzeug des Community-Teams |
 
 ## 2. Zielgruppen und Priorisierung
 
 | Prio | Zielgruppe | Bedürfnis | Was das Produkt dafür leisten muss | Belege und Status |
 |---|---|---|---|---|
-| **1a** | **Übergang in den Ruhestand** (Kern 58–72) | Neue Struktur, neue Kontakte, Neues ausprobieren | Wochenübersicht, Erstbesuch | Kontakte aus dem Beruf nehmen im Ruhestand ab [F] ([Apotheken Umschau / Uni Vechta](https://www.apotheken-umschau.de/gesund-bleiben/rente-warum-nachbarn-im-alter-wichtiger-werden-1252613.html)); Bedarf an SENCON [H] |
+| **1a** | **Übergang in den Ruhestand** (Kern 58–72) | Neue Struktur, neue Kontakte, Neues ausprobieren | Wochenübersicht, Erstbesuch | Kontakte aus dem Beruf nehmen im Ruhestand ab [F] ([Apotheken Umschau / Uni Vechta](https://www.apotheken-umschau.de/gesund-bleiben/rente-warum-nachbarn-im-alter-wichtiger-werden-1252613.html)); Bedarf an CIRUNO [H] |
 | **1b** | **Neu Zugezogene** (55–75) | Anschluss vor Ort, Orientierung | Entdecken ohne Vorwissen, Erstbesuch | [H] |
 | **1c** | **Anbieter mit NW-Zusage** (Vereine, Initiativen, VHS, kommunale Einrichtungen) | Neue Mitglieder, wenig Aufwand | Pflege in unter 10 Minuten, Pflege durch das Team, druckbare Liste | rund 616.000 e. V. [F] ([Statista/ZiviZ](https://de.statista.com/themen/11714/zivilgesellschaft-in-deutschland)); Bedarf an Nachwuchs [H] |
 | **2** | **Kommunen, Kreise, Wohnungsunternehmen** | Teilhabe, Quartiersleben, Nachweis | Pilotbetrieb, aggregierte Berichte | Zahlungsbereitschaft [H], siehe [BUSINESS_MODEL](BUSINESS_MODEL.md) |
@@ -56,7 +56,7 @@ Sicherheitsanforderungen (`SAF-…`): [SAFETY_AND_TRUST](SAFETY_AND_TRUST.md) ·
 | PLT-01 | Responsive Web-App (Mobil zuerst, auch am Desktop nutzbar). **Keine nativen Apps, keine Installation nötig.** | P0 |
 | PLT-02 | Jede Aktivität und jeder Termin hat eine teilbare URL mit Vorschau (Open Graph) für WhatsApp und E-Mail. | P0 |
 | PLT-03 | Benachrichtigungskanäle: **E-Mail** (Standard) und **SMS** (bei Registrierung per Mobilnummer oder auf Wunsch für Erinnerungen und kurzfristige Absagen) | P0 |
-| PLT-04 | Seite „So funktioniert SENCON“ (eine Seite, 5 Schritte mit Bildern) und Team-Telefon mit Sprechzeiten im Fuß jeder Seite | P0 |
+| PLT-04 | Seite „So funktioniert CIRUNO“ (eine Seite, 5 Schritte mit Bildern) und Team-Telefon mit Sprechzeiten im Fuß jeder Seite | P0 |
 | PLT-05 | Web-Push, Installierbarkeit als PWA | P1 |
 | PLT-06 | Native Apps (iOS/Android) | P1 |
 
@@ -131,7 +131,7 @@ Das Profil ist **kein Selbstdarstellungsraum**. Im P0 dient es nur Erreichbarkei
 | ACT-04 | Freie Beschreibung (max. 1.500 Zeichen, **keine Links**; einziger Link: verifizierte Webseite des Anbieters) | P0 |
 | ACT-05 | Fotos (max. 5) | P0 |
 | ACT-06 | Bei Serien: die nächsten 6 Termine, jeweils einzeln wählbar | P0 |
-| ACT-07 | Teilnahmehinweis: „**8 über SENCON angemeldet, davon 3 zum ersten Mal**“ (nur Zahlen) | P0 |
+| ACT-07 | Teilnahmehinweis: „**8 über CIRUNO angemeldet, davon 3 zum ersten Mal**“ (nur Zahlen) | P0 |
 | ACT-08 | Merken, Teilen, „In Kalender“ (.ics) | P0 |
 | ACT-09 | „Angaben bestätigt am TT.MM.JJJJ“ | P0 |
 | ACT-10 | „Problem melden“ (falsche Angaben, findet nicht statt, unangemessen, Verkauf/Werbung, Sonstiges) | P0 |
@@ -195,7 +195,7 @@ Im P0 findet das Kennenlernen **offline** statt: Neue treffen sich am Neuen-Tref
 | NEW-06 | **„Niemand da?“-Ablauf** (in Bestätigung, Erinnerung und „Ihr erster Besuch“): 1. bis Beginn + 5 Min. am Treffpunkt warten; 2. Treffpunkt-Telefon anrufen (Diensttelefon des Anbieters oder Telefon der Ansprechperson **mit deren Zustimmung**, sonst Team-Telefon); 3. sonst direkt zum Startpunkt gehen oder abbrechen, ohne Nachteile. In der Nachbereitung erscheint dann automatisch „Wurden Sie abgeholt?“ (FUP-03). | P0 |
 | NEW-07 | Kurzfristige Abmeldung eines Erstbesuchers erscheint in der Abholbestätigung bzw. wird dem Anbieter mitgeteilt (wenn < 24 h). | P0 |
 | NEW-08 | Gemeinsam mit anderen Neuen hingehen (Vermittlung) | P1 |
-| NEW-09 | Ehrenamtliche SENCON-Lotsen | P2 |
+| NEW-09 | Ehrenamtliche CIRUNO-Lotsen | P2 |
 
 **Akzeptanzkriterien:**
 - 100 % der Anrufwünsche sind 24 h vor dem Termin erledigt oder als „nicht erreicht“ dokumentiert, mit Nachricht an die Person.
@@ -212,7 +212,7 @@ Im P0 findet das Kennenlernen **offline** statt: Neue treffen sich am Neuen-Tref
 | FUP-04 | Bei *war da*: „Haben Sie jemanden kennengelernt, den Sie gern wiedersehen würden?“ *Ja, Kontakt ausgetauscht* · *Ja, aber keine Gelegenheit* · *Nein*. Dient nur der Messung (Auslöser für P1, SOC-02). | P0 |
 | FUP-05 | Bei *war nicht meins*: optionaler Grund (zu anstrengend · zu groß · zu weit · Menschen passten nicht · **anders als beschrieben** · anderes) → 2 Alternativen; der Grund fließt in die Passung ein (§7.3). „Anders als beschrieben“ geht zusätzlich an das Team (Qualität der Erwartungskarte). | P0 |
 | FUP-06 | Bei *war nicht da*: kein Vorwurf, nur „Nächster Termin?“ | P0 |
-| FUP-07 | **Tag + 21:** „Waren Sie seit Ihrem ersten Besuch wieder bei [Aktivität]?“ *Ja, mehrmals* · *Ja, einmal* · *Nein*. Nur nach Erstbesuchen, nur einmal. Grund: Wer zu einer wöchentlichen Gruppe wiederkommt, meldet sich meist nicht erneut über SENCON an [A], ohne diese Frage würde Wiederkehr systematisch unterschätzt. | P0 |
+| FUP-07 | **Tag + 21:** „Waren Sie seit Ihrem ersten Besuch wieder bei [Aktivität]?“ *Ja, mehrmals* · *Ja, einmal* · *Nein*. Nur nach Erstbesuchen, nur einmal. Grund: Wer zu einer wöchentlichen Gruppe wiederkommt, meldet sich meist nicht erneut über CIRUNO an [A], ohne diese Frage würde Wiederkehr systematisch unterschätzt. | P0 |
 | FUP-08 | **Erscheinensbestätigung durch den Anbieter**: Tag + 1, eine E-Mail: „Sind diese Neuen gekommen? Monika [ja/nein] · Ingrid [ja/nein]“. Optional, 1 Klick pro Person. | P0 |
 
 ### 5.8 Empfehlungen
@@ -250,7 +250,7 @@ Zeitplan: [USER_FLOWS §Benachrichtigungsplan](USER_FLOWS.md#benachrichtigungspl
 
 ## 6. Anbieter
 
-### 6.1 Wie Aktivitäten auf SENCON gelangen [E]
+### 6.1 Wie Aktivitäten auf CIRUNO gelangen [E]
 
 | Quelle | Weg im Pilot | Ab P1 | Pflege |
 |---|---|---|---|
@@ -347,7 +347,7 @@ Die Team-Konsole darf schlicht sein (Admin-Framework). Selten vorkommende Fälle
 ## 9. Barrierefreiheit (P0) [E]
 
 WCAG 2.2 AA · 200 % Schriftgröße ohne Umbruchfehler · Touch-Ziele ≥ 44 × 44 px · keine reine Gestensteuerung · Kontrast ≥ 4,5:1 · Tests mit VoiceOver und TalkBack · Sie-Form, einfache, erwachsene Sprache · jede Aktion aus E-Mail und SMS mit einem Tipp.
-Rechtslage: Kleinstunternehmen, die Dienstleistungen erbringen, sind vom BFSG ausgenommen [F] ([IHK Schwaben](https://www.ihk.de/schwaben/produktmarken/beratung-und-service/recht-und-steuern/onlinerecht/barrierefreiheitsstaerkungsgesetz-6292836)). Ob SENCON in den Anwendungsbereich fiele, ist **nicht geprüft**. Der Standard gilt unabhängig davon.
+Rechtslage: Kleinstunternehmen, die Dienstleistungen erbringen, sind vom BFSG ausgenommen [F] ([IHK Schwaben](https://www.ihk.de/schwaben/produktmarken/beratung-und-service/recht-und-steuern/onlinerecht/barrierefreiheitsstaerkungsgesetz-6292836)). Ob CIRUNO in den Anwendungsbereich fiele, ist **nicht geprüft**. Der Standard gilt unabhängig davon.
 
 ## 10. Messung (P0)
 

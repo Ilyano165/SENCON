@@ -1,4 +1,4 @@
-# SENCON: Funktionsprioritäten
+# CIRUNO: Funktionsprioritäten
 
 **Stand:** 7. Dezember 2026 · **Version 2** (nach der zweiten Produktprüfung; ersetzt Version 1)
 IDs verweisen auf [PRODUCT_REQUIREMENTS](PRODUCT_REQUIREMENTS.md), Entscheidungen (D-xx) auf [PRODUCT_DECISIONS](PRODUCT_DECISIONS.md).
@@ -37,7 +37,7 @@ IDs verweisen auf [PRODUCT_REQUIREMENTS](PRODUCT_REQUIREMENTS.md), Entscheidunge
 |---|---|---|
 | Responsive Web-App, teilbare Links mit Vorschau | PLT-01, 02 | Erreichbar ohne Installation; Verbreitung über WhatsApp-Links und Anbieter |
 | E-Mail + SMS | PLT-03 | Erinnerungen und Absagen müssen ankommen, auch ohne App |
-| „So funktioniert SENCON“ + Team-Telefon | PLT-04 | Einstieg für Menschen mit wenig digitaler Erfahrung; Rückfallebene bei jedem Problem |
+| „So funktioniert CIRUNO“ + Team-Telefon | PLT-04 | Einstieg für Menschen mit wenig digitaler Erfahrung; Rückfallebene bei jedem Problem |
 | Ansehen ohne Konto; Konto erst bei „Ich komme“ | ACC-01, 02 | Keine Hürde vor dem ersten Nutzen |
 | Login per Einmalcode, 1-Tipp-Links ohne Login | ACC-03–05 | Keine Passwörter; jede Pflichtaktion ist aus E-Mail/SMS mit einem Tipp erledigt |
 | 18+ und Gemeinschaftsregeln | ACC-06 | Rechtliche und soziale Grundlage für Treffen |
@@ -118,7 +118,7 @@ IDs verweisen auf [PRODUCT_REQUIREMENTS](PRODUCT_REQUIREMENTS.md), Entscheidunge
 | Doppeltes Ja | SOC-02 | wie oben; zusätzlich Telefonverifizierung (SAF-07) | Kontaktaustausch zwischen Fremden (D-10) |
 | Gemeinsam mit anderen Neuen hingehen | NEW-08 | ≥ 20 % der Erstbesucher wünschen das in Interviews/Freitext **und** Abholquote ≥ 85 % | Treffpunkt löst das Problem bereits (D-07) |
 | Termin-Chat (moderiert) | SOC-04 | Belegter Bedarf, Moderationskapazität vorhanden | Höchste Moderationslast |
-| Web-Push, PWA | PLT-05 | > 30 % nutzen SENCON mehrmals im Monat | iOS-Einschränkung [F] |
+| Web-Push, PWA | PLT-05 | > 30 % nutzen CIRUNO mehrmals im Monat | iOS-Einschränkung [F] |
 | Native Apps | PLT-06 | wie oben, nach PLT-05 | Kosten, Store-Freigaben |
 | Passkeys | ACC-07 | Login-Supportfälle > 5 % | Code-Login reicht |
 | Telefonverifizierung | SAF-07 | mit SOC-01/02 | Ohne Sichtbarkeit nicht nötig |
@@ -134,7 +134,7 @@ IDs verweisen auf [PRODUCT_REQUIREMENTS](PRODUCT_REQUIREMENTS.md), Entscheidunge
 
 | Funktion | IDs | Bedingung |
 |---|---|---|
-| Ehrenamtliche SENCON-Lotsen | NEW-09 | Belegter Bedarf über NEW-08 hinaus; Schulung, Versicherung, Verifizierung geklärt |
+| Ehrenamtliche CIRUNO-Lotsen | NEW-09 | Belegter Bedarf über NEW-08 hinaus; Schulung, Versicherung, Verifizierung geklärt |
 | Private Gastgeber | — | Sicherheitskonzept für Privatpersonen, Versicherung, Erfahrung aus P1 (D-13) |
 | Buchung und Zahlung | REG-05 | Kostenpflichtige Angebote relevant; Erlösmodell (siehe [BUSINESS_MODEL](BUSINESS_MODEL.md)) |
 | Schnittstellen zu Vereinssoftware, VHS-Systemen | ANB-15 | ≥ 3 Städte |

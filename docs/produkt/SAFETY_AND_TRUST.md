@@ -1,4 +1,4 @@
-# SENCON: Sicherheit, Datenschutz und Vertrauen
+# CIRUNO: Sicherheit, Datenschutz und Vertrauen
 
 **Stand:** 7. Dezember 2026 · **Version 2** (nach der zweiten Produktprüfung)
 Kennzeichnung: **[F]** Fakt · **[A]** Annahme · **[H]** Hypothese · **[E]** Entscheidung · Prioritäten wie in [FEATURE_PRIORITIES](FEATURE_PRIORITIES.md)
@@ -10,7 +10,7 @@ Kennzeichnung: **[F]** Fakt · **[A]** Annahme · **[H]** Hypothese · **[E]** E
 
 ## 1. Risiken
 
-SENCON bringt einander unbekannte Menschen physisch zusammen. Die Zielgruppe ist Ziel bekannter Betrugsmaschen [A; Größenordnung ist mit dem BKA-Lagebild bzw. den Verbraucherzentralen zu belegen].
+CIRUNO bringt einander unbekannte Menschen physisch zusammen. Die Zielgruppe ist Ziel bekannter Betrugsmaschen [A; Größenordnung ist mit dem BKA-Lagebild bzw. den Verbraucherzentralen zu belegen].
 
 | # | Risiko | Wahrscheinlichkeit [A] | Schwere | Hauptmaßnahme im Pilot |
 |---|---|---|---|---|
@@ -29,7 +29,7 @@ SENCON bringt einander unbekannte Menschen physisch zusammen. Die Zielgruppe ist
 1. **Sicher als Standard.** Teilen ist immer eine aktive, umkehrbare Entscheidung.
 2. **Kontext statt Kontakt.** Begegnungen entstehen über Aktivitäten, nicht über Profile.
 3. **Öffentlich zuerst.** Treffpunkte und Aktivitäten nur an öffentlichen oder institutionellen Orten.
-4. **Vertrauen über Organisationen.** Im Pilot veröffentlichen nur Organisationen, die SENCON persönlich kennt oder die ein bekannter Referenzpartner bestätigt. Keine Privatpersonen als Veranstalter.
+4. **Vertrauen über Organisationen.** Im Pilot veröffentlichen nur Organisationen, die CIRUNO persönlich kennt oder die ein bekannter Referenzpartner bestätigt. Keine Privatpersonen als Veranstalter.
 5. **Wenige Daten.** Was nicht erhoben wird, kann nicht missbraucht werden oder verloren gehen.
 6. **Einfach bleiben.** Schutzmaßnahmen verlängern die Grundanmeldung nicht über 4 Bildschirme.
 
@@ -114,7 +114,7 @@ SENCON bringt einander unbekannte Menschen physisch zusammen. Die Zielgruppe ist
 
 | ID | Maßnahme | Prio |
 |---|---|---|
-| SAF-20 | **Keine Nachrichten zwischen Personen.** Fragen gehen nur an Anbieter, vermittelt über SENCON; Anbieter sehen keine E-Mail-Adressen. | P0 |
+| SAF-20 | **Keine Nachrichten zwischen Personen.** Fragen gehen nur an Anbieter, vermittelt über CIRUNO; Anbieter sehen keine E-Mail-Adressen. | P0 |
 | SAF-21 | Anbieterantworten werden automatisch auf Links, Bankdaten (IBAN) und Zahlungsaufforderungen geprüft (einfache Mustererkennung). **Nur bei einem Treffer** wird die Antwort vor der Zustellung dem Team zur Freigabe vorgelegt. Telefonnummern sind erlaubt, wenn es die Nummer des Anbieters oder der Ansprechperson ist. | P0 |
 | SAF-22 | Doppeltes Ja (P1): Kontaktdaten nur bei Gegenseitigkeit und einzeln gewählter Freigabe; einseitige Wahl unsichtbar, verfällt nach 14 Tagen; Sicherheitshinweis „Öffentlich treffen, nie Geld überweisen“ | P1 |
 | SAF-23 | Termin-Chat (P1): nur Angemeldete, Meldefunktion, Mustererkennung (Geldbitten, Bankdaten, externe Links) | P1 |
@@ -139,7 +139,7 @@ SENCON bringt einander unbekannte Menschen physisch zusammen. Die Zielgruppe ist
 | SAF-42 | Maßnahmen gegen Anbieter und Ansprechpersonen: Aussetzung der Aktivität, Entzug der Verifizierung, Sperre der Ansprechperson | P0 |
 | SAF-43 | Begründung jeder Maßnahme an die Betroffenen; Widerspruch per E-Mail; Entscheidung durch eine andere Person im Team | P0 |
 | SAF-44 | **Blockieren zwischen Personen**: im Pilot nicht nötig, da Personen einander nicht sehen. Wer jemanden bei einem Termin nicht wiedersehen möchte, meldet das; das Team informiert den Anbieter (ohne Namen der meldenden Person, wenn gewünscht). Technisch lässt sich ein Wiedersehen nicht verhindern; das wird ehrlich gesagt. | P0 (Prozess) |
-| SAF-45 | Notfallhinweis: „Bei Gefahr: 110“. SENCON ist keine Notrufstelle. | P0 |
+| SAF-45 | Notfallhinweis: „Bei Gefahr: 110“. CIRUNO ist keine Notrufstelle. | P0 |
 | SAF-46 | Gemeinschaftsregeln in 5 Punkten (respektvoll, ehrlich, nichts verkaufen, kein Geld leihen oder verlangen, Grenzen achten) | P0 |
 
 ### 6.3 Wenn die Ansprechperson nicht erscheint
@@ -201,7 +201,7 @@ Unbeantwortete Fragen (> 48 h) zählen wie folgt: dreimal in 8 Wochen = 1 Fall.
 
 ## 10. Verantwortlichkeiten (Arbeitsstand, rechtlich zu prüfen)
 
-| Bereich | SENCON | Anbieter | Person |
+| Bereich | CIRUNO | Anbieter | Person |
 |---|---|---|---|
 | Richtigkeit der Angaben zur Aktivität | prüft stichprobenartig, entfernt bei Verstoß | **verantwortlich** | — |
 | Durchführung, Sicherheit am Ort, Verkehrssicherung, Versicherung | — (vermittelt nur) | **verantwortlich** | eigene Sorgfalt |
@@ -212,16 +212,16 @@ Unbeantwortete Fragen (> 48 h) zählen wie folgt: dreimal in 8 Wochen = 1 Fall.
 | Meldungen, Sperren | **verantwortlich** | wirkt mit | meldet |
 | Eigenes Verhalten | — | — | **verantwortlich** (Gemeinschaftsregeln) |
 
-Offen und **vor Vertragsabschluss mit Anbietern rechtlich zu klären**: Datenschutzrolle von SENCON und Anbieter bei der Teilnehmerliste (getrennte Verantwortliche, gemeinsame Verantwortung oder Auftragsverarbeitung), Haftungsausschlüsse in AGB, Notwendigkeit einer eigenen Vermittler-Haftpflichtversicherung.
+Offen und **vor Vertragsabschluss mit Anbietern rechtlich zu klären**: Datenschutzrolle von CIRUNO und Anbieter bei der Teilnehmerliste (getrennte Verantwortliche, gemeinsame Verantwortung oder Auftragsverarbeitung), Haftungsausschlüsse in AGB, Notwendigkeit einer eigenen Vermittler-Haftpflichtversicherung.
 
 ## 11. Rechtliche Punkte (Stand der Recherche, keine Rechtsprüfung)
 
 | Thema | Stand |
 |---|---|
 | Digital Services Act | Art. 19 nimmt Kleinst- und Kleinunternehmen von den Zusatzpflichten für Online-Plattformen (Abschnitt 3) aus, außer Art. 24 Abs. 3 [F] ([lexmea, Art. 19 DSA](https://lexmea.de/de/gesetz/dsa/art-19); [WKO](https://www.wko.at/service/wirtschaftsrecht-gewerberecht/digital-services-act-dsa.html)). Melde- und Abhilfeverfahren für Hostingdienste gelten voraussichtlich unabhängig von der Größe [A, Wortlaut Art. 16 nicht geprüft]. SAF-40–43 sind so gestaltet, dass sie diese Anforderungen voraussichtlich erfüllen. |
-| BFSG | Ausnahme für Kleinstunternehmen mit Dienstleistungen [F] ([IHK Schwaben](https://www.ihk.de/schwaben/produktmarken/beratung-und-service/recht-und-steuern/onlinerecht/barrierefreiheitsstaerkungsgesetz-6292836)); Anwendbarkeit auf SENCON ungeprüft; WCAG 2.2 AA gilt unabhängig davon [E]. |
+| BFSG | Ausnahme für Kleinstunternehmen mit Dienstleistungen [F] ([IHK Schwaben](https://www.ihk.de/schwaben/produktmarken/beratung-und-service/recht-und-steuern/onlinerecht/barrierefreiheitsstaerkungsgesetz-6292836)); Anwendbarkeit auf CIRUNO ungeprüft; WCAG 2.2 AA gilt unabhängig davon [E]. |
 | DSGVO | Rechtsgrundlagen pro Verarbeitung, DSFA, Auftragsverarbeitungsverträge, Verzeichnis der Verarbeitungstätigkeiten, ggf. Datenschutzbeauftragter, Art. 9 (SAF-51) |
 | Wochenübersicht | Ausdrückliches Opt-in (NOT-07); ob sie werberechtlich als Werbung gilt, ist ungeprüft. Das Opt-in ist die konservative Lösung. |
 | Vereine | Die Teilnehmerliste enthält keine Kontaktdaten. Das vermeidet die bekannte Problematik der Kontaktweitergabe in Vereinen (vgl. die Linie der Sportverbände zu WhatsApp-Gruppen [F], [LSB Niedersachsen](https://www.lsb-niedersachsen.de/fileadmin/user_upload/Fragenkatalog_29112019.pdf)). |
 | AGB, Haftung, Versicherung | §10 |
-| Marke | „SENCON“ ungeprüft ([Strategiebericht Kap. 10](../strategie/SENCON_Strategiebericht.md#10-namensprüfung-sencon)) |
+| Marke | „CIRUNO“ ungeprüft ([Strategiebericht Kap. 10](../strategie/SENCON_Strategiebericht.md#10-namensprüfung-sencon)) |

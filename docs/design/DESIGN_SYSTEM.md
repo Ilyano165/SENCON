@@ -1,4 +1,4 @@
-# SENCON Designsystem (Prototyp v1)
+# CIRUNO Designsystem (Prototyp v1)
 
 Stand: 8. Dezember 2026 (nach der abschließenden Konsistenzprüfung). Grundlage sind [PRODUCT_DECISIONS.md](../produkt/PRODUCT_DECISIONS.md) und die übrigen Dokumente in `docs/produkt`. Diese gelten weiter als verbindlich.
 
@@ -271,7 +271,7 @@ Bildregeln (Herkunft in `prototype/assets/CREDITS.md`):
 - Ehrlich bei Grenzen: „Unser Telefon ist Mo–Fr 9–17 Uhr besetzt, also jetzt nicht.“ Keine Versprechen, die der Betrieb nicht hält.
 - Druckfrei: „Kein Problem, ein Klick genügt“ beim Abmelden. „Das ist völlig in Ordnung“ beim Nach-Hause-Gehen.
 - Neue willkommen heißt im Text immer konkret „Neue werden um X Uhr abgeholt“.
-- Keine Versprechen über Erreichbarkeit, die nicht gesichert sind: kein „Anrufbeantworter“, solange er nicht entschieden ist; „SENCON ist keine Notrufstelle. Bei Gefahr: 110“.
+- Keine Versprechen über Erreichbarkeit, die nicht gesichert sind: kein „Anrufbeantworter“, solange er nicht entschieden ist; „CIRUNO ist keine Notrufstelle. Bei Gefahr: 110“.
 - Keine Personenannahmen über Ansprechpersonen: „Gerd sieht nur Ihren Vornamen“ statt „Sie sieht …“.
 
 ---

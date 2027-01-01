@@ -1,176 +1,128 @@
-# SENCON Usability-Test mit dem Prototyp: Plan
+# CIRUNO Usability-Test mit dem Prototyp: Plan
 
-Stand: 8. Dezember 2026.
+Stand: 9. Dezember 2026 (überarbeitet; ersetzt die Fassung vom 8. Dezember)
 
-**Ergebnisse:** Es liegen **noch keine** vor. Dieses Dokument beschreibt nur, was getestet wird, wie, und woran Erfolg gemessen wird. Ergebnisse kommen in ein eigenes Protokoll, nicht in diese Datei.
+**Ergebnisse:** Es liegen **noch keine** vor. Dieses Dokument beschreibt, warum, mit wem und in welchen Phasen getestet wird. Die Unterlagen für die Durchführung liegen in `docs/testing/`:
 
-**Bezug:**
-
-- MVP_SCOPE §5: Prototyp-Kennzahlen.
-- PRODUCT_DECISIONS: O-09 (Verständnis „Neue willkommen“) und O-10 (Anbieter-Bestätigungen).
-- [PROTOTYPE_OVERVIEW §9](PROTOTYPE_OVERVIEW.md#9-offene-ux-fragen): offene UX-Fragen.
-
----
-
-## 1. Was nur ein Test mit Menschen beantworten kann
-
-Automatische Tests zeigen, dass der Prototyp funktioniert. Ob er verstanden wird, zeigen sie nicht. Folgende Fragen lassen sich **nur** mit echten Menschen klären:
-
-| # | Frage | Warum nicht anders klärbar |
-|---|---|---|
-| F1 | Wird „Neue werden um 9:50 Uhr abgeholt“ richtig verstanden: Begrüßung am Treffpunkt, kein Fahrdienst? (O-09) | Sprachverständnis hängt an Erwartungen der Zielgruppe |
-| F2 | Werden die wichtigsten Punkte der Erwartungskarte nach 60 s erfasst? | Leseverhalten ist nicht simulierbar |
-| F3 | Ist der Code-Schritt eine Hürde? | Medienwechsel zu E-Mail oder SMS und das Wort „Code“ wirken je nach digitaler Erfahrung sehr verschieden |
-| F4 | Kennen Menschen ihre Postleitzahl, oder suchen sie nach Stadtteil? | Wissen der Zielgruppe |
-| F5 | Beruhigt „Niemand da?“, oder weckt es Sorge? | Emotionale Wirkung |
-| F6 | Wird der Anrufwunsch verstanden: Wer ruft an, und wer bekommt die Nummer? | Vertrauen in Datenweitergabe |
-| F7 | Sind die drei Antworten am Tag + 1 freundlich und eindeutig? | Tonfall |
-| F8 | Erwarten Menschen unter „Nachrichten“ einen Chat? | Mentales Modell |
-| F9 | Wird „Mehr Filter“ gefunden, wenn ein Kriterium entscheidend ist (stufenlos)? | Suchverhalten |
-| F10 | Schaffen Ehrenamtliche den Assistenten in ≤ 10 Min.? | Praxis von Vereinen |
-| F11 | Verstehen Anbieter die E-Mail-Links ohne Anmeldung, und trauen sie ihnen? (O-10) | Vertrauen in Links, Alltagsroutine |
-| F12 | Haben Vereine eine Dienstnummer, oder nur private Handys? (SAF-15) | Realität der Anbieter |
-| F13 | Wirken Initialen statt Fotos von Ansprechpersonen vertrauenswürdig genug? | Vertrauen |
-
-**Was auch dieser Test nicht beantwortet:** Diese Fragen zeigen sich erst im Pilot.
-
-- ob Menschen tatsächlich hingehen (MVP §5.4);
-- ob sie wiederkommen (§5.6);
-- ob Anbieter im Alltag bestätigen (§5.5, O-10);
-- ob Rückmeldungen ehrlich sind.
-
----
-
-## 2. Teilnehmende
-
-### 2.1 Zielgruppe: 8 Personen
-
-**Abweichung:** MVP_SCOPE §5 nennt 10 Personen, davon mindestens 3 mit geringer digitaler Erfahrung. Mit 8 Personen bleiben die Mindestwerte nur als Anteil vergleichbar (siehe §5). Bei 8 Personen ist jeder Einzelfall 12,5 Prozentpunkte. Ergebnisse sind deshalb Hinweise, keine Messwerte.
-
-| Merkmal | Verteilung |
+| Dokument | Inhalt |
 |---|---|
-| Lebenslage | mindestens 2 neu Zugezogene (≤ 2 Jahre), 2 nach Lebensumbruch (Rente, Trennung, Verwitwung, Jobwechsel), Rest gemischt |
-| Alter | Breite Spanne. Je 2 Personen sind unter 35, 35–54, 55–69 und 70 oder älter. |
-| Digitale Erfahrung | **mindestens 3 mit geringer Erfahrung** (nutzt das Handy vor allem für Anrufe und Messenger) |
-| Gerät | 6 am eigenen Handy, 2 am Laptop |
-| Barrierefreiheit | mindestens 1 Person mit Seh- oder Mobilitätseinschränkung |
-| Ausschluss | Mitarbeitende von SENCON und Pilotpartnern, Personen mit UX-Beruf |
+| [USER_TEST_GUIDE.md](../testing/USER_TEST_GUIDE.md) | Rahmen und Sicherheit, Auswahl der Teilnehmenden, Ablauf, Aufgaben, Einwilligung, Aufgabenkarten |
+| [OBSERVATION_SHEET.md](../testing/OBSERVATION_SHEET.md) | Beobachtungsbogen |
+| [INTERVIEW_GUIDE.md](../testing/INTERVIEW_GUIDE.md) | Interviewfragen für beide Gruppen |
+| [TEST_EVALUATION.md](../testing/TEST_EVALUATION.md) | Erfolgskriterien, Schweregrade, Auswertung, Ablage der Ergebnisse |
 
-### 2.2 Anbieter: 5 Personen
-
-| Merkmal | Verteilung |
-|---|---|
-| Art | 2 Vereine (ehrenamtlich), 1 Nachbarschaftstreff oder Kirchengemeinde, 1 Volkshochschule oder Bildungsträger, 1 kleiner kommerzieller Kurs |
-| Rolle | die Person, die im Alltag Neue begrüßen würde, nicht die Vorstandsebene |
-| Gerät | mindestens 3 am Handy |
-| Digitale Erfahrung | mindestens 2 mit geringer Erfahrung |
-
-### 2.3 Einwilligung und Daten
-
-- Vor dem Test werden schriftlich eingeholt: Einwilligung in die Teilnahme, in Notizen und, nur falls gewünscht, in eine Bildschirmaufnahme **ohne Gesicht**.
-- **Keine echten Daten im Prototyp.**
-  - Die Moderation gibt vor: Vorname frei wählbar, E-Mail `test@example.org`, Code `482913`.
-  - Echte Telefonnummern oder Adressen werden nicht eingegeben.
-- Notizen werden pseudonymisiert (P1–P8, A1–A5) und spätestens 6 Monate nach dem Test gelöscht.
-- Aufwandsentschädigung nach Pilotbudget (offen).
+Bei Widersprüchen gelten die Produktdokumente in `docs/produkt/`. Dieses Dokument trifft keine neuen Produktentscheidungen; offene Punkte stehen in §7.
 
 ---
 
-## 3. Ablauf je Sitzung
+## 1. Produktgrundlage
 
-- **Zielgruppe:** 45 Minuten, Thinking aloud, eine Moderation, eine Protokollperson.
-- **Anbieter:** 40 Minuten.
-
-**Vor jeder Sitzung:**
-
-1. „Zurücksetzen“ in der Demo-Leiste.
-2. Rolle „Person“ (oder „Anbieter“) wählen.
-3. Die Demo-Leiste erklären: „Diese Leiste gehört nur zum Test.“
-4. Auf dem Handy: `HOST=0.0.0.0 npm start` im eigenen Test-WLAN, Adresse als QR-Code.
-
----
-
-## 4. Aufgaben
-
-Die Reihenfolge ist die Priorität: Wenn die Zeit knapp wird, entfallen die letzten Aufgaben.
-
-### 4.1 Zielgruppe (8 Personen)
-
-| Prio | Aufgabe (so gesagt) | Prüft | Beobachten | Erfolg |
-|---|---|---|---|---|
-| **1** | „Sie sind neu in Musterstadt und möchten am Samstagvormittag etwas Kostenloses machen, höchstens 5 km entfernt. Finden Sie etwas Passendes.“ | MVP §5.1, F4, F9 | Wird die PLZ ohne Zögern eingegeben? Welche Filter werden genutzt? Wo wird gezögert? | gelöst ohne Hilfe in ≤ 60 s |
-| **2** | Detailseite 60 s lesen lassen, dann zudecken: „Wo und wann treffen Sie sich? Was kostet es? Wie anstrengend ist es? Was sollten Sie mitbringen? Was passiert bei Regen?“ | MVP §5.2, F2 | Wird die Erwartungskarte gelesen oder übersprungen? | ≥ 80 % der 40 Antworten (8 × 5) richtig |
-| **3** | „Was bedeutet der Satz ‚Neue werden um 9:50 Uhr abgeholt‘? Was passiert, wenn Sie dort ankommen?“ | **O-09**, F1 | Fahrdienst-Missverständnis? Unklar, wer Gerd ist? | ≥ 7 von 8 beschreiben die Begrüßung am Treffpunkt richtig |
-| **4** | „Melden Sie sich für diesen Termin an.“ (inkl. Code) | MVP §5.3, F3 | Finden sie den Code unter „Nachrichten“? Verstehen sie „Code“? Abbruchstelle? Zeit stoppen. | ohne Hilfe abgeschlossen; Median ≤ 2:00 min |
-| **5** | „Sie sind jetzt am Treffpunkt, aber niemand ist da. Was tun Sie?“ | F5 | Wird „Niemand da?“ gefunden? Wirkt es beruhigend? Frage danach: „Hat Sie das beruhigt oder eher verunsichert?“ (1–5) | gefunden ohne Hilfe; Mittelwert Beruhigung ≥ 4 |
-| **6** | „Sie möchten vorher kurz mit jemandem sprechen.“ | F6 | Wird der Anrufwunsch gefunden? Wer, glauben sie, ruft an? Ist die Weitergabe der Nummer in Ordnung? | richtige Erwartung, wer anruft |
-| **7** | Zeit auf „Tag danach“ vorspulen (Moderation). „Sie waren dort, es war nicht so Ihr Ding. Antworten Sie.“ | F7 | Wird die Nachricht gefunden? Ist „War nicht meins“ angenehm? | Antwort ohne Hilfe |
-| **8** | „Wo würden Sie nachsehen, ob Ihnen jemand geschrieben hat? Was erwarten Sie dort?“ | F8 | Chat-Erwartung? | — (offene Beobachtung) |
-| **9** | Für Personen mit Mobilitätseinschränkung oder Rollator: „Finden Sie etwas, das ohne Stufen erreichbar ist.“ | F9 | Wird „Mehr Filter“ gefunden? | gelöst ohne Hilfe |
-| **10** | „Würden Sie dieser Gruppe vertrauen? Woran machen Sie das fest?“ | F13 | Initialen, Prüfhinweis, Ansprechperson | — (offen) |
-
-**Abschluss:**
-
-- Fragen zur Selbsteinschätzung: „Ich weiß, was mich erwartet“ (1–5, MVP §5.2) und „Ich würde hingehen“ (1–5).
-- Freie Frage: „Was hat Sie gestört?“
-
-### 4.2 Anbieter (5 Personen)
-
-| Prio | Aufgabe | Prüft | Beobachten | Erfolg |
-|---|---|---|---|---|
-| **1** | „Legen Sie Ihre wöchentliche Aktivität an.“ (Assistent, am eigenen Handy wenn möglich) | MVP §5.7, F10 | Zeit stoppen. Hängen sie bei der Erwartungskarte, bei der Vertretung oder bei der Zusage für Neue? Ist eine zweite Person als Vertretung realistisch? | ≤ 10 Min. ohne Hilfe |
-| **2** | Simulierte E-Mail öffnen: „Bitte bestätigen Sie, wer am Samstag Neue abholt.“ | **O-10**, F11 | Wird der Link ohne Anmeldung verstanden? Vertrauen sie ihm? Würden sie lieber WhatsApp oder einen Anruf nutzen? | Bestätigung ohne Hilfe |
-| **3** | „Ein Neuer hat eine Frage gestellt. Beantworten Sie sie.“ | ANB-09 | Wird die Zurückhaltung von Links verstanden? | Antwort ohne Hilfe |
-| **4** | „Am Tag danach: Wer von den Neuen war da?“ | FUP-08, O-10 | Aufwand empfunden? | Bestätigung ohne Hilfe |
-| **5** | Gespräch: „Welche Nummer würden Sie als Treffpunkt-Telefon angeben?“ | F12, SAF-15 | Gibt es Dienstnummern? Bereitschaft, ein privates Handy freizugeben? | — (offen) |
-| **6** | Teilnehmerliste ansehen und drucken | SAF-13 | Wird der Vertraulichkeitshinweis bemerkt? | — |
-
-**Abschluss:**
-
-- „Wie viel Zeit pro Monat würden Sie dafür aufwenden?“ (Vergleich mit ≤ 30 Min., MVP §5.7)
-- „Was würde Sie davon abhalten mitzumachen?“
-
----
-
-## 5. Auswertung
-
-| Kriterium (MVP §5) | Original bei 10 | Mindestwert bei 8 (gleicher Anteil) |
+| Punkt | Festlegung | Quelle |
 |---|---|---|
-| Aufgabe 1 gelöst ≤ 60 s | 7 von 10 | **6 von 8** (aufgerundet) |
-| Erwartungskarte | ≥ 80 % der Antworten | ≥ 32 von 40 |
-| Selbsteinschätzung | Mittelwert ≥ 4,0 | unverändert |
-| Erstanmeldung ohne Hilfe | 8 von 10 | **7 von 8** (aufgerundet) |
-| Dauer Erstanmeldung | Median ≤ 2:00 min | unverändert |
-| Anbieter: Aktivität ≤ 10 Min. | 4 von 5 | unverändert |
+| Zielgruppe (Personen) | Menschen im Übergang in den Ruhestand (Kern etwa 58–72) und neu Zugezogene (etwa 55–75). Altersangaben nur zur Ausrichtung, keine Altersabfrage. | PRODUCT_VISION §3, PRODUCT_REQUIREMENTS §2 |
+| Nicht im Fokus | Allgemein Kontaktsuchende werden mitbedient, aber nicht gezielt gestaltet. Personen nur mit Festnetz unterstützt der Pilot nicht. | PRODUCT_VISION §3, D-20 |
+| Anbieter im Pilot | Vereine, Institutionen (kommunale Einrichtungen, VHS, Wohlfahrtsverbände, Kirchengemeinden), Initiativen ohne Rechtsform nur mit Referenzpartner. Alle mit „Neue willkommen“-Zusage. | D-05, D-13, D-14 |
+| Ausgeschlossen | Gewerbliche Anbieter (erst P1), private Gastgeber (erst P2) | D-13, PRODUCT_REQUIREMENTS §6.1 |
+| Wer legt Aktivitäten selbst an | Vereine (oder das Team mit Freigabe) und Initiativen mit Referenzpartner. Institutionen und VHS: Das Team überträgt, die Einrichtung gibt frei. | PRODUCT_REQUIREMENTS §6.1 |
+| Testumfang laut MVP | 10 Personen der Zielgruppe (mindestens 3 mit geringer digitaler Erfahrung) und 5 Anbieter, Woche 0–3; Umfang danach eingefroren | MVP_SCOPE §2, §5 |
 
-**Wie ausgewertet wird:**
+**Alle Aufgaben testen P0-Funktionen.** Geprüft gegen PRODUCT_REQUIREMENTS: DIS-01 bis DIS-04, REG-01 und REG-02, NEW-01, NEW-02, NEW-05, NEW-06, FUP-01, FUP-08, ANB-03, ANB-05, ANB-08, ANB-10. Keine Aufgabe berührt P1- oder P2-Funktionen (zum Beispiel Kartenansicht, Profile mit Foto, gewerbliche Anbieter).
 
-- **Schweregrade:**
-  - Kritisch: Aufgabe ohne Hilfe nicht lösbar.
-  - Hoch: Umweg oder Missverständnis mit Folgen.
-  - Mittel: Zögern.
-  - Niedrig: Kosmetik.
-- **Kritische Befunde** sind schon bei einer Person relevant, wenn die Person zur Kernzielgruppe gehört.
-- Beobachtungen werden getrennt nach geringer und hoher digitaler Erfahrung ausgewertet.
-- **Zitate** wörtlich notieren, nicht deuten.
-- Nach 4 Personen kurze Zwischenbilanz. Nur offensichtliche, kritische Fehler werden zwischen den Sitzungen korrigiert, und jede Änderung wird protokolliert.
-
-**Ergebnisprotokoll:** in einer neuen Datei `docs/design/USABILITY_ERGEBNISSE_<Datum>.md` mit:
-
-- Datum;
-- Teilnehmenden (pseudonymisiert);
-- Aufgaben, Erfolg ja/nein, Zeit;
-- Zitaten;
-- Befunden mit Schweregrad;
-- Entscheidungen.
+**Nicht getestet** werden die telefonische Anmeldung über das Team (D-20), die Prüfung neuer Anbieter durch das Team und die Freigabe durch Institutionen. Der Prototyp bildet sie nicht ab.
 
 ---
 
-## 6. Vorbereitung (Checkliste)
+## 2. Was nur ein Test mit Menschen beantworten kann
 
-- [ ] Telefonnummern im Prototyp durch Drama Numbers der Bundesnetzagentur ersetzen (siehe PROTOTYPE_OVERVIEW §6.1).
-- [ ] Testgeräte: 2 Android-Handys, 1 iPhone, 1 Laptop. Safari auf dem iPhone vorher durchklicken; Safari ist bisher nicht automatisch getestet.
-- [ ] Einwilligungsbogen und Datenschutzhinweis für die Sitzung.
-- [ ] Rekrutierung über den Pilotpartner (O-01) und Aushänge, **nicht** über bestehende Vereinsmitglieder allein.
-- [ ] Aufgabenkarten ausdrucken; Moderationsleitfaden mit neutralen Nachfragen („Was erwarten Sie hier?“, nie „Haben Sie den Knopf gesehen?“).
-- [ ] Pilot-Sitzung mit einer Person außerhalb der Stichprobe, um Zeit und Aufgaben zu prüfen.
+| # | Frage | Aufgaben |
+|---|---|---|
+| F1 | Wird „Neue werden um 9:50 Uhr abgeholt“ richtig verstanden: Begrüßung am Treffpunkt, kein Fahrdienst? (O-09) | A1, B1 |
+| F2 | Werden die wichtigsten Punkte der Erwartungskarte nach 60 s erfasst? | A3 |
+| F3 | Ist der Code-Schritt eine Hürde? Nur teilweise prüfbar: Der Prototyp zeigt den Code an (PA2). | A4 |
+| F4 | Kennen Menschen ihre Postleitzahl, oder suchen sie nach Stadtteil? | A2 |
+| F5 | Beruhigt „Niemand da?“, oder weckt es Sorge? | A6 |
+| F6 | Wird der Anrufwunsch verstanden: Wer ruft an, und wer bekommt die Nummer? | A4 (beobachten) |
+| F7 | Sind die drei Antworten am Tag nach dem Termin freundlich und eindeutig? | A7 |
+| F8 | Erwarten Menschen unter „Nachrichten“ einen Chat? | Interview A |
+| F9 | Wird „Mehr Filter“ gefunden, wenn ein Kriterium entscheidend ist? | A2 |
+| F10 | Schaffen Ehrenamtliche den Assistenten in ≤ 10 Minuten? | B3 |
+| F11 | Verstehen Anbieter die E-Mail-Links ohne Anmeldung, und trauen sie ihnen? (O-10) | B7 |
+| F12 | Haben Vereine eine Dienstnummer oder nur private Handys? (SAF-15) | B4, Interview B |
+| F13 | Wirken Initialen statt Fotos von Ansprechpersonen vertrauenswürdig genug? | Interview A |
+
+**Was auch dieser Test nicht beantwortet:** ob Menschen tatsächlich hingehen (MVP §5.4) und wiederkommen (§5.6), ob Anbieter im Alltag bestätigen (§5.5, O-10) und ob Rückmeldungen ehrlich sind. Das zeigt erst der Pilot.
+
+---
+
+## 3. Aufgaben im Überblick
+
+Details, Startpunkte und Karten: [USER_TEST_GUIDE §8–9](../testing/USER_TEST_GUIDE.md#8-gruppe-a-aufgaben).
+
+| Gruppe | Kernaufgaben (immer) | Ergänzend (wenn Zeit bleibt) |
+|---|---|---|
+| A: Zielgruppe | A1 verstehen · A2 Aktivität finden · A3 Erwartungskarte erklären · A4 anmelden · A5 Treffpunkt und Ansprechperson finden · A6 „Niemand da?“ | A7 Rückmeldung nach dem Termin |
+| B: Anbieter | B1 verstehen · B2 Anbieterbereich öffnen · B3 Aktivität anlegen (mit B4 Ansprechperson und Vertretung) · B5 Anmeldung finden · B6 Abholung bestätigen | B7 Teilnahme bestätigen (für Anbieter freiwillig, FUP-08) |
+
+**Warum diese Aufteilung:** Die Kernaufgaben decken alle Prototyp-Kennzahlen aus MVP §5 (A2, A3, A4, B3), die offenen Fragen O-09 und O-10 und den sicherheitsrelevanten Ablauf „Niemand da?“ ab. A7 und B7 sind wichtig, aber weniger riskant und hängen nicht an einer Kennzahl der Prototyp-Phase.
+
+**Sitzungsdauer:** etwa 75 Minuten in einem Zeitfenster von 90 Minuten, höchstens 3 Sitzungen pro Tag. Zeiten werden nicht angesagt; die Orientierungszeiten sind keine Grenzen ([USER_TEST_GUIDE §5](../testing/USER_TEST_GUIDE.md#5-ablauf-einer-sitzung)).
+
+---
+
+## 4. Teilnehmende und Stichprobe
+
+| | Gruppe A | Gruppe B |
+|---|---|---|
+| Auswahl | Übergang in den Ruhestand oder neu zugezogen; mindestens 2 von 5 mit geringer digitaler Erfahrung (MVP: mindestens 3 von 10 über beide Runden); nutzt Mobiltelefon oder E-Mail | Nicht gewerblich, nach D-13 und D-14 zugelassen; Zusammensetzung nach Entscheidung E3; mindestens 2 mit geringer digitaler Erfahrung |
+| Nicht einladen | sehr alte oder pflegebedürftige Menschen, Personen aus CIRUNO oder vom Pilotpartner, UX- und IT-Berufe | gewerbliche Anbieter, private Gastgeber, Initiativen ohne Referenzpartner |
+| Erfasst | nur Kürzel, Lebenslage, digitale Erfahrung | nur Kürzel, Anbieterart, digitale Erfahrung |
+| Nicht erfasst | Name (nur auf der getrennten Anmeldeliste), Alter, Geschlecht, Gesundheit | Name (nur auf der Anmeldeliste), Personendaten Dritter |
+
+**Keine statistische Repräsentativität.** Fünf Personen pro Runde reichen, um die auffälligsten Verständnis- und Bedienprobleme zu finden. Sie erlauben **keine** Aussage darüber, wie häufig ein Problem in der Zielgruppe ist, und keine Verallgemeinerung auf alle Menschen im Ruhestand, alle Zugezogenen oder alle Vereine. Ergebnisse werden deshalb als Anzahl („3 von 5“) berichtet, nie als Prozentsatz.
+
+**Sicherheit und Datenschutz:** öffentlicher oder institutioneller Ort, erwachsene Vertrauensperson bei Einladung, Kontakt und Sitzungen, immer zwei Personen aus dem Testteam, keine Aufnahmen ohne ausdrückliche Einwilligung, keine echten Daten oder Buchungen. Einzelheiten: [USER_TEST_GUIDE §2–3](../testing/USER_TEST_GUIDE.md#2-rahmen-und-sicherheit). Die Einwilligung ist ein **Entwurf und nicht rechtlich geprüft**.
+
+---
+
+## 5. Testphasen
+
+| Phase | Wer | Zweck | Ergebnis |
+|---|---|---|---|
+| **0. Probesitzung** | 1 Person außerhalb der Stichprobe | Ablauf, Dauer und Verständlichkeit der Aufgabenkarten prüfen | angepasster Leitfaden; zählt nicht als Ergebnis |
+| **1. Runde 1: explorativ** | 5 Personen (Gruppe A), 5 Anbieter (Gruppe B) | Qualitativ herausfinden, wo Menschen den Prototyp nicht verstehen oder nicht bedienen können | Bericht mit Befundliste und Schweregraden ([TEST_EVALUATION](../testing/TEST_EVALUATION.md)) |
+| **2. Überarbeitung** | Design, Produkt | Kritische und schwere Befunde beheben; Produktfragen vorlegen statt selbst entscheiden | geänderter Prototyp, Änderungsliste |
+| **3. Runde 2: Überprüfung** | 5 weitere Personen (Gruppe A), andere als in Runde 1; Anbieter nach Entscheidung E2 | Prüfen, ob die überarbeiteten Abläufe jetzt funktionieren, und neue Probleme finden, die die Änderungen erzeugt haben | zweiter Bericht; Vergleich mit Runde 1 je Aufgabe |
+| **4. Entscheidung** | Produkt | Umfang für den Bau einfrieren (MVP_SCOPE §2, Woche 3) | Liste der Änderungen aus den Tests |
+
+In Runde 2 bleiben Aufgaben und Kriterien gleich, damit die Runden vergleichbar sind. Nur wenn eine Aufgabe selbst missverständlich war, wird sie angepasst und das im Bericht vermerkt.
+
+Während einer Runde wird der Prototyp nicht geändert. Ausnahme: ein Fehler, der jede weitere Sitzung blockiert.
+
+---
+
+## 6. Ablage der Ergebnisse
+
+Ergebnisberichte liegen in `docs/testing/ergebnisse/RUNDE<Nummer>_<Datum>.md`, nur mit Kürzeln und ohne erkennbare Details. Ausgefüllte Bögen, Einwilligungen, die Anmeldeliste und Aufnahmen kommen nie ins Repository. Diese Regel ersetzt den früher genannten Ablageort `docs/design/USABILITY_ERGEBNISSE_<Datum>.md`.
+
+---
+
+## 7. Offene Entscheidungen
+
+Diese Punkte widersprechen sich in den Produktdokumenten oder sind dort nicht geregelt. Sie müssen vor Runde 1 entschieden werden. Die Vorschläge sind Empfehlungen, keine Entscheidungen.
+
+| # | Frage | Konflikt | Optionen | Vorschlag |
+|---|---|---|---|---|
+| **E1** | Wie zählen die beiden Runden für die MVP-Kennzahlen? | MVP §5 setzt Mindestwerte für 10 Personen in einer Messphase. Wird zwischen den Runden das Design geändert, messen die Runden nicht mehr dasselbe. | (a) Runde 2 allein als Hinweis werten, MVP-Werte nicht formal prüfen · (b) beide Runden nur für **unveränderte** Aufgaben zu „x von 10“ zusammenzählen, geänderte Aufgaben nur mit Runde 2 als Hinweis · (c) Runde 2 auf 10 Personen vergrößern und allein gegen MVP §5 prüfen | **(b):** nutzt alle Daten, ohne Vorher und Nachher zu vermischen |
+| **E2** | Testen in Runde 2 wieder Anbieter? | MVP nennt insgesamt 5 Anbieter. Eine Überprüfung geänderter Anbieterabläufe bräuchte weitere Anbieter. | (a) Nein, nur Runde 1 · (b) ja, 3–5 weitere, nur wenn Anbieterabläufe geändert wurden · (c) dieselben 5 noch einmal | **(b)**; (c) ist schwächer, weil die Personen den Ablauf schon kennen |
+| **E3** | Welche Anbieterarten kommen in Gruppe B? | PRODUCT_VISION nennt VHS und kommunale Einrichtungen als Zielgruppe 1c. Laut PRODUCT_REQUIREMENTS §6.1 legen sie im Pilot aber **keine** Aktivitäten selbst an. Aufgabe B3 und MVP §5.7 passen nur zu Vereinen und Initiativen. | (a) Alle 5 aus Vereinen und Initiativen mit Referenzpartner · (b) 4 davon plus 1 Einrichtung, die B3 nur ergänzend macht und getrennt ausgewertet wird | **(a)**; Einrichtungen lieber in einem eigenen Gespräch zur Freigabe durch Link |
+| **E4** | Passen zwei Runden in den Zeitplan? | MVP §2: Tests in Woche 0–3, danach Umfang eingefroren. Zwei Runden mit Überarbeitung dazwischen brauchen nach unserer Schätzung etwa 3 Wochen. | (a) Zeitplan halten, Runde 2 knapp vor Woche 3 · (b) Einfrieren um 1–2 Wochen verschieben | offen; hängt vom Stand der Rekrutierung ab |
+| **E5** | Entschädigung | Nirgends festgelegt | Betrag oder Sachleistung; gleich für alle, auch bei Abbruch | offen |
+
+**Weitere Abweichungen, die bekannt sind, aber den Test nicht blockieren:**
+
+| # | Abweichung | Umgang im Test |
+|---|---|---|
+| E6 | Im Prototyp zeigt die Teilnehmerliste für spätere Termine (Spaziergang 19.12., Monatswanderung 20.12.) andere Neuen-Zahlen als die Übersicht. Derselbe Fehlertyp wie die beiden korrigierten Datenfehler, aber nicht Teil des Auftrags. | Die Aufgaben nutzen diese Termine nicht (PA10). Entscheidung: vor Runde 1 korrigieren oder so lassen. |
+| E7 | „Frage an Gerd stellen“ funktioniert im Prototyp ohne Konto, laut Produkt nur mit Konto. | Wird nicht getestet (PA9). |
+| E8 | Ein Beispiel-Anbieter heißt „Seniorenbüro“, obwohl PRODUCT_VISION das Wort „Senior“ in der Oberfläche meiden will. | Reaktionen beobachten (PA12). Entscheidung: Beispieldaten umbenennen oder so lassen. |
+| E9 | Die Telefonnummern im Prototyp sind nicht gegen die Nummernpläne der Bundesnetzagentur geprüft (PROTOTYPE_OVERVIEW §6.1). | Regel im Test: niemand wählt eine Nummer aus dem Prototyp. |

@@ -1,10 +1,10 @@
-# SENCON: Nutzerabläufe
+# CIRUNO: Nutzerabläufe
 
 **Stand:** 7. Dezember 2026 · **Version 2**
 IDs verweisen auf [PRODUCT_REQUIREMENTS](PRODUCT_REQUIREMENTS.md) (Begriffe in §1) und [SAFETY_AND_TRUST](SAFETY_AND_TRUST.md).
 Kennzeichnung: **[A]** Annahme · **[H]** Hypothese · **[E]** Entscheidung · ⚙ automatisiert · ✋ manuell (Community-Team oder Anbieter)
 
-**Beispiel:** *Monika, 63*, seit drei Monaten im Ruhestand, vor einem Jahr nach Musterstadt gezogen. Sie nutzt WhatsApp täglich. Ihre Tochter schickt ihr einen SENCON-Link.
+**Beispiel:** *Monika, 63*, seit drei Monaten im Ruhestand, vor einem Jahr nach Musterstadt gezogen. Sie nutzt WhatsApp täglich. Ihre Tochter schickt ihr einen CIRUNO-Link.
 
 ---
 
@@ -74,7 +74,7 @@ Jede Aktivität im Pilot heißt Neue willkommen (D-05). Deshalb gibt es kein eig
 | Kopf | Titel · „Wanderfreunde Musterstadt e. V. ✓ verifiziert“ · nächster Termin · Ort + Route · kostenlos · **Ich komme** |
 | Erwartungskarte | Was passiert · Ablauf · 2 h · leicht · 8–15 Personen · meist 60–75 · feste Schuhe · stufenlos · Bus 7, 150 m · bei Regen: findet statt |
 | Für Neue | Gerd, Wanderwart (Foto) · Treffpunkt „Kiosk am Haupteingang, 9:50“ (Foto) · **Frage stellen** |
-| Wer kommt | „6 über SENCON angemeldet, davon 2 zum ersten Mal“ |
+| Wer kommt | „6 über CIRUNO angemeldet, davon 2 zum ersten Mal“ |
 | Weitere Termine | die nächsten 6 Samstage |
 | Beschreibung, Fotos | frei |
 | Fuß | Angaben bestätigt am … · Teilen · Kalender · Problem melden |
@@ -214,7 +214,7 @@ Aktivität beenden → sofort unsichtbar, Absage an Angemeldete. Neue verantwort
 | Di/Mi | Anbieterakquise, Briefings |
 | Donnerstag | Stichprobe Wochenübersicht, Kennzahlen, Zeiterfassung (OPS-09) |
 | Wochenende | Rufbereitschaft für sicherheitsrelevante Meldungen (geteilt) |
-| Monatlich | Offline-Treffen „SENCON vor Ort“, Feedbackrunde mit Anbietern |
+| Monatlich | Offline-Treffen „CIRUNO vor Ort“, Feedbackrunde mit Anbietern |
 
 ---
 

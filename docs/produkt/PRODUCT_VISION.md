@@ -1,4 +1,4 @@
-# SENCON: Produktvision und Positionierung
+# CIRUNO: Produktvision und Positionierung
 
 **Stand:** 7. Dezember 2026 · **Version 2** (nach der zweiten Produktprüfung) · **Status:** verbindliche Arbeitsgrundlage für den UX-Prototyp und den Pilot
 **Basis:** [Strategiebericht](../strategie/SENCON_Strategiebericht.md)
@@ -6,7 +6,7 @@
 
 Kennzeichnung: **[F]** Fakt mit Quelle · **[A]** Annahme · **[H]** Hypothese, im Pilot zu prüfen · **[E]** Entscheidung des Produktteams
 
-> **Name:** „SENCON“ ist in allen Dokumenten **Arbeitstitel**. Die Marke ist rechtlich nicht geprüft, und der Bestandteil „Sen-“ steht im Konflikt mit der altersneutralen Positionierung (siehe Strategiebericht, Kap. 10). In Nutzertexten und Oberflächen wird deshalb nirgends „Senior“ verwendet **[E]**.
+> **Name:** „CIRUNO“ ist in allen Dokumenten **Arbeitstitel**. Die Marke ist rechtlich nicht geprüft, und der Bestandteil „Sen-“ steht im Konflikt mit der altersneutralen Positionierung (siehe Strategiebericht, Kap. 10). In Nutzertexten und Oberflächen wird deshalb nirgends „Senior“ verwendet **[E]**.
 
 ---
 
@@ -22,7 +22,7 @@ Menschen in einer Umbruchphase (Ruhestand, Umzug, Verlust des gewohnten Umfelds)
 
 Auf der Anbieterseite gibt es das Gegenstück: Vereine und Gruppen erreichen keine neuen Menschen **[H]**.
 
-**SENCON löst genau diese drei Hürden und nichts anderes [E].**
+**CIRUNO löst genau diese drei Hürden und nichts anderes [E].**
 
 ## 2. Produktversprechen und Positionierung
 
@@ -30,7 +30,7 @@ Auf der Anbieterseite gibt es das Gegenstück: Vereine und Gruppen erreichen kei
 
 *(Interne Formulierung. In Nutzertexten gilt „Sie“, D-04.)*
 
-**Positionierung [E]:** SENCON ist eine **Mitmach-Plattform**: Sie bringt Menschen zu bestehenden Gruppen vor Ort. SENCON ist **kein soziales Netzwerk**. Menschen sehen und kontaktieren sich im Pilot nicht gegenseitig über SENCON; Kontakte entstehen vor Ort. Daraus folgt der Satz für Nutzertexte: *„Hier finden Sie Gruppen in Ihrer Nähe, die sich auf Neue freuen, und beim ersten Mal holt Sie jemand ab.“* Er wird im UX-Prototyp auf Verständlichkeit getestet [H].
+**Positionierung [E]:** CIRUNO ist eine **Mitmach-Plattform**: Sie bringt Menschen zu bestehenden Gruppen vor Ort. CIRUNO ist **kein soziales Netzwerk**. Menschen sehen und kontaktieren sich im Pilot nicht gegenseitig über CIRUNO; Kontakte entstehen vor Ort. Daraus folgt der Satz für Nutzertexte: *„Hier finden Sie Gruppen in Ihrer Nähe, die sich auf Neue freuen, und beim ersten Mal holt Sie jemand ab.“* Er wird im UX-Prototyp auf Verständlichkeit getestet [H].
 
 Die Wirkung wird nicht an der Zeit in der App gemessen, sondern daran, **wie viele Menschen wiederholt an echten Treffen teilnehmen [E]**.
 
@@ -60,14 +60,14 @@ Details in [PRODUCT_REQUIREMENTS §2](PRODUCT_REQUIREMENTS.md#2-zielgruppen-und-
 
 Die Altersangaben dienen nur der Ausrichtung. Im Produkt gibt es **keine Altersgrenze und keine Altersabfrage [E]**, nur das Mindestalter von 18 Jahren.
 
-## 4. Warum SENCON statt bestehender Angebote
+## 4. Warum CIRUNO statt bestehender Angebote
 
-| Alternative | Was sie gut macht | Was SENCON anders macht |
+| Alternative | Was sie gut macht | Was CIRUNO anders macht |
 |---|---|---|
-| WhatsApp | Kommunikation in *bestehenden* Gruppen, inklusive Terminen [F] | SENCON bringt Menschen **in** Gruppen, die sie noch nicht kennen. Danach darf die Gruppe gern auf WhatsApp weitermachen. |
+| WhatsApp | Kommunikation in *bestehenden* Gruppen, inklusive Terminen [F] | CIRUNO bringt Menschen **in** Gruppen, die sie noch nicht kennen. Danach darf die Gruppe gern auf WhatsApp weitermachen. |
 | Facebook-Gruppen | Reichweite | Kein Algorithmus-Feed, keine Werbung, verifizierte Anbieter, strukturierte Angaben statt Posts |
 | nebenan.de | Nachbarschaft allgemein: Marktplatz, Hilfe, Gruppen, Veranstaltungen [F] ([utopia.de](https://utopia.de/ratgeber/nebenande-die-app-fuer-gute-nachbarschaft-im-test/)) | Nur Aktivitäten, dafür vollständig: Erwartungskarte, Neuen-Treffpunkt, Nachbereitung, Wiederkehr |
-| Spond, Klubraum, Vereinssoftware | Organisation von Mitgliedern [F] | SENCON verwaltet keine Mitglieder, sondern bringt **neue**. Ergänzung statt Konkurrenz. |
+| Spond, Klubraum, Vereinssoftware | Organisation von Mitgliedern [F] | CIRUNO verwaltet keine Mitglieder, sondern bringt **neue**. Ergänzung statt Konkurrenz. |
 | Meetup, Timeleft | Entdecken bzw. Treffen mit Fremden [F] | Lokal auch außerhalb der Großstädte, deutschsprachig, bestehende Vereine statt eigener Events, für die Lebensphase um den Ruhestand gestaltet [A] |
 | VHS-Heft, Gemeindeblatt | Vertrauenswürdige Angebote | Alle Träger an einem Ort, filterbar, mit Anmeldung, Erinnerung und Begleitung |
 
@@ -76,12 +76,12 @@ Die Altersangaben dienen nur der Ausrichtung. Im Produkt gibt es **keine Altersg
 Funktionen lassen sich kopieren. Dauerhaft verteidigen lassen sich nur drei Dinge **[A]**:
 
 1. **Ein lokal gepflegter, aktueller Angebotsbestand.** Jede Stadt braucht Anbieterbeziehungen, Verifizierung und regelmäßige Pflege. Das ist operativ teuer und deshalb schwer zu kopieren.
-2. **Das „Neue willkommen“-Versprechen der Anbieter.** Anbieter sagen verbindlich zu, eine Ansprechperson zu benennen, Fragen innerhalb von 48 Stunden zu beantworten und Neue vor Ort abzuholen. Das ist ein Standard, den SENCON definiert und durchsetzt; kein Wettbewerber bietet ihn [H].
+2. **Das „Neue willkommen“-Versprechen der Anbieter.** Anbieter sagen verbindlich zu, eine Ansprechperson zu benennen, Fragen innerhalb von 48 Stunden zu beantworten und Neue vor Ort abzuholen. Das ist ein Standard, den CIRUNO definiert und durchsetzt; kein Wettbewerber bietet ihn [H].
 3. **Vertrauen.** Keine Werbung, keine Fremdnachrichten, verifizierte Anbieter. Im Segment 55+ ist das ein Wechselgrund und bei Kommunen ein Verkaufsargument [A].
 
 **Konsequenz [E]:** Ein großer Teil der Investition fließt in **lokale Abläufe** (Community-Management, Anbieterpflege), nicht nur in Software. Das Geschäftsmodell muss das tragen, siehe [BUSINESS_MODEL](BUSINESS_MODEL.md).
 
-> **Wirtschaftlicher Vorbehalt [A]:** Nach dem transparenten Beispielmodell trägt sich SENCON nur, wenn pro Stadt **mindestens zwei Zahler** zusammen rund 50.000 €/Jahr zahlen **und** der Betreuungsaufwand auf etwa **0,3 Vollzeitstellen** sinkt. Beides ist unbelegt. Der Pilot misst deshalb die Teamzeit von Anfang an ([MVP_SCOPE §5.8](MVP_SCOPE.md#58-der-betreuungsaufwand-bleibt-vertretbar)).
+> **Wirtschaftlicher Vorbehalt [A]:** Nach dem transparenten Beispielmodell trägt sich CIRUNO nur, wenn pro Stadt **mindestens zwei Zahler** zusammen rund 50.000 €/Jahr zahlen **und** der Betreuungsaufwand auf etwa **0,3 Vollzeitstellen** sinkt. Beides ist unbelegt. Der Pilot misst deshalb die Teamzeit von Anfang an ([MVP_SCOPE §5.8](MVP_SCOPE.md#58-der-betreuungsaufwand-bleibt-vertretbar)).
 
 ## 6. Leitprinzipien für alle Produktentscheidungen [E]
 
@@ -113,4 +113,4 @@ Funktionen lassen sich kopieren. Dauerhaft verteidigen lassen sich nur drei Ding
 | **3: Stadt-Playbook** | Jahr 2 | 3–5 Städte mit bezahlten Partnern | Teamzeit ≤ 15 h/Woche in der Pilotstadt, ≥ 2 Zahler in mindestens einer Stadt |
 | **4: Infrastruktur** | Jahr 3+ | Teilhabe-Auswertungen für Kommunen, Schnittstellen zu Vereinssoftware und VHS-Systemen, Engagement-Vermittlung, DACH | Wiederholbare Wirtschaftlichkeit pro Stadt |
 
-**Leitbild:** SENCON wird die lokale Infrastruktur, über die eine Stadt Menschen in neuen Lebensphasen mit ihren Angeboten verbindet. Für Menschen ist es ein ruhiges Werkzeug, für Anbieter eine Quelle neuer Mitglieder, für Kommunen ein Bild darüber, wo Teilhabe gelingt und wo Angebote fehlen.
+**Leitbild:** CIRUNO wird die lokale Infrastruktur, über die eine Stadt Menschen in neuen Lebensphasen mit ihren Angeboten verbindet. Für Menschen ist es ein ruhiges Werkzeug, für Anbieter eine Quelle neuer Mitglieder, für Kommunen ein Bild darüber, wo Teilhabe gelingt und wo Angebote fehlen.

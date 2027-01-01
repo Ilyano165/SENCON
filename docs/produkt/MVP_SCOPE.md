@@ -1,4 +1,4 @@
-# SENCON: MVP-Umfang, Pilot und Testkriterien
+# CIRUNO: MVP-Umfang, Pilot und Testkriterien
 
 **Stand:** 7. Dezember 2026 · **Version 2** (nach der zweiten Produktprüfung; ersetzt Version 1)
 Kennzeichnung: **[F]** Fakt · **[A]** Annahme · **[H]** Hypothese · **[E]** Entscheidung
@@ -9,11 +9,11 @@ Kennzeichnung: **[F]** Fakt · **[A]** Annahme · **[H]** Hypothese · **[E]** E
 
 | # | Hypothese | Testbereich (§5) |
 |---|---|---|
-| H1 | Menschen finden über SENCON passende Aktivitäten, die sie vorher nicht kannten. | 5.1, 5.3 |
+| H1 | Menschen finden über CIRUNO passende Aktivitäten, die sie vorher nicht kannten. | 5.1, 5.3 |
 | H2 | Die Erwartungskarte macht die Aktivität so verständlich, dass Unsicherheit sinkt. | 5.2 |
 | H3 | Neue erscheinen tatsächlich und fühlen sich willkommen. | 5.4, 5.5 |
 | H4 | Ein relevanter Teil kommt wieder. | 5.6 |
-| H5 | Anbieter erleben SENCON als Gewinn, nicht als Last. | 5.7 |
+| H5 | Anbieter erleben CIRUNO als Gewinn, nicht als Last. | 5.7 |
 | H6 | Der Betreuungsaufwand pro Stadt kann auf ein wirtschaftliches Maß sinken. | 5.8 + [BUSINESS_MODEL §6](BUSINESS_MODEL.md#6-wirtschaftlichkeit-und-skalierung) |
 | H7 | Mindestens ein Zahlertyp zahlt. | [BUSINESS_MODEL §7](BUSINESS_MODEL.md#7-vertrieb-im-pilot) |
 
@@ -76,7 +76,7 @@ Vollständige Einordnung mit Begründungen: [FEATURE_PRIORITIES](FEATURE_PRIORIT
 7. Nachbereitung Tag + 1 und Tag + 21, „Wieder dabei“, „Etwas ist vorgefallen“
 8. Empfehlungen (regelbasiert), Wochenübersicht (Opt-in)
 9. Meine Termine, Merken, Vorlieben, „Was andere über Sie sehen“, Daten exportieren, Konto löschen
-10. „So funktioniert SENCON“, Team-Telefon
+10. „So funktioniert CIRUNO“, Team-Telefon
 
 **Anbieter**
 11. Registrierung, Verifizierung, Ansprechpersonen mit Vertretung
@@ -159,18 +159,18 @@ Alle Werte sind gesetzte Annahmen **[A]**, keine Branchenwerte. Mit dem Pilotpar
 
 | Kennzahl | Phase | Mindest | Ambitioniert |
 |---|---|---|---|
-| **Wiederkehr**: Erstbesucher mit zweiter bestätigter Teilnahme in ≤ 30 Tagen (SENCON-Anmeldung + „war da“, Anbieterbestätigung **oder** Tag-21-Antwort „ja“) | Pilot | ≥ 30 % | ≥ 45 % |
+| **Wiederkehr**: Erstbesucher mit zweiter bestätigter Teilnahme in ≤ 30 Tagen (CIRUNO-Anmeldung + „war da“, Anbieterbestätigung **oder** Tag-21-Antwort „ja“) | Pilot | ≥ 30 % | ≥ 45 % |
 | **Nordstern**: Personen mit ≥ 2 bestätigten Teilnahmen im letzten Pilotmonat | Pilot | ≥ 60 | ≥ 150 |
 | Anmeldungen aus „Wieder dabei“ bzw. der Wochenübersicht | Pilot | ≥ 20 % aller Anmeldungen | ≥ 35 % |
 
-### 5.7 Anbieter empfinden SENCON als hilfreich
+### 5.7 Anbieter empfinden CIRUNO als hilfreich
 
 | Kennzahl | Phase | Mindest | Ambitioniert |
 |---|---|---|---|
 | Wöchentliche Aktivität angelegt in ≤ 10 Min. | Prototyp | 4 von 5 | 5 von 5 |
 | Aktive Anbieter mit ≥ 1 erschienenem Erstbesuch | Pilot | ≥ 60 % | ≥ 80 % |
 | „Wir möchten weitermachen“ (Abschlussbefragung) | Pilot | ≥ 70 % der aktiven Anbieter | ≥ 90 % |
-| Eigener Aufwand für SENCON ≤ 30 Min./Monat (Selbsteinschätzung) | Pilot | ≥ 70 % stimmen zu | ≥ 90 % |
+| Eigener Aufwand für CIRUNO ≤ 30 Min./Monat (Selbsteinschätzung) | Pilot | ≥ 70 % stimmen zu | ≥ 90 % |
 | Aktualitätsquote (gültig bestätigte Aktivitäten) | Pilot | ≥ 85 % | ≥ 95 % |
 | Aktive Anbieter am Ende | Pilot | ≥ 35 | ≥ 60 |
 

@@ -1,4 +1,4 @@
-# SENCON: Produktentscheidungen
+# CIRUNO: Produktentscheidungen
 
 **Stand:** 7. Dezember 2026 · Entscheidungsprotokoll nach der zweiten Produktprüfung
 Dieses Dokument sammelt alle wichtigen Entscheidungen an einer Stelle. Die anderen Dokumente verweisen über die IDs (D-xx) hierher. Eine Änderung wird hier zuerst eingetragen, danach in den Fachdokumenten.
@@ -16,7 +16,7 @@ Kennzeichnung der Begründungen: **[F]** Fakt · **[A]** Annahme · **[H]** Hypo
 
 | ID | Entscheidung | Begründung | Status | Neu prüfen, wenn … |
 |---|---|---|---|---|
-| D-01 | SENCON ist eine **Mitmach-Plattform** für bestehende lokale Gruppen, **kein soziales Netzwerk**. | Wert entsteht vor Ort; ein Netzwerk wäre beim Start leer und moderationsintensiv [A] | Entschieden | — |
+| D-01 | CIRUNO ist eine **Mitmach-Plattform** für bestehende lokale Gruppen, **kein soziales Netzwerk**. | Wert entsteht vor Ort; ein Netzwerk wäre beim Start leer und moderationsintensiv [A] | Entschieden | — |
 | D-02 | **Drei Bausteine:** Finden und Verstehen · Neue willkommen · Wiederkommen. Alles andere muss einem davon dienen. | Deckt die drei Hürden ab ([VISION §1](PRODUCT_VISION.md#1-das-problem)) | Entschieden | Pilot zeigt eine vierte relevante Hürde |
 | D-03 | Keine Altersgrenze und keine Altersabfrage, nur 18+. Kein „Senior“ in Nutzertexten. | Altersneutrale Positionierung; Stigma vermeiden [A] | Entschieden | — |
 | D-04 | Ansprache mit **„Sie“** in allen Nutzertexten. | Zielgruppe; Vertrauen; im Prototyp prüfen [H] | Vorläufig | Usability-Tests zeigen Ablehnung |
@@ -67,7 +67,7 @@ Kennzeichnung der Begründungen: **[F]** Fakt · **[A]** Annahme · **[H]** Hypo
 | ID | Entscheidung | Begründung | Status | Neu prüfen, wenn … |
 |---|---|---|---|---|
 | D-31 | **Kostenlos für Menschen.** Zahlende sind Institutionen (B2B2C). | Zielgruppe und Vertrauen; Kommunen kaufen Teilhabe | Entschieden | — |
-| D-32 | SENCON verkauft eine **betreute Dienstleistung**, keine Software-Lizenz. | Kostenlose kommunale Plattformen existieren [F]; der Unterschied ist der Betrieb | Entschieden | — |
+| D-32 | CIRUNO verkauft eine **betreute Dienstleistung**, keine Software-Lizenz. | Kostenlose kommunale Plattformen existieren [F]; der Unterschied ist der Betrieb | Entschieden | — |
 | D-33 | **Bedingung für Skalierung:** ≥ 2 Zahler pro Stadt (≈ 50.000 €/Jahr) **und** ≤ 0,3 VZÄ Betreuung im Regelbetrieb. | Ergebnis des Beispielmodells ([BUSINESS_MODEL §6](BUSINESS_MODEL.md#6-wirtschaftlichkeit-und-skalierung)) [A] | Vorläufig | Echte Preise und Teamzeit aus dem Pilot |
 | D-34 | Keine zweite Stadt ohne zahlenden Partner und ohne Teamzeit ≤ 15 h/Woche. | Verhindert Wachstum mit Verlust pro Stadt | Entschieden | — |
 
@@ -75,7 +75,7 @@ Kennzeichnung der Begründungen: **[F]** Fakt · **[A]** Annahme · **[H]** Hypo
 
 | ID | Entscheidung | Begründung | Status | Neu prüfen, wenn … |
 |---|---|---|---|---|
-| D-35 | **„SENCON“ ist Arbeitstitel.** | Marke nicht geprüft; „Sen-“ widerspricht altersneutraler Positionierung ([Strategiebericht Kap. 10](../strategie/SENCON_Strategiebericht.md#10-namensprüfung-sencon)) | Vorläufig | Vor Außenkommunikation des Pilots |
+| D-35 | **„CIRUNO“ ist Arbeitstitel.** | Marke nicht geprüft; „Sen-“ widerspricht altersneutraler Positionierung ([Strategiebericht Kap. 10](../strategie/SENCON_Strategiebericht.md#10-namensprüfung-sencon)) | Vorläufig | Vor Außenkommunikation des Pilots |
 
 ---
 
@@ -87,9 +87,25 @@ Kennzeichnung der Begründungen: **[F]** Fakt · **[A]** Annahme · **[H]** Hypo
 | O-02 | Zahlt die Kommune bzw. das Wohnungsunternehmen, und aus welchem Budget? | Woche 11 | Gründung | [BUSINESS_MODEL §3](BUSINESS_MODEL.md#3-zahler-bewertung-und-beleglage) |
 | O-03 | Finanzierung von Jahr 1 und 2 (≈ 1,2–2 Mio. € kumuliert, Annahme) | vor Bau | Gründung | Fördermittel prüfen; ESF-Plus-Programm passt nicht |
 | O-04 | Endgültiger Name, Marken- und Domainprüfung | vor Außenkommunikation | Gründung + Anwalt | D-35 |
-| O-05 | Rechtliche Rollen: Verantwortlichkeit nach DSGVO (SENCON, Anbieter), AGB, Haftung bei Treffen, Versicherung | Woche 11 (Start-Gate) | Anwalt | [SAFETY_AND_TRUST §10/§11](SAFETY_AND_TRUST.md#10-verantwortlichkeiten-arbeitsstand-rechtlich-zu-prüfen) |
-| O-06 | Gelten DSA-Pflichten (Art. 16) und BFSG für SENCON konkret? | Woche 11 | Anwalt | Recherche liegt vor, keine Rechtsprüfung |
+| O-05 | Rechtliche Rollen: Verantwortlichkeit nach DSGVO (CIRUNO, Anbieter), AGB, Haftung bei Treffen, Versicherung | Woche 11 (Start-Gate) | Anwalt | [SAFETY_AND_TRUST §10/§11](SAFETY_AND_TRUST.md#10-verantwortlichkeiten-arbeitsstand-rechtlich-zu-prüfen) |
+| O-06 | Gelten DSA-Pflichten (Art. 16) und BFSG für CIRUNO konkret? | Woche 11 | Anwalt | Recherche liegt vor, keine Rechtsprüfung |
 | O-07 | Wochenendlast: Abholbestätigung samstags, Rufbereitschaft. Wer trägt sie, was kostet sie? | Woche 11 | Betrieb | Nicht im Kostenmodell enthalten |
 | O-08 | Zeitpunkt der Wochenübersicht und der Erinnerungen | Woche 19 | Produkt | D-19 |
 | O-09 | Verstehen Menschen „Neue willkommen“ und die Abholung beim ersten Lesen? | Woche 3 | UX | Prototyp-Test |
 | O-10 | Wie viele Anbieter übernehmen Abhol- und Erscheinensbestätigung selbst? | Woche 19 | Betrieb | MVP §5.5/§5.8 |
+
+## 8. Abgelöst durch die erweiterte Produktvision (10.12.2026)
+
+Die Produktleitung hat CIRUNO zu einer Plattform für Communities, Veranstaltungen und Ticketing für alle Altersgruppen erweitert. Begründung und Einzelheiten: [00_BESTANDSAUFNAHME §4](../architektur/00_BESTANDSAUFNAHME.md#4-widersprüche-alte-entscheidungen--neue-vision), Zielbild: [01_ZIELARCHITEKTUR](../architektur/01_ZIELARCHITEKTUR.md).
+
+| Entscheidung | Status | Was technisch vorerst gilt |
+|---|---|---|
+| D-01 „kein soziales Netzwerk“ | abgelöst | Communities sind umgesetzt. Kein algorithmischer Feed, keine Likes. |
+| D-03 nur ab 18 | eingeschränkt | Technisch weiter nur Konten ab 18 (Bestätigung bei der Kontoanlage). Altersstufen sind im Datenmodell vorbereitet, aber gesperrt, bis Jugendschutz rechtlich geprüft ist (P-01). |
+| D-11 kein Chat | abgelöst für Gruppen-, Community- und Event-Chats (Phase 4) | Direktnachrichten bleiben gesperrt (P-02). |
+| D-13 gewerbliche erst P1, private Gastgeber P2 | abgelöst | Freischaltung je Veranstaltertyp an einen Prüfprozess gebunden; noch nicht umgesetzt. |
+| D-25 keine Vorauszahlung | abgelöst ab Phase 6 | Bis dahin kein Geld über CIRUNO. Keine Bezahllinks oder IBAN in Freitexten. |
+| D-31, D-32 Einnahmen nur von Institutionen | erweitert um Ticketgebühren | Gebührenmodell offen (P-04). |
+| D-05 nur „Neue willkommen“ | eingeschränkt | Gilt für offene Gruppenangebote; andere Veranstaltungstypen ab Phase 3. |
+
+Weiter gültig: D-15/16, D-23, D-26/27, D-28, D-30. Offene Entscheidungen P-01 bis P-06 stehen in [02_ROLLEN_RECHTE_SICHERHEIT](../architektur/02_ROLLEN_RECHTE_SICHERHEIT.md).

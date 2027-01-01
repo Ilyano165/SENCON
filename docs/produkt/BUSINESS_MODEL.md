@@ -1,10 +1,10 @@
-# SENCON: Geschäftsmodell
+# CIRUNO: Geschäftsmodell
 
 **Stand:** 7. Dezember 2026 · **Version 2** (nach der zweiten Produktprüfung)
 Kennzeichnung: **[F]** Fakt mit Quelle · **[A]** Annahme/Schätzung · **[H]** Hypothese, im Pilot oder Vertrieb zu prüfen · **[E]** Entscheidung
 **Alle Preise sind Hypothesen für Vertriebsgespräche, keine bestätigten Marktpreise.** Für Preise kommunaler Plattformen und Nachbarschafts-Apps für Wohnungsunternehmen wurden **keine** öffentlich belegten Werte gefunden (siehe §3).
 
-**Kernergebnis der Prüfung:** Das Modell aus Version 1 trägt **nicht**. Bei einer halben Stelle Community-Management pro Stadt und 40.000 € Umsatz pro Stadt bleiben rund 4.500 € Deckungsbeitrag. Für die zentralen Kosten bräuchte man dann über 80 Städte. Tragfähig wird SENCON nur, wenn **beide** Bedingungen eintreten: ≥ 50.000 € Umsatz pro Stadt **und** ≤ 0,3 Vollzeitstellen Betreuung pro Stadt im Regelbetrieb (§6). Beides ist unbelegt und wird zur zentralen Prüffrage des Pilots.
+**Kernergebnis der Prüfung:** Das Modell aus Version 1 trägt **nicht**. Bei einer halben Stelle Community-Management pro Stadt und 40.000 € Umsatz pro Stadt bleiben rund 4.500 € Deckungsbeitrag. Für die zentralen Kosten bräuchte man dann über 80 Städte. Tragfähig wird CIRUNO nur, wenn **beide** Bedingungen eintreten: ≥ 50.000 € Umsatz pro Stadt **und** ≤ 0,3 Vollzeitstellen Betreuung pro Stadt im Regelbetrieb (§6). Beides ist unbelegt und wird zur zentralen Prüffrage des Pilots.
 
 ---
 
@@ -23,9 +23,9 @@ Kennzeichnung: **[F]** Fakt mit Quelle · **[A]** Annahme/Schätzung · **[H]** 
 | Baustein | Inhalt |
 |---|---|
 | Betrieb vor Ort | Anbieterakquise und -pflege, Prüfung, Telefon, Moderation, monatliches Offline-Treffen |
-| Plattform | SENCON für Stadt bzw. Quartier |
+| Plattform | CIRUNO für Stadt bzw. Quartier |
 | Nachweis | Quartalsbericht: bestätigte Teilnahmen, Erstbesuche, Wiederkehr, Anbieter, Stadtteile, ungedeckte Interessen (aggregiert, Mindestgröße 10) |
-| Partnernennung | „ermöglicht durch …“ auf der Seite „Über SENCON in Musterstadt“; **kein** Einfluss auf Inhalte oder Ranking |
+| Partnernennung | „ermöglicht durch …“ auf der Seite „Über CIRUNO in Musterstadt“; **kein** Einfluss auf Inhalte oder Ranking |
 
 ## 3. Zahler: Bewertung und Beleglage
 
@@ -46,7 +46,7 @@ Kennzeichnung: **[F]** Fakt mit Quelle · **[A]** Annahme/Schätzung · **[H]** 
 | Kommune: Pilot (12 Monate) | Aufbau, Betrieb, Abschlussbericht | 25.000–45.000 € | Gibt es eine Kostenstelle, und reicht der Direktauftrag? |
 | Kommune: Regelbetrieb | Betrieb + Plattform + Quartalsberichte | 0,15–0,40 € pro Einwohner und Jahr, mindestens 20.000 € | Pauschal oder pro Einwohner? |
 | Kreis / Region | Mehrere Gemeinden, ein Team | Einzelangebot; Ziel ≥ 60.000 € pro Kreis | Ist das Kreismodell skalierbarer? (§6, S5) |
-| Wohnungsunternehmen: Quartierspaket | SENCON im Quartier + Aktivitäten in Gemeinschaftsräumen + Willkommensformat für neue Mieter + Bericht | 2–5 € pro Wohneinheit und Jahr, mindestens 8.000 € | Welches Budget (Sozialmanagement, Marketing)? |
+| Wohnungsunternehmen: Quartierspaket | CIRUNO im Quartier + Aktivitäten in Gemeinschaftsräumen + Willkommensformat für neue Mieter + Bericht | 2–5 € pro Wohneinheit und Jahr, mindestens 8.000 € | Welches Budget (Sozialmanagement, Marketing)? |
 | Anbieter Pro (P1/P2) | Mehrere Benutzer, Import, Berichte | 300–1.500 € pro Jahr | Nur Werkzeuge, nie Sichtbarkeit |
 
 ## 5. Kosten (transparentes Beispielmodell)

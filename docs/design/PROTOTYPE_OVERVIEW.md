@@ -1,4 +1,4 @@
-# SENCON Klick-Prototyp: Übersicht
+# CIRUNO Klick-Prototyp: Übersicht
 
 Stand: 8. Dezember 2026, nach der abschließenden Konsistenzprüfung.
 
@@ -116,7 +116,7 @@ Ereignisse werden zentral delegiert. Dadurch braucht der Prototyp kein Framework
 | `#/postfach` | Nachrichten | Simulierte E-Mails und SMS mit Ein-Tipp-Knöpfen |
 | `#/vorlieben` | Vorlieben | Interessen, Zeiten, Barrierefreiheit, Wochenübersicht (Opt-in) |
 | `#/konto` | Konto | Daten, „Was andere über Sie sehen“, Export, Abmelden, Löschen |
-| `#/so-funktionierts`, `#/hilfe` | Hilfe | So funktioniert SENCON, Team-Telefon |
+| `#/so-funktionierts`, `#/hilfe` | Hilfe | So funktioniert CIRUNO, Team-Telefon |
 | `#/regeln` | Regeln | Die 5 Gemeinschaftsregeln |
 | `#/melden` | Problem melden | Aktivität melden oder Vorfall melden, mit Kategorien nach SAFETY §6.1 |
 | `#/datenschutz`, `#/impressum` | Entwürfe | Platzhalter, als Entwurf gekennzeichnet |
@@ -227,7 +227,7 @@ Letzter vollständiger Lauf: 8. Dezember 2026, nach allen Korrekturen dieser Pr�
    - Alle Web-Adressen laufen auf der reservierten Endung `.example`, alle E-Mail-Adressen auf `example.org`.
    - Es gibt keine `tel:`-Links mehr. Jeder simulierte Anruf sagt: „Alle Nummern sind erfunden. Bitte nicht selbst wählen.“
 8. Hinweis auf der Anmeldeseite: „Prototyp: Bitte erfundene Angaben verwenden“.
-9. „SENCON ist keine Notrufstelle“ steht im Notfallhinweis (SAF-45).
+9. „CIRUNO ist keine Notrufstelle“ steht im Notfallhinweis (SAF-45).
 10. Vertraulichkeitshinweis an der Teilnehmerliste (SAF-13) und Ablaufhinweis an den E-Mail-Links (SAF-08).
 11. Der Server bindet nur noch an `127.0.0.1`. Die Pfadprüfung ist gegen Präfix-Tricks gehärtet.
 12. Fehler „Stufenlos: yes“ bei vom Team freigegebenen Aktivitäten behoben.
@@ -326,7 +326,7 @@ Letzter vollständiger Lauf: 8. Dezember 2026, nach allen Korrekturen dieser Pr�
 Der Prototyp lässt Fragen vor der Anmeldung mit Vorname und Kontakt zu, ohne Code. Das ist für Tests bequem, im Produkt aber riskant. Die Risiken:
 
 1. **Belästigung und Spam an Ehrenamtliche:** Jede Person kann beliebig viele Fragen an eine Ansprechperson schicken, auch anonym oder automatisiert.
-2. **Fremde Adressen:** Wer eine fremde E-Mail-Adresse oder Nummer angibt, lässt SENCON Nachrichten an Unbeteiligte senden (Missbrauch als Versandkanal, ggf. SMS-Kosten).
+2. **Fremde Adressen:** Wer eine fremde E-Mail-Adresse oder Nummer angibt, lässt CIRUNO Nachrichten an Unbeteiligte senden (Missbrauch als Versandkanal, ggf. SMS-Kosten).
 3. **Daten ohne Rechtsgrundlage:** Kontaktdaten von Menschen ohne Konto müssen trotzdem gelöscht, beauskunftet und geschützt werden.
 4. **Umgehung der Anmeldung:** Fragen werden zum Ersatz-Chat (D-11).
 
@@ -392,7 +392,7 @@ Was **nur ein Test mit echten Menschen** beantworten kann, ist mit **[Test]** ma
    - Dauer der Erstanmeldung gegen ≤ 2:00 min.
 4. **[Test] Postleitzahl oder Stadtteil?** Kennen Menschen ihre PLZ spontan?
 5. **[Test] Wie wirkt „Niemand da?“?** Beruhigt es, oder weckt es erst die Sorge, dass niemand kommt?
-6. **[Test] Wird „Ich hätte vorher gern einen kurzen Anruf“ verstanden?** Wer ruft an: die Gruppe oder SENCON?
+6. **[Test] Wird „Ich hätte vorher gern einen kurzen Anruf“ verstanden?** Wer ruft an: die Gruppe oder CIRUNO?
 7. **[Test] Die drei Antworten am Tag + 1:** Ist „War nicht meins“ freundlich genug? Antworten Menschen ehrlich, wenn sie gar nicht hingegangen sind?
    - Einschränkung: Im Labor nur begrenzt prüfbar. Ehrlichkeit zeigt sich erst im Pilot.
 8. **[Test] Tab „Nachrichten“:** Erwarten Menschen dort einen Chat?

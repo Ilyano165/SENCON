@@ -684,8 +684,12 @@ export function registerTickets({ on, db, clock, secret, requireUser, currentUse
       const code = normalizeCode(body.code);
       // Bedingt: nur ein gültiges Ticket wird eingecheckt. Zwei gleichzeitige Scans: der zweite wartet auf die Zeilensperre,
       // sieht danach „eingecheckt“ und bekommt „bereits eingecheckt“.
-      const r = code ? await db.prepare(`UPDATE tickets SET status = 'checked_in', checked_in_at = ?, checked_in_by = ? WHERE token_hash = ? AND activity_id = ? AND status = 'valid' RETURNING *`)
-        .get(now(), u.id, sha256(code), row.id) : null;
+      // Phase 23: Zeile sperren, dann den Einlass ins unabhängige Protokoll schreiben, erst danach den Status ändern. Ist das
+      // Protokoll nicht erreichbar, bricht die Transaktion mit 503 ab: Das Ticket bleibt gültig, niemand gilt als eingelassen.
+      const cand = code ? await db.prepare("SELECT id FROM tickets WHERE token_hash = ? AND activity_id = ? AND status = 'valid' FOR UPDATE").get(sha256(code), row.id) : null;
+      if (cand && deletions) await deletions.moderated('checkin', cand.id, 'checkin');
+      const r = cand ? await db.prepare(`UPDATE tickets SET status = 'checked_in', checked_in_at = ?, checked_in_by = ? WHERE id = ? AND status = 'valid' RETURNING *`)
+        .get(now(), u.id, cand.id) : null;
       if (r) {
         try { await transaction(db, async () => { await logScan(row, r, 'admitted', u, scanId); }); }
         catch (e) { if (isUniqueViolation(e, 'ticket_checkins') && !scanId) throw conflict('already_used', 'Dieses Ticket wurde gerade schon eingecheckt.'); throw e; }
@@ -821,6 +825,14 @@ export function registerTickets({ on, db, clock, secret, requireUser, currentUse
   const RESTORED = 'Nach einer Wiederherstellung aus dem Protokoll übernommen.';
   function setDeletions(d) {
     deletions = d;
+    // Phase 23: Einlass nach einer Wiederherstellung erneut herstellen – das Ticket lässt nie wieder ein. Im Einlassverlauf
+    // steht ein Eintrag ohne scannende Person (die steht bewusst nicht im Protokoll).
+    d.onContent('checkin', async (id, e) => {
+      const t = await db.prepare("UPDATE tickets SET status = 'checked_in', checked_in_at = ?, checked_in_by = NULL WHERE id = ? AND status = 'valid' RETURNING id, activity_id").get(e.at, id);
+      if (!t) return false;
+      await db.prepare("INSERT INTO ticket_checkins (ticket_id, activity_id, scanned_by, result, created_at) VALUES (?, ?, NULL, 'admitted', ?) ON CONFLICT DO NOTHING").run(t.id, t.activity_id, e.at);
+      return true;
+    });
     d.onContent('ticketcancel', async (id, e) => {
       const t = await db.prepare("UPDATE tickets SET status = 'cancelled', cancelled_at = ?, cancel_reason = ? WHERE id = ? AND status = 'valid' RETURNING *").get(e.at, RESTORED, id);
       if (!t) return false;

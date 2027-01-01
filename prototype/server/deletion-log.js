@@ -35,7 +35,7 @@ const ZERO = '0'.repeat(64);
 // Phase 22: zusätzlich Zustände, die eine alte Sicherung nicht zurückdrehen darf: Aussetzen/Wiederfreigeben von Communities
 // und Veranstaltungen, Absage einer Veranstaltung, Stornierung und Weitergabe eines Tickets. Achtung Rollback: ältere
 // Versionen kennen diese Arten nicht und starten nicht (gewollt, siehe docs/phase22).
-const REF = /^(post|comment|chat|modpost|moddecline|modcomment|modchat|modimage|suspcommunity|reincommunity|suspevent|reinevent|eventcancel|ticketcancel|tickettransfer|commban|communban|chatban|chatunban|orgverify|orgunverify|tenantpause|tenantresume):[A-Za-z0-9_-]{1,80}$/;
+const REF = /^(post|comment|chat|modpost|moddecline|modcomment|modchat|modimage|suspcommunity|reincommunity|suspevent|reinevent|eventcancel|ticketcancel|tickettransfer|commban|communban|chatban|chatunban|orgverify|orgunverify|tenantpause|tenantresume|checkin):[A-Za-z0-9_-]{1,80}$/;
 const nameOf = (seq) => `${String(seq).padStart(12, '0')}.json`;
 const sha256 = (s) => createHash('sha256').update(s).digest('hex');
 
@@ -219,19 +219,39 @@ export function createDeletionLog(cfg, { store, witnessStore } = {}) {
 
   /** Alle Einträge lesen und vollständig prüfen (lückenlos ab 1, Kette, Signaturen). */
   async function load({ from = null, witness = true } = {}) {
-    const names = await s.list();
+    let names = await s.list();
     names.forEach((n, i) => { if (n !== nameOf(i + 1)) throw new DeletionLogError('incomplete', `Löschprotokoll unvollständig: Eintrag ${nameOf(i + 1)} fehlt.`); });
     const startIdx = from ? from.seq : 0; // ab einem geprüften Anker (Nummer + Hash aus der Datenbank) weiterlesen
     const entries = []; let prev = startIdx === 0 ? ZERO : from.hash;
     if (from && from.seq > names.length) throw new DeletionLogError('incomplete', `Löschprotokoll unvollständig: Die Datenbank kennt Eintrag ${from.seq}, das Protokoll endet bei ${names.length}.`);
-    for (let i = startIdx; i < names.length; i++) {
-      const e = parse(names[i], await s.get(names[i]));
-      if (e.prev !== prev) throw new DeletionLogError('corrupt', `Löschprotokoll beschädigt: Verkettung bei ${names[i]} unterbrochen.`);
-      entries.push(e); prev = e.hash;
+    // Phase 23: in Blöcken parallel lesen (bei S3 sonst eine Anfrage nach der anderen), aber streng der Reihe nach prüfen
+    const BATCH = 32;
+    const readRange = async (a, b) => {
+      for (let i = a; i < b; i += BATCH) {
+        const chunk = names.slice(i, Math.min(i + BATCH, b));
+        const bodies = await Promise.all(chunk.map((n) => s.get(n)));
+        for (let k = 0; k < chunk.length; k++) {
+          const e = parse(chunk[k], bodies[k]);
+          if (e.prev !== prev) throw new DeletionLogError('corrupt', `Löschprotokoll beschädigt: Verkettung bei ${chunk[k]} unterbrochen.`);
+          entries.push(e); prev = e.hash;
+        }
+      }
+    };
+    await readRange(startIdx, names.length);
+    if (startIdx === 0 && entries.length) logId = entries[0].log;
+    if (w && startIdx === 0 && witness !== false) {
+      const c = await readWitness();
+      // Phase 23: Die Prüfung liest ohne Sperre. Hängt währenddessen jemand einen Eintrag an, kann der Zeuge schon weiter sein
+      // als die gelesene Liste. Dann die neuen Einträge verkettet nachlesen; ist das Protokoll danach noch kürzer, ist es verkürzt.
+      if (c && c.seq > entries.length) {
+        const have = names.length;
+        names = await s.list();
+        names.forEach((n, i) => { if (n !== nameOf(i + 1)) throw new DeletionLogError('incomplete', `Löschprotokoll unvollständig: Eintrag ${nameOf(i + 1)} fehlt.`); });
+        await readRange(have, names.length);
+      }
+      checkWitness(entries, c);
     }
     tail = { seq: names.length, hash: prev };
-    if (startIdx === 0 && entries.length) logId = entries[0].log;
-    if (w && startIdx === 0 && witness !== false) await checkWitness(entries);
     return entries;
   }
 
@@ -250,8 +270,7 @@ export function createDeletionLog(cfg, { store, witnessStore } = {}) {
     return c;
   }
   /** Protokoll gegen den neuesten Kontrollpunkt prüfen: nicht kürzer, gleicher Hash an dieser Stelle, gleiches Protokoll. */
-  async function checkWitness(entries) {
-    const c = await readWitness();
+  function checkWitness(entries, c) {
     if (!c) {
       if (entries.length > 1 && !cfg.witnessBootstrap) {
         throw new DeletionLogError('incomplete', `Zeuge des Löschprotokolls ist leer, das Protokoll hat aber ${entries.length} Einträge. Zeuge verloren oder falsch eingebunden? Nach Prüfung einmalig mit CIRUNO_DELETION_LOG_WITNESS_BOOTSTRAP=1 neu anlegen.`);

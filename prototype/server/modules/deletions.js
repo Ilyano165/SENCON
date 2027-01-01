@@ -27,7 +27,7 @@ export function createDeletions({ db, config, clock, secret, tickets, media }) {
   const contentHandlers = {};
   // Phase 22: Zustandseinträge (kein Entfernen von Inhalten, aber ebenfalls wiederherstellungsfest)
   const STATE = new Set(['suspcommunity', 'reincommunity', 'suspevent', 'reinevent', 'eventcancel', 'ticketcancel', 'tickettransfer',
-    'commban', 'communban', 'chatban', 'chatunban', 'orgverify', 'orgunverify', 'tenantpause', 'tenantresume']);
+    'commban', 'communban', 'chatban', 'chatunban', 'orgverify', 'orgunverify', 'tenantpause', 'tenantresume', 'checkin']);
   const onContent = (type, fn) => { contentHandlers[type] = fn; };
 
   /** Schritt 1+2: Löschung ins externe Protokoll (in der laufenden Transaktion aufrufen, VOR dem Löschen) */
@@ -40,7 +40,9 @@ export function createDeletions({ db, config, clock, secret, tickets, media }) {
     catch (e) {
       if (!(e instanceof DeletionLogError)) throw e;
       console.error(JSON.stringify({ event: 'deletion_log_unavailable', code: e.code, detail: e.message }));
-      throw new HttpError(503, 'deletion_log_unavailable', content && STATE.has(content.type)
+      throw new HttpError(503, 'deletion_log_unavailable', content?.type === 'checkin'
+        ? 'Einlass gerade nicht möglich: Das Protokoll ist nicht erreichbar. Diese Person wurde NICHT eingelassen, das Ticket bleibt gültig. Bitte gleich erneut scannen.'
+        : content && STATE.has(content.type)
         ? 'Diese Änderung ist gerade nicht möglich, weil das Löschprotokoll nicht erreichbar ist. Es wurde nichts verändert. Bitte versuchen Sie es später erneut.'
         : content
         ? 'Das Entfernen ist gerade nicht möglich, weil das Löschprotokoll nicht erreichbar ist. Der Inhalt bleibt unverändert. Bitte versuchen Sie es später erneut.'
@@ -108,9 +110,16 @@ export function createDeletions({ db, config, clock, secret, tickets, media }) {
    * offenen Einladungslinks ungültig machen (eine alte Sicherung kann längst beendete Zugänge enthalten).
    */
   async function reconcile({ afterRestore = false } = {}) {
+    // Phase 23: Das vollständige Lesen und Prüfen (Kette, Signaturen, Zeuge) läuft VOR der Sperre. Es liest nur, und Einträge
+    // sind unveränderlich – Einlass, Moderation und Löschungen müssen darauf nicht warten. Mit jedem Einlass als Eintrag wächst
+    // das Protokoll schnell; früher hielt jede Prüfung die Sperre für die ganze Lesezeit.
+    const verified = await log.load();
     return await db.tx(() => db.asSystem(async () => {
       await db.query('SELECT pg_advisory_xact_lock(?)', [LOCK]);
-      let entries = await log.load();
+      // Unter der Sperre: nur die Einträge nachlesen, die während des Lesens dazugekommen sind – verkettet ab dem geprüften Ende.
+      let entries = verified.length
+        ? verified.concat(await log.load({ from: { seq: verified.length, hash: verified.at(-1).hash }, witness: false }))
+        : await log.load();
       const applied = await db.prepare('SELECT seq, entry_hash FROM account_deletions ORDER BY seq').all();
       if (!entries.length) {
         // Leeres Protokoll: nur zulässig, wenn diese Datenbank noch nie ein Protokoll benutzt hat (erster Start überhaupt).

@@ -71,9 +71,9 @@ dann mit einer **neuen** Migration, nie durch Ändern einer alten. Die Prüfsumm
 - Inhalte und Änderungen, die nach dem Sicherungszeitpunkt **entstanden** sind: neue Beiträge, Anmeldungen, Tickets,
   Bearbeitungen, Einstellungen. Das Protokoll schützt vor dem Zurückkommen von Gelöschtem, nicht vor Datenverlust.
   Dagegen hilft nur Point-in-Time-Recovery.
-- **Einlass-Scans** nach dem Sicherungszeitpunkt: Ein eingelassenes Ticket ist nach dem Einspielen wieder „gültig“.
-  Regel: Während eines laufenden Einlasses nicht wiederherstellen. Danach die Einlassliste des Tages mit der
-  Veranstaltung abgleichen.
+- ~~Einlass-Scans nach dem Sicherungszeitpunkt~~ – **seit Phase 23 im Protokoll** (`checkin`): Ein eingelassenes
+  Ticket bleibt nach jeder Wiederherstellung eingelassen. Ebenso neu im Protokoll: Rechteentzug, Gründungsfreigabe und
+  vom Team entfernte Angebote (`docs/phase23/ZUSTANDSUEBERSICHT.md`). Migration 023 ist die neue Rollback-Grenze.
 - Stummschaltungen in Communities sind befristet und nicht protokolliert.
 - Vom Team freigegebene, aber nicht protokollierte Entscheidungen wie Veröffentlichungen oder Verifizierungen der
   Gemeinde. Sie gehen auf den Stand der Sicherung zurück. Das ist kein Sicherheitsrisiko, weil dabei nichts Gelöschtes

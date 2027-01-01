@@ -91,7 +91,11 @@ Legende:
 | ☑ | **P** | *(P22)* **Zustände im Löschprotokoll:** Aussetzen/Freigeben (Community, Veranstaltung, Gruppenangebot), Absage, Ticket-Stornierung und -Weitergabe, Sperren in Community/Chat, Organisationsprüfung, Pause einer Gemeinde. Bleiben nach alter Sicherung bestehen, auch bei zwei Instanzen und gleichzeitigen Anfragen | `phase22-state-restore.test.js` (7 Tests) |
 | ☑ | **P** | *(P22)* Fehler behoben: Offene Pilot-Einladungen wurden nach einer Wiederherstellung mit eingeschränkter App-Rolle nicht widerrufen (Migration 022) | `phase22-state-restore.test.js`, `phase22-rollback.test.js` |
 | ☐ | **P** | *(P22)* Rollback-Probe auf Staging mit dem vorherigen Image (`CIRUNO_TEST_OLD_CODE=… npm run test:rollback` bzw. Start des alten Images gegen die Staging-Datenbank muss scheitern) | **extern**, Protokoll |
-| ☐ | **P** | *(P22)* Keine Wiederherstellung während eines laufenden Einlasses (Einlass-Scans stehen nicht im Protokoll); nach einer Wiederherstellung Einlassliste des Tages mit dem Veranstalter abgleichen | Betriebsregel |
+| ☑ | **P** | *(P23, ersetzt die P22-Regel „keine Wiederherstellung während des Einlasses“)* Erfolgreiche Einlass-Scans stehen im Löschprotokoll; eine alte Sicherung macht kein eingelassenes Ticket wieder gültig. Ohne erreichbares Protokoll wird niemand eingelassen (503) | `phase23-checkin-restore.test.js` |
+| ☑ | **P** | *(P23)* Nach jedem Abgleich Nachprüfung aller protokollierten Zustände (`stateViolations`); Verstoß → Start verweigert, `status` Exit 2, `restore.sh` gibt den Zugang nicht frei | `phase23-restore-verify.test.js` |
+| ☑ | **P** | *(P23)* Rechteentzug (Organisation, Gemeinde, Community, Einlass), Gründungsfreigabe und vom Team entfernte Angebote übersteht eine alte Sicherung | `phase23-rights-restore.test.js`, `docs/phase23/ZUSTANDSUEBERSICHT.md` |
+| ☐ | **P** | *(P23)* Nach jeder Wiederherstellung: Alarm `restore_right_kept` prüfen (letzte Inhaberrolle wurde nicht entzogen) und nicht protokollierte Stummschaltungen von Hand nachziehen | Betriebsregel |
+| ☐ | **P** | *(P23)* Einlass-Durchsatz mit echtem S3 messen (200 Scans gleichzeitig gegen Staging); erwartet laut Schätzung 7–15 Einlässe/s plattformweit | **extern**, Messprotokoll |
 | ☐ | **P** | *(P21)* **Anbieterprüfung** `scripts/s3-provider-check.js --ziel protokoll` und `--ziel zeuge` gegen die echten Buckets: Ergebnis „BESTANDEN“ archivieren (`--json`) | **extern**; nur gegen lokalen S3-Testserver gelaufen |
 | ☐ | **P** | *(P21)* Bei STACKIT: Objektsperre COMPLIANCE höchstens 365 Tage – `CIRUNO_DELETION_LOG_MIN_LOCK_DAYS` und Sicherungsfristen darauf abstimmen; Compliance Lock auf Projektebene vorher aktivieren | Anbieterdoku, Entscheidung D1/D2 |
 | ◐ | **P** | *(P19)* Wiederherstellung mit `restore.sh` auf dem Zielsystem üben (Zugang gesperrt → Protokoll geprüft → Einspielen → Löschungen → Prüfung → Freigabe) | lokal geprobt (`22_PHASE19_BERICHT.md`); auf dem Zielsystem offen |
@@ -143,7 +147,7 @@ Legende:
 | ☐ | **P** | **Test mit echten iPhones** nach `11_IPHONE_TESTPLAN.md`, dazu eine Gegenprobe mit Android | Protokoll je Gerät. Hier **nicht** getestet, weil nur Chromium verfügbar ist |
 | ☐ | **P** | Kontolöschung und Datenexport einmal mit einem Testkonto durchspielen | Exportdatei geprüft (Abschnitte, keine fremden Namen), Konto gelöscht |
 | ☐ | **P** | Ende des Pilots: Was passiert mit den Daten (löschen oder in den Betrieb übernehmen)? Vorher schriftlich festlegen. *(P22: Konzept mit drei Wegen, Ablauf und offenen Fristen in `docs/phase22/PILOTENDE_KONZEPT.md`; Entscheidungen D10–D12)* | Entscheidung |
-| ☐ | **P** | *(P22)* Community-Gründung im Pilot: Heute darf jede angemeldete Person gründen. Regel „neue Communities dem Team melden“ und tägliche Sichtung, oder technische Sperre (D13) | Entscheidung, Sichtungsprotokoll |
+| ☑ | **P** | *(P23, D13 umgesetzt)* Community-Gründung im Pilot nur durch das CIRUNO-Team und vom Team ausdrücklich freigegebene Organisationen (API, Oberfläche und RLS-Richtlinie, Migration 023); Freigabe widerrufbar, begründet, im Verlauf und im Löschprotokoll | `phase23-community-creation.test.js`, `e2e-communities.mjs` |
 
 ## I. Freigabe-Kriterien „Pilot darf starten“
 

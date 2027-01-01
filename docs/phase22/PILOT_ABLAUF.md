@@ -56,10 +56,10 @@ Stand 01.01.2027. Dies ist der **vollständige, konkrete Ablauf** für einen Pil
 2. **Verknüpfung** Gemeinde ↔ Organisation bestätigen; die Organisation erscheint auf der Gemeindeseite.
 3. **Communities:** nur solche mit benannter Moderation. Beitragsprüfung „alle“ oder aktive Moderation. Chat nur, wo
    eine moderierende Person zugeordnet ist.
-   - **Achtung, technische Lücke:** Heute darf **jede** angemeldete Person eine Community gründen. Im Pilot gilt die
-     Regel: Neue Communities meldet man dem Team.
-   - Das Team sichtet täglich die Liste (Team → Communities) und setzt unbeaufsichtigte Communities aus.
-   - Eine technische Sperre („Gründen nur durch Team/Organisationen im Pilot“) ist **D13**.
+   - **Seit Phase 23 technisch begrenzt (D13):** Gründen dürfen nur das CIRUNO-Team und Organisationen, denen das Team
+     es ausdrücklich freigegeben hat (Team → Organisation → „Eigene Communities freigeben“, mit Begründung).
+     Personen sehen statt des Formulars einen Hinweis. Die Freigabe ist widerrufbar; bestehende Communities bleiben.
+   - Das Team sichtet trotzdem weiter täglich die Liste (Team → Communities).
 4. **Keine öffentlichen Bereiche ohne Aufsicht.** Das Aussetzen einer Community durch das Team ist sofort wirksam und
    seit Phase 22 auch gegen alte Sicherungen geschützt.
 
@@ -92,7 +92,8 @@ Ablauf für die Veranstaltung mit Einlass:
 3. Am Tag: Einlass nur mit Serverbestätigung. Einlasskräfte haben die Rolle „Einlass“ (eingeladen).
    Bei Netzausfall greift die Papier-Ausweichliste des Veranstalters (nur Namen, danach vernichten); ein Nachtragen
    im System ist nicht vorgesehen.
-4. **Während des Einlasses keine Wiederherstellung** (Einlass-Scans sind nicht im Protokoll).
+4. ~~Während des Einlasses keine Wiederherstellung~~ – seit Phase 23 stehen Einlass-Scans im Protokoll. Eine
+   Wiederherstellung sperrt aber den Zugang für einige Minuten; am Einlass gilt dann die Papier-Ausweichliste.
 
 ## 6. Moderation (laufend)
 

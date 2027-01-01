@@ -1,6 +1,6 @@
 # 21 – Datenspeicherung und Datenschutz im Betrieb (Phase 18, ergänzt Phase 19 bis 22)
 
-Stand: 01.01.2027, abgeglichen mit dem Code nach Migration 022 (Phase 22: Zustände im Löschprotokoll, Abschnitt 8; Phase 21: Moderationsentfernungen im Löschprotokoll; Phase 19: Löschprotokoll, Abschnitt 3; Phase 20: Zeuge,
+Stand: 01.01.2027, abgeglichen mit dem Code nach Migration 023 (Phase 23: Einlass, Rechteentzug, Gründungsfreigabe und entfernte Angebote im Löschprotokoll, Abschnitt 9; Phase 22: Zustände im Löschprotokoll, Abschnitt 8; Phase 21: Moderationsentfernungen im Löschprotokoll; Phase 19: Löschprotokoll, Abschnitt 3; Phase 20: Zeuge,
 Sperre im Betrieb, Löschkonzept je Löschart in `docs/phase20/PHASE20_BERICHT.md` Abschnitt 4). Ergänzt die Datenschutz-Übersicht in
 `05_BETRIEB_DATENSCHUTZ_TICKETS.md` (Abschnitt 7) um die **Infrastruktur**: Ort, Zugriff, Aufbewahrung, Löschung,
 Sicherungen.
@@ -192,3 +192,31 @@ Beiträge, Kommentare und Chatnachrichten, die eine Person selbst gelöscht hat.
   E-Mail-Adresse) gültig, weil die RLS-Richtlinie dem Systemkontext das Widerrufen nicht erlaubte. Das betraf nur den
   Betrieb mit eingeschränkter App-Rolle, also den richtigen Betrieb. Jetzt werden sie widerrufen (getestet).
 - Pilotende (Konten, Export, Fristen, Einwilligung): `docs/phase22/PILOTENDE_KONZEPT.md`.
+
+## 9. Was sich in Phase 23 geändert hat
+
+- **Neue Einträge im Löschprotokoll** (vollständige Tabelle: `docs/phase23/ZUSTANDSUEBERSICHT.md`):
+
+  | Art | Inhalt des Eintrags | Personenbezug |
+  |---|---|---|
+  | `checkin` (erfolgreicher Einlass) | Ticket-ID, Zeitpunkt, Auslöser `checkin` | **keine** Konto-ID; die scannende Person steht bewusst **nicht** im Protokoll. Über die Ticket-ID ist der Eintrag mit der Inhaberin verknüpfbar, solange das Ticket in der Datenbank steht: **personenbeziehbar** |
+  | `orgrole`, `tenantrole`, `commrole`, `staffrole` (Rechteentzug) | ID der Organisation, Gemeinde, Community oder Veranstaltung, neue Rolle bzw. `none`, Rolle der handelnden Person, Zeitpunkt | **pseudonyme Konto-ID der betroffenen Person** (wie bei Sperren) |
+  | `commallow` / `commdisallow` (Gründungsfreigabe) | Organisations-ID, Zeitpunkt | keiner |
+  | `modoffer` (Angebot vom Team entfernt) | Angebots-ID, Zeitpunkt | keiner |
+
+  Begründungen, Namen, E-Mail-Adressen und Inhalte stehen nie im Protokoll (getestet in `phase23-rights-restore`).
+- **Datenminimierung:**
+  - Einfache Mitglieder, die eine Community verlassen, werden nicht protokolliert. Dabei gehen keine Rechte verloren.
+  - Beförderungen und Einladungen werden nicht protokolliert, nur der Entzug.
+- **Menge:** Jeder Einlass erzeugt einen Eintrag. Das Protokoll wächst damit deutlich schneller als bisher, etwa
+  1 000 Einträge für eine Veranstaltung mit 1 000 Gästen. Alle Einträge liegen unveränderlich unter Objektsperre.
+- **Aufbewahrung: (R).** Die Einträge können während der Objektsperre nicht gelöscht werden, auch nicht auf Wunsch
+  einer betroffenen Person. Das gilt auch, wenn das Konto später gelöscht wird; die pseudonyme ID bleibt.
+  - Zu klären ist, ob das für Einlass-Einträge verhältnismäßig ist. Zu Einlass-Einträgen gehört keine Konto-ID, aber
+    eine Ticket-ID, und die Ticketdaten werden nach der Kontolöschung anonymisiert.
+  - Frist und Rechtsgrundlage (Art. 6 Abs. 1 lit. c oder f DSGVO?) lege ich **nicht** fest.
+- **Auskunft und Export (Art. 15 und 20):** Der persönliche Datenexport enthält die Protokolleinträge nicht. Sie
+  sind Betriebsdaten ohne Namen, aber über die pseudonyme ID einer Person zuordenbar. Ob sie in eine Auskunft gehören,
+  ist **(R)**. Technisch lassen sie sich mit `deletion-log.js` und der Konto-ID heraussuchen.
+- **Technische Logs:** Der neue Alarm `restore_right_kept` enthält nur Art und Nummer des Eintrags, keine Konto-ID.
+  `deletion_log_checked` enthält nur Zählerstände.

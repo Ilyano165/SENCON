@@ -47,6 +47,7 @@ x-app: &app
     # Phase 20: Zeuge (Kontrollpunkte gegen ein verkürztes Protokoll) – eigenes Volume. Im Betrieb: zweiter S3-Bucket mit Objektsperre.
     CIRUNO_DELETION_LOG_WITNESS: ${CIRUNO_DELETION_LOG_WITNESS:-dir:/var/lib/ciruno/deletion-log-witness}
     CIRUNO_DELETION_LOG_CHECK_SECONDS: ${CIRUNO_DELETION_LOG_CHECK_SECONDS:-300}   # Staging: alle 5 Minuten (Betrieb: nach Kosten des Speichers festlegen)
+    CIRUNO_DELETION_LOG_FULL_CHECK_HOURS: ${CIRUNO_DELETION_LOG_FULL_CHECK_HOURS:-24}   # Phase 23: Routine liest nur Neues, alles spätestens nach 24 h
   secrets: [database_url, sencon_secret, db_ca.crt, deletion_log_key]
   volumes:
     - deletionlog:/var/lib/ciruno/deletion-log   # gemeinsam für alle Instanzen (gleiches Protokoll)

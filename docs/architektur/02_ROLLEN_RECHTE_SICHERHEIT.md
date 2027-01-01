@@ -180,7 +180,7 @@ Regeln: Rolle wird je Anfrage aus `org_members` für die Organisation im Pfad ge
 |---|---|---|---|---|---|
 | Angebote als Entwurf anlegen und Entwürfe ändern | nur mit Freigabe „Angebote“ | ✓ | ✓ | ✓ | – |
 | Angebote veröffentlichen, ändern, beenden | – | – | ✓ (nur bei veröffentlichtem Profil) | ✓ | entfernt nach Meldung |
-| Community für die Organisation gründen | – | – | ✓ (Profil geprüft und veröffentlicht, Art freigegeben) | ✓ | gibt Unternehmen/Einzelhandel frei oder entzieht |
+| Community für die Organisation gründen | – | – | ✓ (Profil geprüft und veröffentlicht, **vom Team freigegeben**) | ✓ | gibt frei oder entzieht, mit Begründung; seit Phase 23 gilt das für **alle** Arten (keine automatische Freigabe für Vereine); Personen gründen im Pilot nicht (Migration 023) |
 | Einnahmen ansehen | – | – | ✓ | ✓ | – |
 | Gebührenregeln festlegen und beenden | – | – | – | – | ✓ (mit Begründung, versioniert) |
 

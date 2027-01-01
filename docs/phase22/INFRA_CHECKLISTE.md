@@ -35,7 +35,7 @@ protokolliert ist.
 | P1 | Verwaltete PostgreSQL ≥ 14 (getestet mit 16) in derselben Region; **PITR** aktiv (Ziel ≤ 5 min Datenverlust, D) | E | Hoster-Konsole zeigt PITR-Fenster |
 | P2 | Zwei Rollen: Eigentümerin (nur Migrationen, Sicherung) und **App-Rolle** (LOGIN, NOSUPERUSER, NOBYPASSRLS, nicht Eigentümerin) – `deploy/staging/db-init` | V, E | `GET /api/team/ops` → `rls.enforced: true, hardened: true` |
 | P3 | TLS zur Datenbank `sslmode=verify-full` mit CA des Hosters | V, E, T | Verbindung ohne CA scheitert |
-| P4 | Migrationen 001–022 per Migrationsjob (`docker compose run --rm migrate`) | V, T | `schema_migrations` hat 22 Einträge; `release_floor.min_release = phase22` |
+| P4 | Migrationen 001–023 per Migrationsjob (`docker compose run --rm migrate`) | V, T | `schema_migrations` hat 23 Einträge (Stand Phase 23); `release_floor.min_release = phase22` |
 | P5 | Pool: Instanzen × `CIRUNO_DB_POOL_MAX` + Reserve < `max_connections` | V, D | Rechnung protokolliert |
 | P6 | `pg_dump` als **Eigentümerin** (App-Rolle bricht wegen RLS ab – gewollt) | V, T | `backup.sh` erzeugt Datei + SHA-256 |
 

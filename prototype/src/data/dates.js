@@ -15,7 +15,10 @@ export function isoDate(date) {
 }
 export function addDays(date, n) { const d = new Date(date); d.setDate(d.getDate() + n); return d; }
 export function daysBetween(a, b) { return Math.round((parseDate(isoDate(b)) - parseDate(isoDate(a))) / 86400000); }
-export const today = () => new Date(DEMO_NOW);
+// Aktuelle Zeit der Anwendung. Der Server gibt sie vor (echte Zeit oder SENCON_NOW für Tests und Demos).
+let NOW_OVERRIDE = null;
+export function setNow(iso) { NOW_OVERRIDE = iso ? new Date(iso) : null; }
+export const today = () => (NOW_OVERRIDE ? new Date(NOW_OVERRIDE) : new Date(DEMO_NOW));
 
 export function weekday(iso) { return WD[parseDate(iso).getDay()]; }
 export function weekdayShort(iso) { return WD_SHORT[parseDate(iso).getDay()]; }
@@ -56,24 +59,38 @@ export function durationLabel(min) {
   return `${hs} ${r} Min.`;
 }
 
-/** Erzeugt die nächsten n Termine einer Aktivität ab dem Demo-Tag */
-export function occurrences(activity, n = 6) {
+function nextAfter(d, rule) {
+  const step = rule.freq === 'weekly' ? 7 : rule.freq === 'biweekly' ? 14 : null;
+  if (step) return addDays(d, step);
+  // monatlich: gleicher n-ter Wochentag im Folgemonat
+  const nth = Math.ceil(d.getDate() / 7), wd = d.getDay();
+  const next = new Date(d.getFullYear(), d.getMonth() + 1, 1);
+  let count = 0;
+  while (true) { if (next.getDay() === wd) { count++; if (count === nth) break; } next.setDate(next.getDate() + 1); }
+  return next;
+}
+
+/**
+ * Die nächsten n Termine einer Aktivität ab dem Tag `fromIso` (Standard: heute).
+ * Vergangene Termine werden übersprungen. Wird auf Server und im Browser gleich berechnet.
+ */
+export function occurrences(activity, n = 6, fromIso = isoDate(today())) {
   const { rule } = activity;
   const out = [];
   let d = parseDate(rule.first);
-  const step = rule.freq === 'weekly' ? 7 : rule.freq === 'biweekly' ? 14 : null;
+  let guard = 0;
+  while (isoDate(d) < fromIso && rule.freq !== 'once' && guard++ < 520) d = nextAfter(d, rule);
+  if (rule.freq === 'once' && isoDate(d) < fromIso) return out;
   for (let i = 0; i < n; i++) {
     out.push({ id: `${activity.id}_${isoDate(d)}`, actId: activity.id, date: isoDate(d), time: rule.time });
     if (rule.freq === 'once') break;
-    if (step) d = addDays(d, step);
-    else {
-      // monatlich: gleicher n-ter Wochentag im Folgemonat
-      const nth = Math.ceil(d.getDate() / 7), wd = d.getDay();
-      const next = new Date(d.getFullYear(), d.getMonth() + 1, 1);
-      let count = 0;
-      while (true) { if (next.getDay() === wd) { count++; if (count === nth) break; } next.setDate(next.getDate() + 1); }
-      d = next;
-    }
+    d = nextAfter(d, rule);
   }
   return out;
+}
+
+/** Ist `dateIso` ein regulärer Termin dieser Aktivität (ab `fromIso`)? */
+export function isOccurrence(activity, dateIso, fromIso) {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(dateIso || '') || dateIso < fromIso) return false;
+  return occurrences(activity, 60, fromIso).some((o) => o.date === dateIso);
 }

@@ -1,6 +1,7 @@
 /* Grundlagen: Reset, Typografie, Layout-Raster */
 
 *, *::before, *::after { box-sizing: border-box; }
+[hidden] { display: none !important; }
 html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; scroll-padding-top: calc(var(--header-h) + var(--demobar-h) + 16px); }
 body {
   margin: 0;
@@ -62,6 +63,7 @@ small, .small { font-size: var(--fs-sm); }
 .page { width: 100%; max-width: var(--page-max); margin: 0 auto; padding: 0 var(--gutter); }
 .page--narrow { max-width: var(--page-narrow); }
 .section { padding: var(--s-8) 0; }
+.page.section { padding: var(--s-8) var(--gutter); } /* Phase 15: Innenabstand bleibt, wenn eine Seite zugleich Abschnitt ist (z. B. „Termin nicht gefunden“) */
 .section--lg { padding: var(--s-12) 0; }
 .stack > * + * { margin-top: var(--s-4); }
 .stack-sm > * + * { margin-top: var(--s-2); }

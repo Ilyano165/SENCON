@@ -7,6 +7,7 @@ import { PROVIDER_ID } from './nav.js';
 import { confirmPickup, newcomersFor, contentFlags } from './overview.js';
 
 export const profile = {
+  preview: true, // Phase 15: Vorschau – nur Browserdaten, nichts wird gespeichert oder verschickt
   area: 'provider',
   title: 'Profil und Prüfung',
   render() {
@@ -15,14 +16,14 @@ export const profile = {
     return `<div class="workspace__head"><h1>Profil und Prüfung</h1></div>
       <div class="grid-2" style="align-items:start">
         <section class="card card--pad"><h2 style="font-size:1.25rem">Ihre Gruppe</h2>
-          <dl class="facts mt-4">${[['Name', esc(p.name)], ['Art', esc(p.type)], ['Webseite', esc(p.website || '–')], ['Verantwortliche Person', `${esc(p.responsible)} (Vorstand)`], ['Auf SENCON seit', numDate(p.since)]].map(([l, v]) => `<div><dt class="fact__label">${l}</dt><dd class="fact__value" style="margin:0">${v}</dd></div>`).join('')}</dl>
-          <p class="small muted mt-4">Änderungen an Name, Art oder verantwortlicher Person prüft das SENCON-Team mit Ihrem Vorstand. Rufen Sie uns dazu an.</p></section>
+          <dl class="facts mt-4">${[['Name', esc(p.name)], ['Art', esc(p.type)], ['Webseite', esc(p.website || '–')], ['Verantwortliche Person', `${esc(p.responsible)} (Vorstand)`], ['Auf CIRUNO seit', numDate(p.since)]].map(([l, v]) => `<div><dt class="fact__label">${l}</dt><dd class="fact__value" style="margin:0">${v}</dd></div>`).join('')}</dl>
+          <p class="small muted mt-4">Änderungen an Name, Art oder verantwortlicher Person prüft das CIRUNO-Team mit Ihrem Vorstand. Rufen Sie uns dazu an.</p></section>
         <section class="card card--pad"><div class="row row--between"><h2 style="font-size:1.25rem">Status der Prüfung</h2>${badge('geprüft', 'verified', 'badge-check')}</div>
           <ol class="verify-steps mt-4">
             ${step(true, 'Eintrag im Vereinsregister geprüft', 'VR 2210, Amtsgericht Musterstadt')}
             ${step(true, 'Rückruf beim Vorstand', 'Über eine unabhängig ermittelte Nummer, 10.10.2026')}
             ${step(true, 'Ansprechpersonen bestätigt', 'Gerd Albers, Helga Rieck')}
-            ${step(true, 'Kurzes Einführungsgespräch', '20 Minuten mit dem SENCON-Team, 12.10.2026')}
+            ${step(true, 'Kurzes Einführungsgespräch', '20 Minuten mit dem CIRUNO-Team, 12.10.2026')}
             ${step(true, 'Freigeschaltet', `Seit ${numDate(p.verifiedAt)} · neue Aktivitäten werden bis 7.12.2026 vorab geprüft`)}
           </ol></section>
       </div>
@@ -32,6 +33,7 @@ export const profile = {
 };
 
 export const people = {
+  preview: true, // Phase 15: Vorschau – nur Browserdaten, nichts wird gespeichert oder verschickt
   area: 'provider',
   title: 'Ansprechpersonen',
   render() {
@@ -40,12 +42,12 @@ export const people = {
     return `<div class="workspace__head"><div><h1>Ansprechpersonen</h1><p class="muted mt-2">Wer Neue am Treffpunkt abholt. Jede Aktivität braucht eine Ansprechperson und eine Vertretung.</p></div>${btn('Person hinzufügen', { action: 'add-person', icon: 'plus' })}</div>
       <div class="card">${keys.map((k) => { const c = contact(k); return `<div class="task">${avatar(c)}<div class="task__text"><span class="task__title">${esc(c.fullName)}</span><span class="task__sub">${esc(c.role)} · Treffpunkt-Telefon: ${esc(c.phone)} (Zustimmung liegt vor)</span></div>${badge('bestätigt', 'success', 'check')}${badge('Einführung erledigt', 'verified')}</div>`; }).join('')}
       ${pend.map((c) => `<div class="task">${avatar({ initials: c.name[0], color: 'avatar--olive' })}<div class="task__text"><span class="task__title">${esc(c.name)}</span><span class="task__sub">${esc(c.role)} · ${c.phoneOk ? 'Telefon darf angezeigt werden' : 'Telefon wird nicht angezeigt'}</span></div>${badge('Bestätigung per E-Mail ausstehend', 'warning', 'hourglass')}${badge('Einführung ausstehend', '')}</div>`).join('')}</div>
-      <p class="small muted mt-4">Neue Ansprechpersonen bestätigt die verantwortliche Person per E-Mail-Link. Danach führt das SENCON-Team ein kurzes Einführungsgespräch (20 Minuten). Erst dann kann die Person Neue abholen.</p>`;
+      <p class="small muted mt-4">Neue Ansprechpersonen bestätigt die verantwortliche Person per E-Mail-Link. Danach führt das CIRUNO-Team ein kurzes Einführungsgespräch (20 Minuten). Erst dann kann die Person Neue abholen.</p>`;
   },
   actions: {
     'add-person': (el, e, ctx) => openDialog({
       title: 'Ansprechperson hinzufügen',
-      body: `<form id="pf" novalidate>${field({ id: 'pn', label: 'Vor- und Nachname' })}${field({ id: 'pr', label: 'Rolle in der Gruppe', attrs: 'placeholder="z. B. Wanderleiterin"' })}${field({ id: 'pp', label: 'Handynummer', type: 'tel', hint: 'Das SENCON-Team kennt die Nummer. Angezeigt wird sie nur mit Zustimmung.' })}
+      body: `<form id="pf" novalidate>${field({ id: 'pn', label: 'Vor- und Nachname' })}${field({ id: 'pr', label: 'Rolle in der Gruppe', attrs: 'placeholder="z. B. Wanderleiterin"' })}${field({ id: 'pp', label: 'Handynummer', type: 'tel', hint: 'Das CIRUNO-Team kennt die Nummer. Angezeigt wird sie nur mit Zustimmung.' })}
         <div class="mt-4">${choice({ name: 'pok', value: 'yes', label: 'Die Person ist einverstanden, dass ihre Nummer Neuen als Treffpunkt-Telefon angezeigt wird.' })}</div></form>`,
       actions: [{ label: 'Abbrechen', value: 'close', variant: 'secondary' }, { label: 'Hinzufügen', value: 'ok' }],
       onAction: (v, d) => {
@@ -54,7 +56,7 @@ export const people = {
         d.querySelectorAll('.field__error').forEach((x) => x.remove());
         if (name.length < 3 || !role) { d.querySelector('#pf').insertAdjacentHTML('beforeend', `<p class="field__error mt-4">${icon('circle-alert')}<span>Bitte Name und Rolle angeben.</span></p>`); return false; }
         store.update((s) => { s.pendingContacts = [...(s.pendingContacts || []), { name, role, phoneOk: d.querySelector('input[name=pok]').checked }]; });
-        toast('Hinzugefügt. Die verantwortliche Person bekommt eine E-Mail zur Bestätigung.');
+        toast('Vorschau: nur auf diesem Gerät hinzugefügt. Es wird keine E-Mail verschickt.', 'info');
         ctx.rerender({ focus: false });
       },
     }),
@@ -63,10 +65,11 @@ export const people = {
 
 // ---------- Einzelaktionen aus E-Mail-Links (ohne Login, ANB-09/10/11) ----------
 const linkFrame = (inner) => `<div class="linkpage"><a class="logo" href="#/anbieter">${logo('für Gruppen')}</a>
-  <p class="linkpage__from mt-6">${icon('mail', 'icon--sm')}Geöffnet aus Ihrer E-Mail von SENCON · ohne Anmeldung</p><div class="card card--pad">${inner}</div>
+  <p class="linkpage__from mt-6">${icon('mail', 'icon--sm')}Geöffnet aus Ihrer E-Mail von CIRUNO · ohne Anmeldung</p><div class="card card--pad">${inner}</div>
   <p class="small muted center mt-6">Dieser Link gilt nur für diese eine Aktion. Im echten Betrieb ist er nicht erratbar und läuft nach der Nutzung ab, spätestens nach 30 Tagen (Antworten auf Fragen: 14 Tage).</p></div>`;
 
 export const linkPickup = {
+  preview: true, // Phase 15: Vorschau – nur Browserdaten, nichts wird gespeichert oder verschickt
   area: 'link-provider', title: 'Abholung bestätigen',
   render(params) {
     const o = occById(params.occ); const a = activity(o.actId);
@@ -77,24 +80,26 @@ export const linkPickup = {
       <p class="mt-2 muted">${longDate(o.date)}, Treffpunkt ${esc(a.meeting.label)} um ${o.time.replace(/^(\d+):(\d+)$/, (m, h, mm) => { const t = Number(h) * 60 + Number(mm) - 10; return `${Math.floor(t / 60)}:${String(t % 60).padStart(2, '0')}`; })} Uhr.</p>
       <h2 class="mt-6" style="font-size:1.25rem">Wer holt sie ab?</h2>
       <div class="stack mt-4">${[a.contact, a.deputy].map((k) => btn(`${esc(contact(k).fullName)}`, { action: 'lp', block: true, size: 'lg', variant: k === a.contact ? '' : 'secondary', attrs: `data-who="${k}"` })).join('')}${btn('Der Termin fällt aus', { action: 'lp', block: true, variant: 'danger', attrs: 'data-who="cancel"' })}</div>
-      <p class="small muted mt-4">Ohne Bestätigung bis 15 Uhr ruft Sie das SENCON-Team kurz an.</p>`);
+      <p class="small muted mt-4">Ohne Bestätigung bis 15 Uhr ruft Sie das CIRUNO-Team kurz an.</p>`);
   },
   actions: { lp: (el, e, ctx) => { confirmPickup(ctx.params.occ, el.dataset.who); ctx.rerender(); } },
 };
 
 export const linkAttendance = {
+  preview: true, // Phase 15: Vorschau – nur Browserdaten, nichts wird gespeichert oder verschickt
   area: 'link-provider', title: 'Erscheinen bestätigen',
   render() {
-    const att = S().attendance['a12_2026-12-06'];
+    const att = S().attendance['a12_2026-11-15'];
     const done = Object.keys(att).length >= 2;
-    return linkFrame(`<p class="eyebrow">Monatswanderung · So, 6.12.</p><h1 class="mt-2" style="font-size:1.75rem">Sind diese Neuen gekommen?</h1><p class="muted mt-2">Freiwillig. Es hilft uns zu verstehen, ob SENCON wirkt.</p>
+    return linkFrame(`<p class="eyebrow">Monatswanderung · So, 15.11.</p><h1 class="mt-2" style="font-size:1.75rem">Sind diese Neuen gekommen?</h1><p class="muted mt-2">Freiwillig. Es hilft uns zu verstehen, ob CIRUNO wirkt.</p>
       <div class="mt-6" style="display:grid;gap:12px">${['Renate', 'Horst'].map((n) => `<div class="row row--between card card--soft" style="padding:12px 16px"><strong>${n}</strong>${att[n] ? badge(att[n] === 'yes' ? 'gekommen' : 'nicht gekommen', att[n] === 'yes' ? 'success' : '') : `<span class="btn-row">${btn('Ja', { action: 'la', size: 'sm', attrs: `data-n="${n}" data-v="yes"` })}${btn('Nein', { action: 'la', size: 'sm', variant: 'secondary', attrs: `data-n="${n}" data-v="no"` })}</span>`}</div>`).join('')}</div>
       ${done ? `<div class="mt-6">${alertBox('Danke, gespeichert.', '', 'success')}</div>` : ''}`);
   },
-  actions: { la: (el, e, ctx) => { store.update((s) => { s.attendance['a12_2026-12-06'][el.dataset.n] = el.dataset.v; }); ctx.rerender({ focus: false }); } },
+  actions: { la: (el, e, ctx) => { store.update((s) => { s.attendance['a12_2026-11-15'][el.dataset.n] = el.dataset.v; }); ctx.rerender({ focus: false }); } },
 };
 
 export const linkFresh = {
+  preview: true, // Phase 15: Vorschau – nur Browserdaten, nichts wird gespeichert oder verschickt
   area: 'link-provider', title: 'Aktualität bestätigen',
   render(params) {
     const a = activity(params.id);
@@ -111,12 +116,13 @@ export const linkFresh = {
 };
 
 export const linkQuestion = {
+  preview: true, // Phase 15: Vorschau – nur Browserdaten, nichts wird gespeichert oder verschickt
   area: 'link-provider', title: 'Frage beantworten',
   render(params) {
     const q = S().questions.find((x) => x.id === params.id);
     if (!q) return linkFrame('<p>Diese Frage gibt es nicht mehr.</p>');
     const a = activity(q.actId);
-    return linkFrame(q.answer ? `${alertBox(q.held ? 'Wird vom SENCON-Team geprüft' : 'Antwort gesendet', q.held ? `Ihre Antwort enthält ${q.held.join(' und ')} und wird vor dem Versand geprüft.` : `${esc(q.from)} bekommt Ihre Antwort per E-Mail oder SMS.`, q.held ? 'warning' : 'success')}<p class="mt-4 muted">„${esc(q.answer)}“</p>`
+    return linkFrame(q.answer ? `${alertBox(q.held ? 'Wird vom CIRUNO-Team geprüft' : 'Antwort gesendet', q.held ? `Ihre Antwort enthält ${q.held.join(' und ')} und wird vor dem Versand geprüft.` : `${esc(q.from)} bekommt Ihre Antwort per E-Mail oder SMS.`, q.held ? 'warning' : 'success')}<p class="mt-4 muted">„${esc(q.answer)}“</p>`
       : `<p class="eyebrow">${esc(a.title)}</p><h1 class="mt-2" style="font-size:1.75rem">Frage von ${esc(q.from)}</h1><blockquote class="card card--soft card--pad mt-4" style="margin:16px 0 0">„${esc(q.text)}“</blockquote>
       <form data-submit="lq" class="mt-6">${field({ id: 'ans', label: 'Ihre Antwort', textarea: true, rows: 4, hint: 'Links, Kontonummern und Zahlungsaufforderungen sind nicht erlaubt.' })}<div class="mt-4">${btn('Antwort senden', { type: 'submit', block: true, size: 'lg' })}</div></form>`);
   },

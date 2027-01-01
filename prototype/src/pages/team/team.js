@@ -6,6 +6,9 @@ import { toast, openDialog, confirmDialog } from '../../components/overlay.js';
 import { TIME_TASKS } from '../../data/seed.js';
 import { confirmPickup, newcomersFor } from '../provider/overview.js';
 import { contactType } from '../person/signup.js';
+import { mod, loadSummary } from './moderation.js';
+
+const modSummary = () => mod.summary;
 
 const head = (title, sub = '', right = '') => `<div class="workspace__head"><div><h1>${title}</h1>${sub ? `<p class="muted mt-2 small">${sub}</p>` : ''}</div>${right}</div>`;
 const section = (title, count, inner, hint = '') => `<section class="mt-6"><div class="row row--between"><h2 style="font-size:1.125rem">${title} ${count !== null ? badge(String(count), count ? 'warning' : 'success') : ''}</h2>${hint ? `<span class="small muted">${hint}</span>` : ''}</div><div class="card mt-2">${inner}</div></section>`;
@@ -14,17 +17,18 @@ const actTitle = (id) => esc(activity(id)?.title || id);
 
 // ---------- Tagesliste ----------
 export const daily = {
+  preview: true, // Phase 15: Vorschau – nur Browserdaten, nichts wird gespeichert oder verschickt
   area: 'team', title: 'Tagesliste',
+  mount(root, params, query, ctx) { if (!mod.summary) loadSummary().then(() => mod.summary && ctx.rerender({ focus: false })); },
   render() {
     const s = S();
-    const safety = s.reports.filter((r) => r.safety && r.status === 'neu');
     const picks = s.pickups.filter((p) => !p.confirmedBy && !p.teamCalled);
     const calls = [...s.otherRegs.filter((r) => r.callWish).map((r) => ({ name: r.firstName, actId: r.actId, date: r.date, done: r.callDone, phone: '0152 555 0188', other: r.id })),
       ...s.regs.filter((r) => r.callWish && r.status === 'active').map((r) => ({ name: s.user?.firstName || 'Testperson', actId: r.actId, date: r.date, done: r.callWish.status !== 'offen', phone: r.callWish.phone, reg: r.id }))];
     const esc48 = s.questions.filter((q) => !q.answer && q.escalated);
     const np = s.notPickedUp.filter((n) => n.status !== 'erledigt');
     return `${head('Tagesliste', 'Montag, 7. Dezember 2026 · 9:00 Uhr Durchsicht, 15:00 Uhr fehlende Abholbestätigungen')}
-      ${section('Sicherheitsrelevante Meldungen (Erstreaktion ≤ 24 h)', safety.length, safety.length ? safety.map((r) => `<div class="queue-item"><div><p class="queue-item__title">${badge('Sicherheit', 'danger', 'triangle-alert')} ${esc(r.kind)} · ${actTitle(r.actId)}</p><p class="queue-item__sub">Eingang ${esc(r.at.replace('T', ', '))} · „${esc(r.text)}“</p></div>${btn('Bearbeiten', { href: '#/team/meldungen', size: 'sm' })}</div>`).join('') : none('Keine offenen sicherheitsrelevanten Meldungen.'))}
+      ${section('Sicherheitsrelevante Meldungen (Erstreaktion ≤ 24 h)', modSummary() ? modSummary().reportsHigh : null, `<div class="queue-item"><div><p class="queue-item__sub">${modSummary() ? `${modSummary().reportsHigh} dringende und ${modSummary().reportsOpen} offene Meldungen insgesamt, ${modSummary().eventsToReview} Veranstaltungen zu prüfen, ${modSummary().appealsOpen} offene Einsprüche.` : 'Wird geladen …'}</p></div><div class="btn-row">${btn('Zur Moderation', { href: '#/team/moderation', size: 'sm' })}</div></div>`)}
       ${section('Abholbestätigung fehlt für morgen (ab 15 Uhr anrufen)', picks.length, picks.length ? picks.map((p) => { const a = activity(p.actId); const pr = provider(a.providerId); return `<div class="queue-item"><div><p class="queue-item__title">${actTitle(p.actId)} · ${shortDate(p.date)}, ${a.rule.time} · ${p.newcomers.length || newcomersFor(p.actId, p.date).length} Neue</p><p class="queue-item__sub">${esc(pr.short)} · Ansprechperson ${esc(contact(a.contact).fullName)} ${esc(contact(a.contact).phone)} · Vertretung ${esc(contact(a.deputy).fullName)}</p></div>${btn('Anruf erfassen', { action: 'pick-call', size: 'sm', attrs: `data-occ="${p.actId}_${p.date}"` })}</div>`; }).join('') : none('Alle Abholungen für morgen sind bestätigt.'))}
       ${section('Anrufwünsche (bis 24 h vor Termin)', calls.filter((c) => !c.done).length, calls.map((c) => `<div class="queue-item"><div><p class="queue-item__title">${esc(c.name)} · ${actTitle(c.actId)} · ${shortDate(c.date)}</p><p class="queue-item__sub">Nummer: <button class="link-btn" style="min-height:0;padding:0" type="button" data-action="reveal" data-what="Telefonnummer ${esc(c.name)}" data-val="${esc(c.phone)}">anzeigen (wird protokolliert)</button> · Anbieter übernimmt Anrufe: nein</p></div>${c.done ? badge('erledigt', 'success', 'check') : `<span class="btn-row">${btn('Erledigt', { action: 'call-done', size: 'sm', attrs: `data-reg="${c.reg || ''}" data-other="${c.other || ''}" data-v="erledigt"` })}${btn('Nicht erreicht', { action: 'call-done', size: 'sm', variant: 'secondary', attrs: `data-reg="${c.reg || ''}" data-other="${c.other || ''}" data-v="nicht erreicht"` })}</span>`}</div>`).join('') || none('Keine Anrufwünsche.'))}
       ${section('Eskalierte Fragen (> 48 h ohne Antwort)', esc48.length, esc48.length ? esc48.map((q) => `<div class="queue-item"><div><p class="queue-item__title">${esc(q.from)}: „${esc(q.text)}“</p><p class="queue-item__sub">${actTitle(q.actId)} · gestellt ${esc(q.askedAt.replace('T', ', '))}</p></div>${btn('Bearbeiten', { href: '#/team/fragen', size: 'sm', variant: 'secondary' })}</div>`).join('') : none('Keine eskalierten Fragen.'))}
@@ -50,7 +54,7 @@ export const daily = {
         if (el.dataset.reg) s.regs.find((r) => r.id === el.dataset.reg).callWish.status = el.dataset.v;
         if (el.dataset.other) s.otherRegs.find((r) => r.id === el.dataset.other).callDone = true;
       });
-      toast(el.dataset.v === 'erledigt' ? 'Als erledigt markiert. Die Nummer wird nach dem Termin gelöscht.' : 'Erfasst. Die Person bekommt eine Nachricht mit dem Team-Telefon.');
+      toast(el.dataset.v === 'erledigt' ? 'Als erledigt markiert. Die Nummer wird nach dem Termin gelöscht.' : 'Vorschau: erfasst (nur auf diesem Gerät). Es wird keine Nachricht verschickt.');
       ctx.rerender({ focus: false });
     },
     'np-done': (el, e, ctx) => openDialog({ title: 'Folgeanruf erfassen', sheet: false, body: `${field({ id: 'note', label: 'Notiz', textarea: true, rows: 3, value: 'Person erreicht, entschuldigt. Neuer Termin vereinbart.' })}<fieldset class="mt-4" style="border:0;padding:0;margin:16px 0 0"><legend class="field__label">Maßnahme beim Anbieter</legend>${choice({ name: 'm', value: '1', label: '1. Fall: Gespräch', radio: true, checked: true })}${choice({ name: 'm', value: '2', label: '2. Fall in 8 Wochen: Aktivität aussetzen', radio: true })}${choice({ name: 'm', value: '3', label: '3. Fall: 3 Monate entfernen', radio: true })}</fieldset>`,
@@ -62,6 +66,7 @@ export const daily = {
 
 // ---------- Prüfung ----------
 export const review = {
+  preview: true, // Phase 15: Vorschau – nur Browserdaten, nichts wird gespeichert oder verschickt
   area: 'team', title: 'Prüfung',
   render(params, query) {
     const tab = query.tab || 'anbieter';
@@ -107,14 +112,14 @@ export const review = {
     },
     'act-no': (el, e, ctx) => openDialog({ title: 'Rückfrage an den Anbieter', sheet: false, body: field({ id: 'msg', label: 'Nachricht', textarea: true, rows: 4, value: 'Bitte ergänzen Sie ein Foto vom Treffpunkt und die nächste Haltestelle.' }),
       actions: [{ label: 'Abbrechen', value: 'close', variant: 'secondary' }, { label: 'Senden', value: 'ok' }],
-      onAction: (v) => { if (v !== 'ok') return; store.update((s) => { s.pending.find((a) => a.id === el.dataset.id).rejected = true; }); toast('Rückfrage gesendet.'); ctx.rerender({ focus: false }); } }),
+      onAction: (v) => { if (v !== 'ok') return; store.update((s) => { s.pending.find((a) => a.id === el.dataset.id).rejected = true; }); toast('Vorschau: Rückfrage nur auf diesem Gerät vermerkt, nicht verschickt.', 'info'); ctx.rerender({ focus: false }); } }),
     pc: (el, e, ctx) => {
       store.update((s) => {
         const p = s.placeChanges.find((x) => x.id === el.dataset.id); p.done = el.dataset.v;
         const a = s.activities.find((x) => x.id === p.activityId);
         if (a) { if (el.dataset.v === 'yes' && a.placeChangePending) { const m = p.to.match(/^(.*) \(Treffpunkt: (.*)\)$/); if (m) { a.place.name = m[1]; a.meeting.label = m[2]; } } a.placeChangePending = null; }
       });
-      toast(el.dataset.v === 'yes' ? 'Ortsänderung freigegeben. Angemeldete werden informiert.' : 'Abgelehnt. Der Anbieter wird informiert.');
+      toast(el.dataset.v === 'yes' ? 'Vorschau: freigegeben (nur auf diesem Gerät). Niemand wird informiert.' : 'Vorschau: abgelehnt (nur auf diesem Gerät). Niemand wird informiert.');
       ctx.rerender({ focus: false });
     },
   },
@@ -133,7 +138,7 @@ function fromSeed(p) {
     access: { stepfree: 'ja', seating: true, wc: false, transit: 'Bus 4, Haltestelle Stadtpark (150 m)' },
     weather: 'Bei Regen fällt der Termin aus. Absage spätestens 2 Stunden vorher per Nachricht.', outdoor: true,
     contact: 'jacques', deputy: 'monique', meeting: { label: 'Am Eingang Parkallee', text: 'Am großen Parktor, direkt an der Bushaltestelle.', photo: null, sketch: 'tor' },
-    description: 'Neu auf SENCON.', regCount: 0, newCount: 0, confirmedAt: '2026-12-07', recurringLabel: 'jeden Donnerstag',
+    description: 'Neu auf CIRUNO.', regCount: 0, newCount: 0, confirmedAt: '2026-12-07', recurringLabel: 'jeden Donnerstag',
   };
 }
 
@@ -153,13 +158,14 @@ function fromDraft(p) {
     access: { stepfree: d.access.stepfree, seating: d.access.seating === 'yes', wc: d.access.wc === 'yes', transit: d.access.transit },
     weather: d.outdoor === 'yes' ? d.weather : null, outdoor: d.outdoor === 'yes',
     contact: d.contact, deputy: d.deputy, meeting: { label: d.meetLabel, text: d.meetText, photo: null, sketch: 'eingang' },
-    description: 'Neu auf SENCON.', regCount: 0, newCount: 0, confirmedAt: '2026-12-07',
+    description: 'Neu auf CIRUNO.', regCount: 0, newCount: 0, confirmedAt: '2026-12-07',
     recurringLabel: { once: 'einmalig', weekly: `jeden ${wdName}`, biweekly: `alle 2 Wochen ${wdName}s`, monthly: `einmal im Monat ${wdName}s` }[d.rule.freq],
   };
 }
 
 // ---------- Abholbestätigungen ----------
 export const pickups = {
+  preview: true, // Phase 15: Vorschau – nur Browserdaten, nichts wird gespeichert oder verschickt
   area: 'team', title: 'Abholbestätigungen',
   render() {
     const list = S().pickups;
@@ -177,6 +183,7 @@ export const pickups = {
 
 // ---------- Fragen ----------
 export const questions = {
+  preview: true, // Phase 15: Vorschau – nur Browserdaten, nichts wird gespeichert oder verschickt
   area: 'team', title: 'Fragen',
   render() {
     const qs = S().questions;
@@ -186,34 +193,17 @@ export const questions = {
         <div class="btn-row">${q.held && !q.released ? `${btn('Freigeben', { action: 'q-release', size: 'sm', attrs: `data-id="${q.id}"` })}${btn('Zurückhalten', { action: 'q-block', size: 'sm', variant: 'danger', attrs: `data-id="${q.id}"` })}` : ''}${!q.answer ? `${btn('Selbst beantworten', { action: 'q-answer', size: 'sm', variant: 'secondary', attrs: `data-id="${q.id}"` })}${btn('Anbieter-Link', { href: `#/anbieter/link/frage/${q.id}`, size: 'sm', variant: 'ghost' })}` : ''}</div></div>`).join('')}</div>`;
   },
   actions: {
-    'q-release': (el, e, ctx) => { store.update((s) => { s.questions.find((q) => q.id === el.dataset.id).released = true; }); toast('Antwort freigegeben und zugestellt.'); ctx.rerender({ focus: false }); },
+    'q-release': (el, e, ctx) => { store.update((s) => { s.questions.find((q) => q.id === el.dataset.id).released = true; }); toast('Vorschau: freigegeben (nur auf diesem Gerät), nichts zugestellt.', 'info'); ctx.rerender({ focus: false }); },
     'q-block': (el, e, ctx) => { store.update((s) => { const q = s.questions.find((x) => x.id === el.dataset.id); q.released = true; q.answer = '(vom Team zurückgehalten)'; q.held = null; }); toast('Zurückgehalten. Anbieter wird kontaktiert.'); ctx.rerender({ focus: false }); },
-    'q-answer': (el, e, ctx) => openDialog({ title: 'Frage beantworten', sheet: false, body: field({ id: 'a', label: 'Antwort im Namen des SENCON-Teams', textarea: true, rows: 4 }), actions: [{ label: 'Abbrechen', value: 'close', variant: 'secondary' }, { label: 'Senden', value: 'ok' }],
-      onAction: (v, d) => { if (v !== 'ok') return; const t = d.querySelector('#a').value.trim() || 'Wir haben bei der Gruppe nachgefragt und melden uns.'; store.update((s) => { s.questions.find((q) => q.id === el.dataset.id).answer = `${t} (SENCON-Team)`; }); toast('Antwort gesendet.'); ctx.rerender({ focus: false }); } }),
+    'q-answer': (el, e, ctx) => openDialog({ title: 'Frage beantworten', sheet: false, body: field({ id: 'a', label: 'Antwort im Namen des CIRUNO-Teams', textarea: true, rows: 4 }), actions: [{ label: 'Abbrechen', value: 'close', variant: 'secondary' }, { label: 'Senden', value: 'ok' }],
+      onAction: (v, d) => { if (v !== 'ok') return; const t = d.querySelector('#a').value.trim() || 'Wir haben bei der Gruppe nachgefragt und melden uns.'; store.update((s) => { s.questions.find((q) => q.id === el.dataset.id).answer = `${t} (CIRUNO-Team)`; }); toast('Antwort gesendet.'); ctx.rerender({ focus: false }); } }),
   },
 };
 
 // ---------- Meldungen ----------
-export const reports = {
-  area: 'team', title: 'Meldungen',
-  render() {
-    const rs = S().reports;
-    return `${head('Meldungen und Beschwerden', 'Sicherheitsrelevant (Belästigung, Bedrohung, Geldforderung, Verkauf): Erstreaktion ≤ 24 h, auch am Wochenende (Rufbereitschaft). Sonstige: ≤ 3 Werktage.')}
-      <div class="card">${rs.length ? rs.map((r) => `<div class="queue-item"><div><p class="queue-item__title">${r.safety ? badge('Sicherheit', 'danger', 'triangle-alert') : ''} ${esc(r.kind)} · ${actTitle(r.actId)} ${badge(r.status, r.status === 'neu' ? 'warning' : r.status === 'abgeschlossen' ? 'success' : 'info')}</p>
-        <p class="queue-item__sub">Eingang ${esc(r.at.replace('T', ', '))} · von ${esc(r.from)}</p><p class="small mt-2">„${esc(r.text)}“</p>${r.note ? `<p class="small muted mt-2">Notiz: ${esc(r.note)}</p>` : ''}</div>
-        <div class="btn-row">${r.status === 'neu' ? btn('Erstreaktion erfassen', { action: 'rep-first', size: 'sm', attrs: `data-id="${r.id}"` }) : ''}${r.status !== 'abgeschlossen' ? `${btn('Maßnahme', { action: 'rep-measure', size: 'sm', variant: 'secondary', attrs: `data-id="${r.id}"` })}${btn('Abschließen', { action: 'rep-close', size: 'sm', variant: 'ghost', attrs: `data-id="${r.id}"` })}` : ''}</div></div>`).join('') : none('Keine Meldungen.')}</div>`;
-  },
-  actions: {
-    'rep-first': (el, e, ctx) => { store.update((s) => { const r = s.reports.find((x) => x.id === el.dataset.id); r.status = 'in Bearbeitung'; r.note = 'Meldende Person angerufen, Sachverhalt aufgenommen.'; }); toast('Erstreaktion erfasst.'); ctx.rerender({ focus: false }); },
-    'rep-measure': (el, e, ctx) => openDialog({ title: 'Maßnahme', sheet: false, body: `${[['warn', 'Hinweis bzw. Gespräch'], ['suspend-act', 'Aktivität aussetzen (verschwindet sofort aus der Suche)'], ['block-contact', 'Ansprechperson sperren (Aktivität wird ausgesetzt, SAF-33)'], ['block-person', 'Person vorläufig sperren (Konto und Anmeldungen)']].map(([v, l], i) => choice({ name: 'm', value: v, label: l, radio: true, checked: i === 0 })).join('')}${field({ id: 'n', label: 'Begründung', hint: 'Geht an die Betroffenen (SAF-43). Über einen Widerspruch entscheidet eine andere Person im Team.', textarea: true, rows: 2 }).replace('class="field ', 'class="field mt-4 ')}`,
-      actions: [{ label: 'Abbrechen', value: 'close', variant: 'secondary' }, { label: 'Ausführen', value: 'ok', variant: 'danger' }],
-      onAction: (v, d) => { if (v !== 'ok') return; const mv = d.querySelector('input[name=m]:checked').value; const m = d.querySelector('input[name=m]:checked').closest('label').querySelector('.choice__title').textContent; store.update((s) => { const r = s.reports.find((x) => x.id === el.dataset.id); if (mv === 'suspend-act' || mv === 'block-contact') { const a = s.activities.find((x) => x.id === r.actId); if (a) a.hidden = mv; } r.note = `${r.note ? r.note + ' · ' : ''}Maßnahme: ${m}`; r.status = 'in Bearbeitung'; }); toast(`Maßnahme erfasst: ${m}.`); ctx.rerender({ focus: false }); } }),
-    'rep-close': (el, e, ctx) => { store.update((s) => { s.reports.find((x) => x.id === el.dataset.id).status = 'abgeschlossen'; }); toast('Abgeschlossen.'); ctx.rerender({ focus: false }); },
-  },
-};
-
-// ---------- Aktivitäten ----------
+// Meldungen: siehe ./moderation.js (echte Daten vom Server). Das frühere lokale Meldungs-Board ist entfernt.
 export const activities = {
+  preview: true, // Phase 15: Vorschau – nur Browserdaten, nichts wird gespeichert oder verschickt
   area: 'team', title: 'Alle Aktivitäten',
   render(params, query) {
     const q = (query.q || '').toLowerCase();
@@ -230,6 +220,7 @@ export const activities = {
 
 // ---------- Anmeldungen ----------
 export const registrations = {
+  preview: true, // Phase 15: Vorschau – nur Browserdaten, nichts wird gespeichert oder verschickt
   area: 'team', title: 'Anmeldungen',
   render() {
     const s = S();
@@ -248,6 +239,7 @@ export const registrations = {
 
 // ---------- Telefonische Anmeldung (OPS-10) ----------
 export const phone = {
+  preview: true, // Phase 15: Vorschau – nur Browserdaten, nichts wird gespeichert oder verschickt
   area: 'team', title: 'Telefonische Anmeldung',
   render(params, query) {
     const acts = S().activities;
@@ -280,6 +272,7 @@ export const phone = {
 
 // ---------- Zeiterfassung (OPS-09) ----------
 export const time = {
+  preview: true, // Phase 15: Vorschau – nur Browserdaten, nichts wird gespeichert oder verschickt
   area: 'team', title: 'Zeiterfassung',
   render() {
     const entries = S().timeEntries;
@@ -313,6 +306,7 @@ export const time = {
 
 // ---------- Kennzahlen ----------
 export const kpis = {
+  preview: true, // Phase 15: Vorschau – nur Browserdaten, nichts wird gespeichert oder verschickt
   area: 'team', title: 'Kennzahlen',
   render() {
     const k = (label, value, min, amb, pctVal, minPct, note = '') => `<div class="card kpi"><p class="kpi__label">${label}</p><p class="kpi__value">${value}</p>

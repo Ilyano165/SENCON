@@ -21,7 +21,7 @@ export default {
         <form class="plz-form" data-submit="plz" novalidate>
           ${field({ id: 'plz', label: 'Wo wohnen Sie?', hint: 'Ihre Postleitzahl genügt. Wir speichern sie nur, wenn Sie sich anmelden.', value: s.plz, error: plzError === 'format' ? 'Bitte geben Sie eine fünfstellige Postleitzahl ein, zum Beispiel 54321.' : '', attrs: 'inputmode="numeric" autocomplete="postal-code" maxlength="5" placeholder="z. B. 54321"' })}
           <div class="btn-row mt-4">${btn('Aktivitäten zeigen', { type: 'submit', iconRight: 'arrow-right' })}<a class="link-btn" href="#/entdecken">Ohne Postleitzahl stöbern</a></div>
-          ${plzError === 'region' ? `<div class="mt-4">${alertBox('Noch nicht in Ihrer Region', 'SENCON startet zuerst in Musterstadt (Postleitzahlen 54321 bis 54329). Im Prototyp zeigen wir Ihnen die Beispiele aus Musterstadt.', 'info')}</div>` : ''}
+          ${plzError === 'region' ? `<div class="mt-4">${alertBox('Noch nicht in Ihrer Region', 'CIRUNO startet zuerst in Musterstadt (Postleitzahlen 54321 bis 54329). Im Prototyp zeigen wir Ihnen die Beispiele aus Musterstadt.', 'info')}</div>` : ''}
         </form>
       </div>
       <div class="hero__visual" aria-hidden="true">
@@ -36,7 +36,7 @@ export default {
       <div class="promise">
         <span class="promise__icon" aria-hidden="true">${icon('hand-heart', 'icon--lg')}</span>
         <div><strong>Überall hier werden Neue erwartet und am Treffpunkt abgeholt.</strong>
-        <span class="muted">Jede Gruppe auf SENCON hat eine Ansprechperson und eine Vertretung, die Sie beim ersten Besuch begrüßen.</span></div>
+        <span class="muted">Jede Gruppe auf CIRUNO hat eine Ansprechperson und eine Vertretung, die Sie beim ersten Besuch begrüßen.</span></div>
       </div>
     </div>
 
@@ -55,7 +55,7 @@ export default {
         <li><h3>Mit wenigen Angaben anmelden</h3><p class="muted">Vorname, E-Mail oder Handynummer und Postleitzahl. Kein Passwort, keine Werbung.</p></li>
         <li><h3>Abgeholt werden</h3><p class="muted">Beim ersten Mal wartet jemand 10 Minuten vor Beginn am Treffpunkt auf Sie. Danach entscheiden Sie, ob Sie wiederkommen.</p></li>
       </ol>
-      <p class="mt-6"><a href="#/so-funktionierts">Mehr dazu, wie SENCON funktioniert</a></p>
+      <p class="mt-6"><a href="#/so-funktionierts">Mehr dazu, wie CIRUNO funktioniert</a></p>
     </div></section>
 
     <section class="section"><div class="page">

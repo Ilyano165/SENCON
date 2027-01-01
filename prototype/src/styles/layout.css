@@ -15,7 +15,10 @@
 .demobar__spacer { flex: 1; }
 .demobar button { background: transparent; color: #E6E6E6; border: 1px solid #5A5A5A; border-radius: 6px; padding: 5px 10px; font-size: var(--fs-xs); font-weight: 600; white-space: nowrap; }
 .demobar button:hover { background: #3A3A3A; }
+@media (min-width: 600px) { .demobar__tag-short { display: none; } }
 @media (max-width: 599px) { .demobar__tag-long, .demobar__reset-label { display: none; } .demobar__roles a { padding: 5px 8px; } }
+/* 600–899 px (auch Desktop bei 200 % Zoom): langer Text würde die Seite verbreitern */
+@media (min-width: 600px) and (max-width: 899px) { .demobar__tag-long, .demobar__reset-label { display: none; } .demobar__tag-short { display: inline; } }
 
 /* ---------- Kopf Personenbereich ---------- */
 .site-header { position: sticky; top: var(--demobar-h); z-index: 40; background: rgba(246, 243, 236, 0.96); backdrop-filter: saturate(1.2) blur(6px); border-bottom: 1px solid var(--c-border); }
@@ -37,8 +40,8 @@
 }
 
 /* ---------- Untere Tab-Leiste (mobil) ---------- */
-.tabbar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 40; height: var(--tabbar-h); display: grid; grid-template-columns: repeat(4, 1fr); background: var(--c-surface); border-top: 1px solid var(--c-border); padding-bottom: env(safe-area-inset-bottom); }
-.tabbar a { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; text-decoration: none; color: var(--c-ink-2); font-size: 0.85rem; font-weight: 700; position: relative; }
+.tabbar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 40; height: var(--tabbar-h); display: grid; grid-template-columns: repeat(5, 1fr); background: var(--c-surface); border-top: 1px solid var(--c-border); padding-bottom: env(safe-area-inset-bottom); }
+.tabbar a { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; text-decoration: none; color: var(--c-ink-2); font-size: 0.85rem; font-weight: 700; position: relative; }
 .tabbar a[aria-current="page"] { color: var(--c-primary); }
 .tabbar a[aria-current="page"]::before { content: ""; position: absolute; top: 0; left: 25%; right: 25%; height: 3px; border-radius: 0 0 3px 3px; background: var(--c-primary); }
 .tabbar .nav-count { position: absolute; top: 8px; left: calc(50% + 6px); min-width: 20px; height: 20px; font-size: 0.75rem; }
@@ -97,3 +100,9 @@ body.has-tabbar main { padding-bottom: calc(var(--tabbar-h) + var(--s-6)); }
 .is-team .sidenav__org { background: #2B3A35; color: #DDE6E2; }
 .is-team .btn { --btn-h: 44px; font-size: var(--fs-sm); }
 .is-team .card--pad { padding: var(--s-5); }
+
+/* Startbildschirm: Daten werden vom Server geladen oder der Server ist nicht erreichbar */
+.boot { min-height: 100vh; max-width: 30rem; margin: 0 auto; padding: var(--s-8) var(--s-5); display: flex; flex-direction: column; justify-content: center; gap: var(--s-4); }
+.boot__brand { font-family: var(--font-display); font-size: var(--fs-xl); color: var(--c-primary); margin: 0; }
+.boot__title { margin: 0; }
+.boot__text { color: var(--c-ink-2); margin: 0; }

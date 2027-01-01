@@ -1,18 +1,21 @@
 import { S } from '../../data/store.js';
+import { esc } from '../../components/ui.js';
+import { openReviewCount } from './review.js';
+import { moderationCount } from './moderation.js';
 
 export function teamCounts() {
   const s = S();
   return {
-    review: s.providers.filter((p) => !p.verified && !p.rejected).length + s.pending.filter((p) => !p.rejected).length + s.placeChanges.filter((p) => !p.done).length,
+    review: openReviewCount(),
     questions: s.questions.filter((q) => (!q.answer && q.escalated) || (q.held && !q.released)).length,
-    reports: s.reports.filter((r) => r.status === 'neu').length,
+    moderation: moderationCount(),
     pickups: s.pickups.filter((p) => !p.confirmedBy && !p.teamCalled).length,
   };
 }
 
 export function teamNav() {
   const c = teamCounts();
-  const daily = c.reports + c.pickups + S().notPickedUp.filter((n) => n.status !== 'erledigt').length + S().regs.filter((r) => r.callWish?.status === 'offen').length + S().questions.filter((q) => !q.answer && q.escalated).length;
+  const daily = c.pickups + S().notPickedUp.filter((n) => n.status !== 'erledigt').length + S().regs.filter((r) => r.callWish?.status === 'offen').length + S().questions.filter((q) => !q.answer && q.escalated).length;
   return {
     area: 'team',
     brandSub: 'Team-Konsole · intern',
@@ -21,13 +24,18 @@ export function teamNav() {
       ['Prüfung', '#/team/pruefung', 'shield-check', c.review],
       ['Abholbestätigungen', '#/team/abholung', 'hand-heart', c.pickups],
       ['Fragen', '#/team/fragen', 'message-circle-question', c.questions],
-      ['Meldungen', '#/team/meldungen', 'flag', c.reports],
+      ['Moderation', '#/team/moderation', 'flag', c.moderation],
+      ['Pilot-Zugänge', '#/team/pilot', 'shield-check'],
+      ['Gemeinden', '#/team/gemeinden', 'landmark'],
+      ['Organisationen', '#/team/organisationen', 'building-2'],
+      ['Gebühren', '#/team/gebuehren', 'wallet'],
       ['Aktivitäten', '#/team/aktivitaeten', 'list'],
       ['Anmeldungen', '#/team/anmeldungen', 'users'],
       ['Telefonische Anmeldung', '#/team/telefon', 'phone'],
       ['Zeiterfassung', '#/team/zeit', 'timer'],
       ['Kennzahlen', '#/team/kennzahlen', 'bar-chart-3'],
+      ['Betrieb', '#/team/betrieb', 'activity'],
     ],
-    org: 'Pilotstadt Musterstadt<br>Angemeldet: Jana (Community-Team)<br><span class="small">Pilotwoche 7</span>',
+    org: S().user?.role === 'team' ? `Pilotstadt Musterstadt<br>Angemeldet: ${esc(S().user.firstName)} (Community-Team)<br><button type="button" class="link-btn small" data-action="provider-logout" style="min-height:0;padding:0">Abmelden</button>` : '<span class="small">Nicht angemeldet</span>',
   };
 }

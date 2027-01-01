@@ -1,32 +1,36 @@
-// Zustand des Prototyps: im Speicher + localStorage (nur im Browser der testenden Person).
-// Keine Datenbank, kein Server, keine echten Nachrichten.
+// Zustand im Browser.
+// Echte Daten vom Server (src/data/api.js): Aktivitäten, Gruppen, Ansprechpersonen, Konto, Anmeldungen, Teilnahmezahlen.
+// Noch simuliert und nur in diesem Browser (localStorage): Nachrichten, Vorlieben, Gemerktes, Team-Bereich,
+// Zeitsimulation nach dem Termin, Rückmeldungen.
 import * as seed from './seed.js';
 import { occurrences, parseDate, isoDate, addDays, today, daysBetween, timeMinus } from './dates.js';
 
 const KEY = 'sencon-prototyp-v1';
+const SERVER_KEYS = ['activities', 'providers', 'contacts', 'user'];
 const listeners = new Set();
 
 function clone(x) { return JSON.parse(JSON.stringify(x)); }
 
 function initialState() {
   return {
-    v: 1,
+    v: 3,
     user: null,
+    contacts: {},
     search: { plz: '', when: 'all', dist: 10, interests: [], more: { daytime: [], cost: 'all', access: [], effort: [], size: [], kind: 'all' }, sort: 'match' },
     saved: [],
     regs: [],
     messages: [],
-    activities: clone(seed.ACTIVITIES),
+    activities: [], // vom Server
     pending: clone(seed.PENDING_ACTIVITIES),
     placeChanges: clone(seed.PLACE_CHANGES),
-    providers: clone(seed.PROVIDERS),
+    providers: [], // vom Server
     questions: clone(seed.QUESTIONS),
     reports: clone(seed.REPORTS),
     notPickedUp: clone(seed.NOT_PICKED_UP),
     pickups: clone(seed.PICKUP_STATUS),
     otherRegs: clone(seed.OTHER_REGISTRATIONS),
     timeEntries: clone(seed.TIME_ENTRIES),
-    attendance: { 'a12_2026-12-06': {} },
+    attendance: { 'a12_2026-11-15': {} },
     providerContacts: { p1: ['gerd', 'helga'] },
     drafts: {},
     log: [],
@@ -37,7 +41,7 @@ function initialState() {
 function load() {
   try {
     const raw = localStorage.getItem(KEY);
-    if (raw) { const s = JSON.parse(raw); if (s.v === 1) return s; }
+    if (raw) { const s = JSON.parse(raw); if (s.v === 3) { const fresh = initialState(); SERVER_KEYS.forEach((k) => { s[k] = fresh[k]; }); return s; } }
   } catch (e) { /* ignorieren */ }
   return initialState();
 }
@@ -47,10 +51,14 @@ export const store = {
   get() { return this.state; },
   update(fn) {
     fn(this.state);
-    try { localStorage.setItem(KEY, JSON.stringify(this.state)); } catch (e) { /* ignorieren */ }
+    try {
+      const keep = { ...this.state }; SERVER_KEYS.forEach((k) => { delete keep[k]; });
+      localStorage.setItem(KEY, JSON.stringify(keep));
+    } catch (e) { /* ignorieren */ }
     listeners.forEach((l) => l());
   },
   subscribe(fn) { listeners.add(fn); return () => listeners.delete(fn); },
+  /** Lokale Daten löschen. Serverdaten danach mit refreshAll() neu laden. */
   reset() { localStorage.removeItem(KEY); this.state = initialState(); listeners.forEach((l) => l()); },
   nextId(prefix) { const id = `${prefix}${this.state.seq}`; this.state.seq += 1; return id; },
 };
@@ -58,8 +66,9 @@ export const store = {
 // ---------- Auswahlfunktionen ----------
 export const S = () => store.state;
 export const activity = (id) => S().activities.find((a) => a.id === id) || S().pending.find((a) => a.id === id);
-export const provider = (id) => S().providers.find((p) => p.id === id);
-export const contact = (key) => seed.CONTACTS[key] || (S().customContacts || {})[key];
+export const provider = (id) => S().providers.find((p) => p.id === id) || seed.PROVIDERS.find((p) => p.id === id);
+// Öffentliche Angaben vom Server; die Beispieldaten nur noch für den simulierten Team-Bereich.
+export const contact = (key) => (S().contacts || {})[key] || seed.CONTACTS[key] || (S().customContacts || {})[key];
 export const category = (id) => seed.CATEGORIES.find((c) => c.id === id);
 export const occList = (act, n = 6) => occurrences(act, n);
 export function occById(occId) {
@@ -70,24 +79,21 @@ export function occById(occId) {
 export const reg = (id) => S().regs.find((r) => r.id === id);
 export const activeRegFor = (occId) => S().regs.find((r) => r.occId === occId && r.status === 'active');
 
-/** Teilnahmezahlen eines Termins (Beispielzahlen + eigene Anmeldung) */
+/** Teilnahmezahlen eines Termins aus der Datenbank (vom Server berechnet, eigene Anmeldung inklusive) */
+const occData = (act, date) => (act.occs || []).find((o) => o.date === date);
 export function counts(act, date) {
-  const idx = occList(act, 6).findIndex((o) => o.date === date);
-  const wobble = idx < 0 ? 0 : [0, -1, 1, -2, 0, -1][idx];
-  let total = Math.max(1, act.regCount + wobble);
-  let fresh = Math.max(0, act.newCount + (idx > 1 ? -1 : 0));
-  const own = S().regs.filter((r) => r.actId === act.id && r.date === date && r.status === 'active');
-  own.forEach((r) => { total += 1 + r.companions; if (r.firstVisit) fresh += 1; });
-  return { total, fresh };
+  const o = occData(act, date);
+  return { total: o?.total || 0, fresh: o?.fresh || 0 };
 }
 export function isFull(act, date) {
   if (!act.signup?.limited) return false;
-  if ((act.fullDates || []).includes(date)) return !activeRegFor(`${act.id}_${date}`);
-  return counts(act, date).total >= act.signup.seats;
+  if (activeRegFor(`${act.id}_${date}`)) return false; // eigene Anmeldung bleibt erreichbar
+  return !!occData(act, date)?.full;
 }
 export function seatsLeft(act, date) {
   if (!act.signup?.limited) return null;
-  return Math.max(0, act.signup.seats - counts(act, date).total);
+  const o = occData(act, date);
+  return o ? o.seatsLeft : act.signup.seats;
 }
 
 export function nextOcc(act) {
@@ -198,10 +204,8 @@ export function pickupTime(act) { return timeMinus(act.rule.time, 10); }
  * Die Nummer der Vertretung ist nur dem Team bekannt und wird Personen nie angezeigt.
  */
 export function meetingPhone(act) {
-  const c = contact(act.contact);
-  if (!c?.phone) return null;
-  const released = /^(Diensttelefon|Infotheke|Service-Telefon|Vereinshandy)/.test(c.phoneKind || '') || /\(freigegeben\)/.test(c.phoneKind || '');
-  return released ? { number: c.phone, label: c.phoneKind } : null;
+  // Nur vom Server und nur für eigene Anmeldungen (NEW-06). Ohne Freigabe: Team-Telefon.
+  return act?.meetingPhone || null;
 }
 
 /**
@@ -210,7 +214,8 @@ export function meetingPhone(act) {
  * Neuen-Treffpunkt beschrieben, Aktivität nicht ausgesetzt. Im Pilot wird nur veröffentlicht, was das erfüllt.
  */
 export function welcomeConfirmed(act) {
-  if (!act || act.hidden || act.welcomePromise === false) return false;
+  if (!act || act.hidden || act.welcomePromise === false || act.public === false) return false;
+  if (act.public === true) return true; // vom Server geprüft (status, Gruppe verifiziert, Zusage, Vertretung, Treffpunkt)
   const p = provider(act.providerId);
   if (!p?.verified) return false;
   const c = contact(act.contact), d = contact(act.deputy);

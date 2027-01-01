@@ -84,7 +84,7 @@ export function photo(name, alt, pos = 'center') {
 
 /** Logo: Wortmarke + Zeichen (zwei Bögen, die sich begegnen) */
 export function logo(sub = '') {
-  return `<span class="logo__mark" aria-hidden="true"><svg viewBox="0 0 40 40" width="34" height="34"><circle cx="20" cy="20" r="19" fill="#1F5248"/><path d="M11 25.5c2.2-6.8 6.5-10.5 9-10.5s6.8 3.7 9 10.5" fill="none" stroke="#F3CF7A" stroke-width="3.2" stroke-linecap="round"/><circle cx="14.5" cy="14" r="3.1" fill="#fff"/><circle cx="25.5" cy="14" r="3.1" fill="#F8E6DD"/></svg></span><span><span class="logo__word">sencon</span>${sub ? `<span class="logo__sub">${sub}</span>` : ''}</span>`;
+  return `<span class="logo__mark" aria-hidden="true"><svg viewBox="0 0 40 40" width="34" height="34"><circle cx="20" cy="20" r="19" fill="#1F5248"/><path d="M11 25.5c2.2-6.8 6.5-10.5 9-10.5s6.8 3.7 9 10.5" fill="none" stroke="#F3CF7A" stroke-width="3.2" stroke-linecap="round"/><circle cx="14.5" cy="14" r="3.1" fill="#fff"/><circle cx="25.5" cy="14" r="3.1" fill="#F8E6DD"/></svg></span><span><span class="logo__word">ciruno</span>${sub ? `<span class="logo__sub">${sub}</span>` : ''}</span>`;
 }
 
 /** Schematische Lageskizze, wenn kein Foto des Treffpunkts vorliegt */
@@ -99,4 +99,9 @@ export function mapSketch(kind, label) {
   return `<svg class="mapsketch" viewBox="0 0 320 230" role="img" aria-label="Lageskizze: ${esc(label)}"><rect width="320" height="230" fill="#EAE5DA"/>${shapes[kind] || shapes.eingang}
     <g transform="translate(160 150)"><circle r="20" fill="#B4472A" opacity="0.18"/><path d="M0 -34c-9 0-15 6.5-15 14.5C-15-9 0 4 0 4s15-13 15-23.5C15-27.5 9-34 0-34z" fill="#B4472A"/><circle cy="-20" r="5" fill="#fff"/></g>
     <rect x="10" y="10" width="${Math.min(300, label.length * 7.4 + 20)}" height="28" rx="6" fill="#fff"/><text x="20" y="29" font-size="13" font-weight="700" fill="#1B2420">${esc(label)}</text></svg>`;
+}
+
+/** Umschalter zwischen verwandten Ansichten (z. B. Aktivitäten | Veranstaltungen). items: [[label, href, aktiv]] */
+export function viewSwitch(label, items) {
+  return `<nav class="view-switch" aria-label="${label}">${items.map(([l, h, on]) => `<a href="${h}" ${on ? 'aria-current="page"' : ''}>${l}</a>`).join('')}</nav>`;
 }

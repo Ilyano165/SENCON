@@ -5,6 +5,7 @@ import { glance, expectationCard, welcomeBlock, providerLine, activityCard, seat
 import { longDate, shortDate, numDate, relativeDay } from '../../data/dates.js';
 import { PHOTOS } from '../../data/seed.js';
 import { openDialog, toast } from '../../components/overlay.js';
+import { api } from '../../data/api.js';
 
 function selected(act, query) {
   const occs = occList(act, 6);
@@ -29,7 +30,7 @@ export default {
     const cta = mine
       ? `<a class="btn btn--block" href="#/termin/${mine.id}">${icon('check-circle-2')}<span>Sie sind angemeldet</span></a>`
       : full
-        ? (watching ? `<p class="alert alert--info">${icon('bell')}<span>Wir benachrichtigen Sie, sobald ein Platz frei wird.</span></p>` : btn('Benachrichtigen, wenn ein Platz frei wird', { action: 'watch', block: true, variant: 'secondary', icon: 'bell', attrs: `data-occ="${occ.id}"` }))
+        ? (watching ? `<p class="alert alert--info">${icon('bell')}<span>Auf diesem Gerät vorgemerkt. Eine automatische Nachricht bei freiem Platz gibt es noch nicht – bitte schauen Sie später wieder vorbei.</span></p>` : btn('Auf diesem Gerät vormerken', { action: 'watch', block: true, variant: 'secondary', icon: 'bell', attrs: `data-occ="${occ.id}"` }))
         : btn('Ich komme', { href: `#/anmelden/${act.id}/${occ.date}`, block: true, size: 'lg', iconRight: 'arrow-right' });
 
     const bookBox = `<div class="card book-box">
@@ -55,14 +56,14 @@ export default {
           <h1 class="detail-title">${esc(act.title)}</h1>
           ${providerLine(act)}
           <p class="mt-4 row">${icon('map-pin')}<span><strong>${esc(act.place.name)}</strong><br><span class="muted">${esc(act.place.address)} · ${String(act.distanceKm).replace('.', ',')} km entfernt</span></span></p>
-          <div class="btn-row mt-2"><button class="link-btn" type="button" data-action="route">${icon('route')}Route anzeigen</button></div>
+          <div class="btn-row mt-2"><button class="link-btn" type="button" data-action="route" data-act="${act.id}">${icon('route')}Route anzeigen</button></div>
           ${glance(act)}
           ${expectationCard(act)}
           ${welcomeBlock(act)}
 
           <section class="mt-8 card card--pad">
             <h2 style="font-size:1.5rem">Wer kommt?</h2>
-            <p class="mt-2">${c.total} Personen haben sich für ${relativeDay(occ.date) === 'Morgen' ? 'morgen' : shortDate(occ.date)} über SENCON angemeldet${c.fresh ? `, davon <strong>${c.fresh} zum ersten Mal</strong>` : ''}.</p>
+            <p class="mt-2">${c.total} Personen haben sich für ${relativeDay(occ.date) === 'Morgen' ? 'morgen' : shortDate(occ.date)} über CIRUNO angemeldet${c.fresh ? `, davon <strong>${c.fresh} zum ersten Mal</strong>` : ''}.</p>
             <p class="muted small mt-2">Namen anderer Teilnehmender zeigen wir nicht. Kennenlernen passiert vor Ort.</p>
           </section>
 
@@ -78,7 +79,7 @@ export default {
             <div class="btn-row">
               <button class="btn btn--ghost btn--sm" type="button" data-action="save" data-act="${act.id}" aria-pressed="${saved}">${icon('bookmark')}<span>${saved ? 'Gemerkt' : 'Merken'}</span></button>
               <button class="btn btn--ghost btn--sm" type="button" data-action="share" data-act="${act.id}">${icon('share-2')}<span>Teilen</span></button>
-              <button class="btn btn--ghost btn--sm" type="button" data-action="ics">${icon('calendar-plus')}<span>In den Kalender</span></button>
+              <button class="btn btn--ghost btn--sm" type="button" data-action="ics" data-act="${act.id}" data-date="${occ.date}">${icon('calendar-plus')}<span>In den Kalender</span></button>
               <button class="btn btn--ghost btn--sm" type="button" data-action="report-act" data-act="${act.id}">${icon('flag')}<span>Problem melden</span></button>
             </div>
           </div>
@@ -102,33 +103,52 @@ export default {
     watch: (el, e, ctx) => {
       if (!S().user) { ctx.go(`#/anmelden/${ctx.params.id}/${el.dataset.occ.split('_')[1]}?vormerken=1`); return; }
       store.update((s) => { s.watch = [...(s.watch || []), el.dataset.occ]; });
-      toast('Vorgemerkt. Wird ein Platz frei, bekommen Sie sofort eine Nachricht.', 'bell');
+      toast('Auf diesem Gerät vorgemerkt. Eine Nachricht bei freiem Platz gibt es noch nicht – bitte schauen Sie später wieder vorbei.', 'bell');
       ctx.rerender();
     },
     'report-act': (el) => reportDialog(el.dataset.act),
   },
 };
 
+// Gründe der Oberfläche → Gründe des Servers (server/modules/moderation.js). Gespeichert wird nur auf dem Server.
+const SERVER_REASON = { belaestigung: 'harassment', bedraengen: 'safety', verkauf: 'spam', geld: 'fraud', abgeholt: 'other', sonst: 'other', falsch: 'other', ausfall: 'other', unangemessen: 'inappropriate' };
+
 export function reportDialog(actId, { incident = false } = {}) {
   // Kategorien nach SAFETY §6.1; sicherheitsrelevant nach SAF-40 (Erstreaktion ≤ 24 h, auch am Wochenende)
   const reasons = incident
     ? [['belaestigung', 'Belästigung', true], ['bedraengen', 'Jemand hat mich bedrängt', true], ['verkauf', 'Jemand wollte mir etwas verkaufen', true], ['geld', 'Jemand wollte Geld oder Bankdaten', true], ['abgeholt', 'Ich wurde nicht abgeholt', false], ['sonst', 'Etwas anderes', false]]
     : [['falsch', 'Angaben stimmen nicht', false], ['ausfall', 'Findet nicht statt', false], ['unangemessen', 'Unangemessener Inhalt', false], ['verkauf', 'Verkauf oder Werbung', true], ['geld', 'Geldforderung', true], ['sonst', 'Etwas anderes', false]];
+  const phoneHint = `<p class="small mt-4">Sie erreichen das Team auch telefonisch. <strong>Bei akuter Gefahr wählen Sie bitte 110.</strong></p>`;
+  if (!S().user) {
+    openDialog({ title: incident ? 'Etwas ist vorgefallen' : 'Problem melden', body: `<p>Zum Melden brauchen Sie ein Konto, damit das Team bei Rückfragen auf Sie zukommen kann.</p>${phoneHint}`,
+      actions: [{ label: 'Schließen', value: 'close', variant: 'secondary' }, { label: 'Anmelden', value: 'login' }],
+      onAction: (v) => { if (v === 'login') location.hash = `#/login?ziel=${encodeURIComponent(location.hash.slice(1) || '/')}`; } });
+    return;
+  }
+  // Ohne bestimmte Aktivität (Seite „Problem melden“): eine der eigenen Anmeldungen auswählen
+  const own = actId ? [] : [...new Map(S().regs.map((r) => [r.actId, activity(r.actId)]).filter(([, a]) => a)).values()];
+  if (!actId && !own.length) {
+    openDialog({ title: 'Etwas ist vorgefallen', body: `<p>Meldungen beziehen sich immer auf eine Aktivität oder Veranstaltung. Öffnen Sie bitte deren Seite und wählen Sie dort „Problem melden“ bzw. „Veranstaltung melden“.</p>${phoneHint}` });
+    return;
+  }
   openDialog({
     title: incident ? 'Etwas ist vorgefallen' : 'Problem melden',
-    body: `<p class="muted">${incident ? 'Danke, dass Sie uns Bescheid geben. Ihre Meldung sieht nur das SENCON-Team, nicht die Gruppe.' : 'Ihre Meldung geht an das SENCON-Team. Die Gruppe erfährt nicht, wer gemeldet hat.'}</p>
+    body: `<p class="muted">${incident ? 'Danke, dass Sie uns Bescheid geben. Ihre Meldung sieht nur das CIRUNO-Team, nicht die Gruppe.' : 'Ihre Meldung geht an das CIRUNO-Team. Die Gruppe erfährt nicht, wer gemeldet hat.'}</p>
+      ${own.length ? `<div class="field mt-4"><label class="field__label" for="rep-act">Bei welcher Aktivität?</label><select class="select" id="rep-act">${own.map((a) => `<option value="${esc(a.id)}">${esc(a.title)}</option>`).join('')}</select></div>` : ''}
       <fieldset class="mt-4" style="border:0;padding:0;margin:16px 0 0"><legend class="field__label">Worum geht es?</legend>${reasons.map(([v, l], i) => choice({ name: 'reason', value: v, label: l, radio: true, checked: i === 0 })).join('')}</fieldset>
-      <div class="mt-4">${field({ id: 'rep-text', label: 'Was ist passiert?', textarea: true, optional: true, rows: 3 })}</div>
-      ${incident ? `<p class="small mt-4"><strong>Bei akuter Gefahr wählen Sie bitte 110.</strong> SENCON ist keine Notrufstelle. Bei Belästigung, Bedrängen, Verkaufsversuchen oder Geldforderungen meldet sich das Team innerhalb von 24 Stunden, auch am Wochenende. Sonst innerhalb von 3 Werktagen.</p>` : `<p class="small muted mt-4">Wir prüfen Meldungen innerhalb von 3 Werktagen, Hinweise auf Verkauf oder Geldforderungen innerhalb von 24 Stunden.</p>`}`,
+      <div class="mt-4">${field({ id: 'rep-text', label: 'Was ist passiert?', textarea: true, optional: true, rows: 3, attrs: 'maxlength="1800"' })}</div>
+      ${incident ? `<p class="small mt-4"><strong>Bei akuter Gefahr wählen Sie bitte 110.</strong> CIRUNO ist keine Notrufstelle. Bei Belästigung, Bedrängen, Verkaufsversuchen oder Geldforderungen meldet sich das Team innerhalb von 24 Stunden, auch am Wochenende. Sonst innerhalb von 3 Werktagen.</p>` : `<p class="small muted mt-4">Wir prüfen Meldungen innerhalb von 3 Werktagen, Hinweise auf Verkauf oder Geldforderungen innerhalb von 24 Stunden.</p>`}`,
     actions: [{ label: 'Abbrechen', value: 'close', variant: 'secondary' }, { label: 'Meldung senden', value: 'send' }],
     onAction: (v, d) => {
-      if (v !== 'send') return;
+      if (v !== 'send') return true;
       const reason = d.querySelector('input[name=reason]:checked');
       const label = reason.closest('label').querySelector('.choice__title').textContent;
-      const safety = reasons.find(([k]) => k === reason.value)[2];
       const text = d.querySelector('#rep-text').value.trim();
-      store.update((s) => { s.reports.unshift({ id: store.nextId('r'), kind: label, safety, actId, date: '2026-12-07', at: '2026-12-07T10:10', from: S().user ? `${S().user.firstName} (Konto)` : 'Gast', text: text || '(ohne Text)', status: 'neu' }); });
-      toast('Danke. Ihre Meldung ist beim SENCON-Team angekommen.', 'shield-check');
+      const target = actId || d.querySelector('#rep-act').value;
+      api('/api/reports', { method: 'POST', body: { targetType: 'activity', targetId: target, reason: SERVER_REASON[reason.value] || 'other', details: `${label}${text ? `: ${text}` : ''}` } })
+        .then((r) => { d.close(); toast(r.message, 'shield-check'); })
+        .catch((err) => toast(err.message, 'circle-alert'));
+      return false;
     },
   });
 }

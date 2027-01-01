@@ -1,6 +1,6 @@
 // Aktivitätsübersicht mit Filtern und Sortierung (UF-03, DIS-01–05)
 import { store, S, search, category } from '../../data/store.js';
-import { icon, btn, esc, skeletonCards } from '../../components/ui.js';
+import { icon, btn, esc, skeletonCards, viewSwitch } from '../../components/ui.js';
 import { activityCard } from '../../components/activity.js';
 import { filterBar, filterActions, WHEN } from '../../components/filters.js';
 import { emptyResults } from './home.js';
@@ -27,6 +27,7 @@ export default {
     const ua = S().user?.access || [];
 
     return `<div class="page">
+      ${viewSwitch('Was möchten Sie entdecken?', [['Gruppen für Neue', '#/entdecken', true], ['Veranstaltungen', '#/veranstaltungen', false], ['Vor Ort', '#/vor-ort', false]])}
       <div class="page-head">
         <h1>Aktivitäten entdecken</h1>
         <p class="muted mt-2 row">${icon('map-pin', 'icon--sm')}<span>Rund um ${esc(s.plz || '54321')} (Musterstadt)</span><button class="link-btn" type="button" data-action="change-plz">Ändern</button></p>

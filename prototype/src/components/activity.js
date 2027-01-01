@@ -73,7 +73,7 @@ export function expectationCard(act, { compact = false } = {}) {
   if (act.outdoor || act.weather) rows.push(['cloud-rain', 'Was passiert bei schlechtem Wetter?', esc(act.weather || '–')]);
   rows.push(['clipboard-check', 'Muss ich mich anmelden?', act.signup?.limited ? `<strong>Ja, die Plätze sind begrenzt (${act.signup.seats}).</strong>` : 'Sie können einfach kommen. Eine Anmeldung hilft bei der Planung, und nur dann werden Sie am Treffpunkt erwartet.']);
   return `<section class="xcard" aria-labelledby="xcard-${act.id}">
-    <div class="xcard__head">${icon('clipboard-check', 'icon--lg')}<div><h2 id="xcard-${act.id}">Was Sie erwartet</h2>${compact ? '' : '<p>Jede Aktivität auf SENCON beantwortet diese Fragen.</p>'}</div></div>
+    <div class="xcard__head">${icon('clipboard-check', 'icon--lg')}<div><h2 id="xcard-${act.id}">Was Sie erwartet</h2>${compact ? '' : '<p>Jede Aktivität auf CIRUNO beantwortet diese Fragen.</p>'}</div></div>
     ${rows.map(([ic, q, aText]) => `<div class="xrow"><span class="xrow__icon">${icon(ic)}</span><div><p class="xrow__q">${q}</p><div class="xrow__a">${aText}</div></div></div>`).join('')}
   </section>`;
 }
@@ -97,7 +97,9 @@ export function personCard(c, role, tag = '') {
 }
 
 /** Block „Für Neue“ (ACT-03, NEW-01) */
-export function welcomeBlock(act, { withQuestion = true } = {}) {
+// withQuestion: Fragen an die Gruppe nach der Anmeldung laufen noch nicht über den Server (Phase 15) – daher standardmäßig aus.
+// Die Frage im Anmeldeformular ist echt (wird mit der Buchung gespeichert und der Gruppe angezeigt).
+export function welcomeBlock(act, { withQuestion = false } = {}) {
   const c = contact(act.contact), d = contact(act.deputy);
   return `<section class="welcome-block" aria-labelledby="wb-${act.id}">
     <div class="welcome-block__head"><span class="promise__icon" aria-hidden="true">${icon('hand-heart')}</span>

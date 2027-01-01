@@ -3,15 +3,17 @@ import { icon, btn, badge, alertBox, field, choice, segmented, empty, loading, s
 import { activityCard, expectationCard } from '../../components/activity.js';
 import { activity, occList } from '../../data/store.js';
 import { TEAM_PHONE, TEAM_PHONE_HOURS } from '../../data/seed.js';
+import { LEGAL_PAGES, LEGAL_ROUTES, LEGAL_STATUS_LABEL } from '../../data/legal.js';
+import { esc } from '../../components/ui.js';
 import { reportDialog } from './detail.js';
 import { openDialog, toast, confirmDialog } from '../../components/overlay.js';
 
 const page = (title, inner) => `<div class="page page--narrow"><div class="page-head"><h1>${title}</h1></div><div class="stack">${inner}</div></div>`;
 
 export const how = {
-  area: 'person', title: 'So funktioniert SENCON',
-  render: () => page('So funktioniert SENCON', `
-    <p class="lead">SENCON bringt Sie zu Gruppen in Ihrer Nähe, die sich auf Neue freuen. In fünf Schritten:</p>
+  area: 'person', title: 'So funktioniert CIRUNO',
+  render: () => page('So funktioniert CIRUNO', `
+    <p class="lead">CIRUNO bringt Sie zu Gruppen in Ihrer Nähe, die sich auf Neue freuen. In fünf Schritten:</p>
     <ol class="how" style="grid-template-columns:1fr">
       <li><h3>Aktivität finden</h3><p class="muted">Wählen Sie, wann Sie Zeit haben, wie weit es sein darf und was Sie interessiert. Ohne Anmeldung.</p></li>
       <li><h3>Genau lesen, was Sie erwartet</h3><p class="muted">Ablauf, Anstrengung, Kosten, Mitbringen, Zugänglichkeit, Wetter: Jede Aktivität beantwortet dieselben Fragen.</p></li>
@@ -19,17 +21,17 @@ export const how = {
       <li><h3>Abgeholt werden</h3><p class="muted">Beim ersten Besuch wartet eine Ansprechperson 10 Minuten vor Beginn am Treffpunkt. Am Vortag bestätigt die Gruppe, wer Sie abholt. Ist doch niemand da, hilft Ihnen der Ablauf „Niemand da?“.</p></li>
       <li><h3>Wiederkommen</h3><p class="muted">Am Tag danach fragen wir kurz, wie es war. Mit einem Klick sind Sie beim nächsten Mal wieder dabei.</p></li>
     </ol>
-    <div class="card card--pad"><h2 style="font-size:1.25rem">Was SENCON nicht ist</h2><p class="mt-2 muted">Kein soziales Netzwerk: keine Profile anderer Menschen, keine Nachrichten von Fremden, keine Werbung. Kennenlernen passiert vor Ort.</p></div>
-    <div class="card card--pad"><h2 style="font-size:1.25rem">Lieber am Telefon?</h2><p class="mt-2">Unser Team meldet Sie gern an: <strong>${TEAM_PHONE}</strong>, ${TEAM_PHONE_HOURS}, kostenlos.</p></div>
+    <div class="card card--pad"><h2 style="font-size:1.25rem">Was CIRUNO nicht ist</h2><p class="mt-2 muted">Kein soziales Netzwerk: keine Profile anderer Menschen, keine Nachrichten von Fremden, keine Werbung. Kennenlernen passiert vor Ort.</p></div>
+    <div class="card card--pad"><h2 style="font-size:1.25rem">Lieber am Telefon?</h2><p class="mt-2">Unser Team meldet Sie gern an: <strong>${TEAM_PHONE}</strong>, ${TEAM_PHONE_HOURS}.</p></div>
     ${btn('Aktivitäten entdecken', { href: '#/entdecken', iconRight: 'arrow-right' })}`),
 };
 
 export const rules = {
   area: 'person', title: 'Gemeinschaftsregeln',
   render: () => page('Gemeinschaftsregeln', `<ol style="padding-left:24px;display:grid;gap:16px;font-size:1.25rem">
-    <li>Wir begegnen uns freundlich und respektvoll.</li><li>Wir treffen uns an öffentlichen Orten, nie privat über SENCON.</li>
+    <li>Wir begegnen uns freundlich und respektvoll.</li><li>Wir treffen uns an öffentlichen Orten, nie privat über CIRUNO.</li>
     <li>Niemand verlangt Geld im Voraus oder fragt nach Bankdaten.</li><li>Wir respektieren ein Nein, auch bei Kontaktwünschen.</li>
-    <li>Probleme melden wir dem SENCON-Team. Das geht auch anonym gegenüber der Gruppe.</li></ol>`),
+    <li>Probleme melden wir dem CIRUNO-Team. Das geht auch anonym gegenüber der Gruppe.</li></ol>`),
 };
 
 export const report = {
@@ -40,13 +42,26 @@ export const report = {
       <div class="card card--pad"><h2 style="font-size:1.25rem">Eine Angabe stimmt nicht</h2><p class="muted mt-2">Am einfachsten über „Problem melden“ auf der Seite der Aktivität.</p><div class="mt-4">${btn('Aktivitäten ansehen', { href: '#/entdecken', variant: 'secondary' })}</div></div>
     </div>
     ${alertBox('Bei akuter Gefahr', 'Wählen Sie bitte 110 (Polizei) oder 112 (Notruf).', 'warning')}`),
-  actions: { incident: () => reportDialog('a1', { incident: true }) },
+  actions: { incident: () => reportDialog(null, { incident: true }) },
 };
 
-export const legal = (title) => ({
-  area: 'person', title,
-  render: () => page(title, alertBox('Entwurf', 'Dieser Text wird vor dem Pilot gemeinsam mit einer Rechtsberatung erstellt. Im Prototyp gibt es keinen verbindlichen Inhalt.', 'info')),
-});
+// Phase 16: Rechts- und Informationstexte aus src/data/legal.js. Platzhalter sind unübersehbar gekennzeichnet.
+export const legal = (key) => {
+  const p = LEGAL_PAGES[key];
+  return {
+    area: 'person', title: p.title,
+    render: () => {
+      const items = (list) => `<ul class="legal-list">${list.map((i) => (typeof i === 'object'
+        ? `<li class="legal-ph" data-testid="legal-placeholder"><span class="legal-ph__tag">Platzhalter</span> ${esc(i.ph)}</li>`
+        : `<li>${esc(i)}</li>`)).join('')}</ul>`;
+      return page(esc(p.title), `
+        ${p.status === 'geprueft' ? '' : alertBox(LEGAL_STATUS_LABEL[p.status], 'Dieser Text ist noch nicht fertig. Markierte Stellen werden vor dem Pilot durch geprüfte Angaben ersetzt. Bis dahin ist nichts davon verbindlich.', 'warning')}
+        <p class="lead">${esc(p.intro)}</p>
+        ${p.sections.map((sec) => `<section class="card card--pad"><h2 style="font-size:1.25rem">${esc(sec.h)}</h2>${items(sec.items)}</section>`).join('')}
+        <p class="small muted">Weitere Informationen: ${LEGAL_ROUTES.filter(([, k]) => k !== key).map(([href, k]) => `<a href="#${href}">${esc(LEGAL_PAGES[k].title)}</a>`).join(' · ')}</p>`);
+    },
+  };
+};
 
 export const notFound = {
   area: 'person', title: 'Seite nicht gefunden',

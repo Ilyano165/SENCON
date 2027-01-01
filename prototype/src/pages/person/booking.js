@@ -1,4 +1,5 @@
 // Mein Termin: Bestätigung, „Ihr erster Besuch“, Frage, Anruf, Abmelden, Zeitsimulation (UF-05–UF-08)
+import { api, refreshAll, meta } from '../../data/api.js';
 import { store, S, reg, activity, contact, addMessage, pickupTime, provider, meetingPhone, welcomeConfirmed } from '../../data/store.js';
 import { icon, btn, esc, badge, alertBox, field, choice } from '../../components/ui.js';
 import { meetingPoint, personCard } from '../../components/activity.js';
@@ -9,7 +10,7 @@ import { TEAM_PHONE, TEAM_PHONE_HOURS } from '../../data/seed.js';
 /** Wen man anruft, wenn niemand da ist: Treffpunkt-Telefon, sonst Team-Telefon (NEW-06) */
 export function nobodyCallText(act) {
   const mp = meetingPhone(act);
-  return mp ? { label: 'das Treffpunkt-Telefon', number: mp.number, sub: mp.label } : { label: 'das SENCON-Team', number: TEAM_PHONE, sub: `${TEAM_PHONE_HOURS}, kostenlos` };
+  return mp ? { label: 'das Treffpunkt-Telefon', number: mp.number, sub: mp.label } : { label: 'das CIRUNO-Team', number: TEAM_PHONE, sub: `${TEAM_PHONE_HOURS}` };
 }
 
 export const PHASES = [
@@ -66,13 +67,13 @@ export default {
 
     const head = query.neu ? `<div class="confirm-head"><div class="confirm-head__icon">${icon('check')}</div>
         <h1>Sie sind dabei, ${esc(u?.firstName || '')}!</h1>
-        <p class="lead mt-2">Wir haben Ihnen eine Bestätigung ${u?.contactType === 'sms' ? 'per SMS' : 'per E-Mail'} geschickt. Am Vortag erinnern wir Sie.</p></div>`
+        <p class="lead mt-2">Ihre Anmeldung ist gespeichert. Sie finden sie jederzeit unter „Meine Termine“.</p>${meta.devDelivery ? `<p class="small muted mt-2">Entwicklungsversion: Bestätigung und Erinnerung werden noch nicht per ${u?.contactType === 'sms' ? 'SMS' : 'E-Mail'} verschickt.</p>` : ''}</div>`
       : `<div class="page-head"><a class="backlink" href="#/termine">${icon('chevron-left')}Meine Termine</a><h1>${esc(act.title)}</h1></div>`;
 
     const dayView = r.phase === 'day' && !cancelled && !suspended ? `<div class="card card--pad mt-6" style="border:2px solid var(--c-accent)">
         <p class="eyebrow">Heute</p><h2 class="mt-2">${esc(c.name)} erwartet Sie um ${pickupTime(act)} Uhr</h2>
         <p class="mt-2">${esc(act.meeting.label)}. ${esc(act.meeting.text)}</p>
-        <div class="btn-row mt-4">${btn('Niemand da?', { href: `#/niemand-da/${r.id}`, variant: 'welcome', icon: 'circle-help', size: 'lg' })}${btn('Route', { action: 'route', variant: 'secondary', icon: 'route' })}</div></div>` : '';
+        <div class="btn-row mt-4">${btn('Niemand da?', { href: `#/niemand-da/${r.id}`, variant: 'welcome', icon: 'circle-help', size: 'lg' })}${btn('Route', { action: 'route', variant: 'secondary', icon: 'route', attrs: `data-act="${act.id}"` })}</div></div>` : '';
 
     const afterView = past && !cancelled ? `<div class="card card--pad mt-6">
         <h2>${r.feedback ? 'Danke für Ihre Rückmeldung' : 'Wie war es?'}</h2>
@@ -81,10 +82,10 @@ export default {
       </div>` : '';
 
     const actions = cancelled ? '' : `<div class="card mt-6"><div class="action-list">
-        <button class="action-row" type="button" data-action="ask" data-act="${act.id}" data-reg="${r.id}"><span class="action-row__icon">${icon('message-circle-question')}</span><span class="action-row__text"><span class="action-row__title">Frage an ${esc(c.name)} stellen</span><span class="action-row__sub">Antwort meist innerhalb von zwei Tagen</span></span>${icon('chevron-right')}</button>
+        <button hidden class="action-row" type="button" data-action="ask" data-act="${act.id}" data-reg="${r.id}"><span class="action-row__icon">${icon('message-circle-question')}</span><span class="action-row__text"><span class="action-row__title">Frage an ${esc(c.name)} stellen</span><span class="action-row__sub">Antwort meist innerhalb von zwei Tagen</span></span>${icon('chevron-right')}</button>
         ${r.callWish ? `<div class="action-row"><span class="action-row__icon">${icon('phone-call')}</span><span class="action-row__text"><span class="action-row__title">Vorab-Anruf angefragt</span><span class="action-row__sub">${r.callWish.status === 'erledigt' ? 'Erledigt' : `Wir rufen Sie bis spätestens einen Tag vor dem Termin unter ${esc(r.callWish.phone)} an.`}</span></span>${badge(r.callWish.status === 'erledigt' ? 'erledigt' : 'offen', r.callWish.status === 'erledigt' ? 'success' : 'info')}</div>`
           : `<button class="action-row" type="button" data-action="request-call"><span class="action-row__icon">${icon('phone-call')}</span><span class="action-row__text"><span class="action-row__title">Vorher kurz telefonieren</span><span class="action-row__sub">Jemand ruft Sie einmal an und beantwortet Ihre Fragen</span></span>${icon('chevron-right')}</button>`}
-        <button class="action-row" type="button" data-action="ics"><span class="action-row__icon">${icon('calendar-plus')}</span><span class="action-row__text"><span class="action-row__title">In den Kalender eintragen</span></span>${icon('chevron-right')}</button>
+        <button class="action-row" type="button" data-action="ics" data-act="${act.id}" data-date="${r.date}"><span class="action-row__icon">${icon('calendar-plus')}</span><span class="action-row__text"><span class="action-row__title">In den Kalender eintragen</span></span>${icon('chevron-right')}</button>
         <a class="action-row" href="#/aktivitaet/${act.id}?termin=${r.date}"><span class="action-row__icon">${icon('clipboard-check')}</span><span class="action-row__text"><span class="action-row__title">Was Sie erwartet</span><span class="action-row__sub">Ablauf, Mitbringen, Zugänglichkeit</span></span>${icon('chevron-right')}</a>
         ${past ? '' : `<button class="action-row action-row--danger" type="button" data-action="cancel"><span class="action-row__icon">${icon('x')}</span><span class="action-row__text"><span class="action-row__title">Abmelden</span><span class="action-row__sub">Kein Problem, ein Klick genügt</span></span></button>`}
       </div></div>`;
@@ -109,7 +110,7 @@ export default {
         ${!cancelled && r.firstVisit && !past ? `<div class="mt-4">${pickupLine(r, act)}</div>` : ''}
       </div>
       ${dayView}${afterView}
-      ${suspended ? `<div class="mt-6">${alertBox('Dieser Termin ist derzeit ausgesetzt', `Bitte gehen Sie vorerst nicht hin. Das SENCON-Team meldet sich bei Ihnen. Fragen: ${TEAM_PHONE} (${TEAM_PHONE_HOURS}).`, 'warning')}</div>` : ''}
+      ${suspended ? `<div class="mt-6">${alertBox('Dieser Termin ist derzeit ausgesetzt', `Bitte gehen Sie vorerst nicht hin. Das CIRUNO-Team meldet sich bei Ihnen. Fragen: ${TEAM_PHONE} (${TEAM_PHONE_HOURS}).`, 'warning')}</div>` : ''}
       ${!suspended && !cancelled && r.firstVisit && !past && r.phase !== 'day' ? `<div class="mt-6">${firstVisitBlock(r, act)}</div>` : ''}
       ${!cancelled && !r.firstVisit && !past ? `<div class="card card--pad mt-6"><h2 style="font-size:1.25rem">Treffpunkt</h2><p class="mt-2">${esc(act.place.name)}, Beginn ${r.time} Uhr. Ansprechperson: ${esc(c.name)}.</p></div>` : ''}
       ${prefsPrompt}
@@ -126,9 +127,9 @@ export default {
       const r = reg(ctx.params.id); const act = activity(r.actId); const p = provider(act.providerId);
       openDialog({
         title: 'Vorher kurz telefonieren',
-        body: `<p class="muted">Jemand von ${esc(p.short)} oder vom SENCON-Team ruft Sie einmal an, spätestens einen Tag vor dem Termin.</p>
+        body: `<p class="muted">Jemand von ${esc(p.short)} oder vom CIRUNO-Team ruft Sie einmal an, spätestens einen Tag vor dem Termin.</p>
           <form id="callf" class="mt-4" novalidate>${field({ id: 'cphone', label: 'Ihre Telefonnummer', type: 'tel', value: S().user?.contactType === 'sms' ? S().user.contact : '', attrs: 'autocomplete="tel"' })}
-          <div class="mt-4">${choice({ name: 'consent', value: 'ok', label: `${esc(p.short)} oder das SENCON-Team darf mich einmal unter dieser Nummer anrufen.`, desc: 'Die Nummer wird nach dem Termin gelöscht.' })}</div></form>`,
+          <div class="mt-4">${choice({ name: 'consent', value: 'ok', label: `${esc(p.short)} oder das CIRUNO-Team darf mich einmal unter dieser Nummer anrufen.`, desc: 'Die Nummer wird nach dem Termin gelöscht.' })}</div></form>`,
         actions: [{ label: 'Abbrechen', value: 'close', variant: 'secondary' }, { label: 'Anruf anfragen', value: 'ok' }],
         onAction: (v, d) => {
           if (v !== 'ok') return;
@@ -139,9 +140,10 @@ export default {
             d.querySelector('#callf').insertAdjacentHTML('beforeend', `<p class="field__error mt-4">${icon('circle-alert')}<span>${!ok ? 'Bitte bestätigen Sie, dass wir Sie anrufen dürfen.' : 'Bitte geben Sie eine Telefonnummer ein.'}</span></p>`);
             return false;
           }
-          store.update((s) => { s.regs.find((x) => x.id === r.id).callWish = { phone, status: 'offen' }; });
-          toast('Anruf angefragt. Wir melden uns spätestens einen Tag vor dem Termin.', 'phone-call');
-          ctx.rerender();
+          api(`/api/bookings/${encodeURIComponent(r.id)}/call-wish`, { method: 'POST', body: { callPhone: phone, callConsent: true } })
+            .then(() => refreshAll())
+            .then(() => { toast('Anruf angefragt. Wir melden uns spätestens einen Tag vor dem Termin.', 'phone-call'); ctx.rerender(); })
+            .catch((err) => toast(err.fields?.callPhone || err.message, 'circle-alert'));
         },
       });
     },
@@ -158,11 +160,18 @@ async function cancelFlow(r, ctx) {
       <fieldset class="mt-4" style="border:0;padding:0;margin:16px 0 0"><legend class="field__label">Möchten Sie uns den Grund sagen? <span class="field__optional">(freiwillig)</span></legend>
       ${[['zeit', 'Mir ist etwas dazwischengekommen'], ['gesundheit', 'Mir geht es nicht gut'], ['unsicher', 'Ich bin mir unsicher geworden'], ['anders', 'Anderer Grund']].map(([v, l]) => choice({ name: 'why', value: v, label: l, radio: true })).join('')}</fieldset>`,
     actions: [{ label: 'Doch nicht', value: 'close', variant: 'secondary' }, { label: 'Abmelden', value: 'yes', variant: 'danger' }],
-    onAction: (v, d) => {
+    onAction: async (v, d) => {
       if (v !== 'yes') return;
       const why = d.querySelector('input[name=why]:checked')?.value;
-      store.update((s) => { const x = s.regs.find((y) => y.id === r.id); x.status = 'cancelled'; x.cancelReason = why || null; });
-      addMessage({ regId: r.id, channel: S().user.contactType === 'sms' ? 'sms' : 'email', at: 'Mo, 10:20', subject: 'Abmeldung bestätigt', body: `Sie sind von „${esc(act.title)}“ am ${longDate(r.date)} abgemeldet. Die Gruppe wurde informiert.` });
+      try {
+        await api(`/api/bookings/${encodeURIComponent(r.id)}/cancel`, { method: 'POST', body: { reason: why || null } });
+      } catch (e) {
+        toast(e.message, 'circle-alert');
+        return;
+      } finally {
+        await refreshAll().catch(() => {});
+      }
+      addMessage({ regId: r.id, channel: S().user.contactType === 'sms' ? 'sms' : 'email', at: 'gerade eben', subject: 'Abmeldung bestätigt', body: `Sie sind von „${esc(act.title)}“ am ${longDate(r.date)} abgemeldet. Die Gruppe wurde informiert.` });
       toast('Sie sind abgemeldet. Die Gruppe wurde informiert.');
       if (why === 'unsicher') setTimeout(() => openDialog({ title: 'Können wir helfen?', body: `<p>Viele sind vor dem ersten Mal unsicher. Möchten Sie vorher kurz mit jemandem sprechen? Unser Team ruft Sie gern an oder beantwortet Fragen: <strong>${TEAM_PHONE}</strong>.</p>` }), 400);
       ctx.go('#/termine');

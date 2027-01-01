@@ -6,9 +6,21 @@ export const DEMO_NOW = new Date(2026, 11, 7, 10, 0);
 
 export const CITY = 'Musterstadt';
 export const DEFAULT_PLZ = '54321';
-export const TEAM_PHONE = '0800 555 1234';
-export const TEAM_PHONE_HOURS = 'Mo–Fr 9–17 Uhr';
-export const EMERGENCY_HINT = 'SENCON ist keine Notrufstelle. Bei einem Notfall wählen Sie bitte 112, bei Gefahr durch eine Person 110.';
+// Phase 16: Kontakt des CIRUNO-Teams kommt aus der Betriebskonfiguration (GET /api/meta → contact), nie aus dem Code.
+// Die frühere Nummer „0800 555 1234“ war erfunden. Bis echte Angaben eingetragen sind, stehen hier erkennbare Platzhalter
+// (live gebundene Exporte: alle Seiten sehen nach setTeamContact() automatisch die echten Angaben).
+export const PHONE_PLACEHOLDER = '[Telefonnummer folgt]';
+export let TEAM_PHONE = PHONE_PLACEHOLDER;
+export let TEAM_PHONE_HOURS = '[Sprechzeiten folgen]';
+export let TEAM_EMAIL = null;
+export let TEAM_PHONE_SET = false;
+export function setTeamContact(c = {}) {
+  TEAM_PHONE_SET = !!c.phone;
+  TEAM_PHONE = c.phone || PHONE_PLACEHOLDER;
+  TEAM_PHONE_HOURS = c.phoneHours || '[Sprechzeiten folgen]';
+  TEAM_EMAIL = c.email || null;
+}
+export const EMERGENCY_HINT = 'CIRUNO ist keine Notrufstelle. Bei einem Notfall wählen Sie bitte 112, bei Gefahr durch eine Person 110.';
 
 // Interessenkatalog (PRD §7.2)
 export const CATEGORIES = [
@@ -41,29 +53,29 @@ export const PROVIDERS = [
   { id: 'p11', name: 'Strickrunde am Markt', short: 'Strickrunde', type: 'Initiative', verified: false, website: null, responsible: 'Gisela Hahn', since: '2026-12-04', reference: 'Kirchengemeinde St. Marien', verification: { register: null, callback: true, briefing: false, referenceLetter: false, note: 'Referenzpartner Kirchengemeinde St. Marien angefragt, schriftliche Bestätigung fehlt.' } },
 ];
 
-// Ansprechpersonen. Telefon = Treffpunkt-Telefon (Diensttelefon oder mit Zustimmung freigegeben).
+// Ansprechpersonen (öffentliche Angaben). Telefonnummern liegen nur auf dem Server (server/seed-private.js).
 export const CONTACTS = {
-  gerd:     { name: 'Gerd', fullName: 'Gerd Albers', role: 'Wanderwart', color: '', initials: 'G', phone: '0171 555 0101', phoneKind: 'Telefon von Gerd (freigegeben)' },
-  helga:    { name: 'Helga', fullName: 'Helga Rieck', role: 'Vorstand, Wanderleiterin', color: 'avatar--warm', initials: 'H', phone: '0171 555 0102', phoneKind: 'Telefon von Helga (freigegeben)' },
-  sabine:   { name: 'Sabine', fullName: 'Sabine Krüger', role: 'Leitung Offener Treff', color: 'avatar--plum', initials: 'S', phone: '0555 41 22 10', phoneKind: 'Diensttelefon Stadtteilzentrum' },
-  murat:    { name: 'Murat', fullName: 'Murat Demir', role: 'Chorleiter (ehrenamtlich)', color: 'avatar--blue', initials: 'M', phone: '0555 41 22 10', phoneKind: 'Diensttelefon Stadtteilzentrum' },
-  klaus:    { name: 'Klaus', fullName: 'Klaus Petersen', role: 'Schachtreff (ehrenamtlich)', color: 'avatar--olive', initials: 'K', phone: '0555 30 77 00', phoneKind: 'Infotheke Stadtbibliothek' },
-  petra:    { name: 'Petra', fullName: 'Petra Lindner', role: 'Bibliothekarin', color: 'avatar--plum', initials: 'P', phone: '0555 30 77 00', phoneKind: 'Infotheke Stadtbibliothek' },
-  lena:     { name: 'Lena', fullName: 'Lena Hoffmann', role: 'Gartengruppe', color: 'avatar--olive', initials: 'L', phone: '0172 555 0450', phoneKind: 'Telefon von Lena (freigegeben)' },
-  juergen:  { name: 'Jürgen', fullName: 'Jürgen Kahl', role: 'Gartengruppe', color: 'avatar--blue', initials: 'J', phone: '0172 555 0451', phoneKind: 'Telefon von Jürgen (freigegeben)' },
-  andreas:  { name: 'Andreas', fullName: 'Andreas Wolf', role: 'Vorsitzender', color: '', initials: 'A', phone: '0160 555 0230', phoneKind: 'Vereinshandy' },
-  fatma:    { name: 'Fatma', fullName: 'Fatma Yıldız', role: 'Empfang & Kaffee', color: 'avatar--warm', initials: 'F', phone: '0160 555 0230', phoneKind: 'Vereinshandy' },
-  dorothea: { name: 'Dorothea', fullName: 'Dorothea Wenz', role: 'Kursleitung Malen', color: 'avatar--plum', initials: 'D', phone: '0555 20 40 60', phoneKind: 'Service-Telefon VHS' },
-  ines:     { name: 'Ines', fullName: 'Ines Brandt', role: 'Programmbereich VHS', color: 'avatar--blue', initials: 'I', phone: '0555 20 40 60', phoneKind: 'Service-Telefon VHS' },
-  yasemin:  { name: 'Yasemin', fullName: 'Yasemin Arslan', role: 'Leitung Kochgruppe', color: 'avatar--warm', initials: 'Y', phone: '0555 66 11 90', phoneKind: 'Diensttelefon Begegnungsstätte' },
-  bernd:    { name: 'Bernd', fullName: 'Bernd Schulte', role: 'Leitung Begegnungsstätte', color: '', initials: 'B', phone: '0555 66 11 90', phoneKind: 'Diensttelefon Begegnungsstätte' },
-  ute:      { name: 'Ute', fullName: 'Ute Berger', role: 'Seniorenbüro', color: 'avatar--olive', initials: 'U', phone: '0555 10 10 33', phoneKind: 'Diensttelefon Seniorenbüro' },
-  karim:    { name: 'Karim', fullName: 'Karim Haddad', role: 'Seniorenbüro', color: 'avatar--blue', initials: 'K', phone: '0555 10 10 33', phoneKind: 'Diensttelefon Seniorenbüro' },
-  rainer:   { name: 'Rainer', fullName: 'Rainer Vogt', role: 'Tourenleiter', color: '', initials: 'R', phone: '0151 555 0710', phoneKind: 'Telefon von Rainer (freigegeben)' },
-  sigrid:   { name: 'Sigrid', fullName: 'Sigrid Ohm', role: 'Tourenleiterin', color: 'avatar--warm', initials: 'S', phone: '0151 555 0711', phoneKind: 'Telefon von Sigrid (freigegeben)' },
-  tom:      { name: 'Tom', fullName: 'Tom Reinders', role: 'Sprachcafé (Muttersprachler)', color: 'avatar--blue', initials: 'T', phone: '0555 20 40 60', phoneKind: 'Service-Telefon VHS' },
-  jacques:  { name: 'Jacques', fullName: 'Jacques Martin', role: 'Boulefreunde Südstadt', color: 'avatar--blue', initials: 'J', phone: '0160 555 2231', phoneKind: 'Handy' },
-  monique:  { name: 'Monique', fullName: 'Monique Weber', role: 'Boulefreunde Südstadt', color: 'avatar--plum', initials: 'M', phone: '0171 555 9012', phoneKind: 'Handy' },
+  gerd:     { name: 'Gerd', fullName: 'Gerd Albers', role: 'Wanderwart', color: '', initials: 'G' },
+  helga:    { name: 'Helga', fullName: 'Helga Rieck', role: 'Vorstand, Wanderleiterin', color: 'avatar--warm', initials: 'H' },
+  sabine:   { name: 'Sabine', fullName: 'Sabine Krüger', role: 'Leitung Offener Treff', color: 'avatar--plum', initials: 'S' },
+  murat:    { name: 'Murat', fullName: 'Murat Demir', role: 'Chorleiter (ehrenamtlich)', color: 'avatar--blue', initials: 'M' },
+  klaus:    { name: 'Klaus', fullName: 'Klaus Petersen', role: 'Schachtreff (ehrenamtlich)', color: 'avatar--olive', initials: 'K' },
+  petra:    { name: 'Petra', fullName: 'Petra Lindner', role: 'Bibliothekarin', color: 'avatar--plum', initials: 'P' },
+  lena:     { name: 'Lena', fullName: 'Lena Hoffmann', role: 'Gartengruppe', color: 'avatar--olive', initials: 'L' },
+  juergen:  { name: 'Jürgen', fullName: 'Jürgen Kahl', role: 'Gartengruppe', color: 'avatar--blue', initials: 'J' },
+  andreas:  { name: 'Andreas', fullName: 'Andreas Wolf', role: 'Vorsitzender', color: '', initials: 'A' },
+  fatma:    { name: 'Fatma', fullName: 'Fatma Yıldız', role: 'Empfang & Kaffee', color: 'avatar--warm', initials: 'F' },
+  dorothea: { name: 'Dorothea', fullName: 'Dorothea Wenz', role: 'Kursleitung Malen', color: 'avatar--plum', initials: 'D' },
+  ines:     { name: 'Ines', fullName: 'Ines Brandt', role: 'Programmbereich VHS', color: 'avatar--blue', initials: 'I' },
+  yasemin:  { name: 'Yasemin', fullName: 'Yasemin Arslan', role: 'Leitung Kochgruppe', color: 'avatar--warm', initials: 'Y' },
+  bernd:    { name: 'Bernd', fullName: 'Bernd Schulte', role: 'Leitung Begegnungsstätte', color: '', initials: 'B' },
+  ute:      { name: 'Ute', fullName: 'Ute Berger', role: 'Seniorenbüro', color: 'avatar--olive', initials: 'U' },
+  karim:    { name: 'Karim', fullName: 'Karim Haddad', role: 'Seniorenbüro', color: 'avatar--blue', initials: 'K' },
+  rainer:   { name: 'Rainer', fullName: 'Rainer Vogt', role: 'Tourenleiter', color: '', initials: 'R' },
+  sigrid:   { name: 'Sigrid', fullName: 'Sigrid Ohm', role: 'Tourenleiterin', color: 'avatar--warm', initials: 'S' },
+  tom:      { name: 'Tom', fullName: 'Tom Reinders', role: 'Sprachcafé (Muttersprachler)', color: 'avatar--blue', initials: 'T' },
+  jacques:  { name: 'Jacques', fullName: 'Jacques Martin', role: 'Boulefreunde Südstadt', color: 'avatar--blue', initials: 'J' },
+  monique:  { name: 'Monique', fullName: 'Monique Weber', role: 'Boulefreunde Südstadt', color: 'avatar--plum', initials: 'M' },
 };
 
 // Wiederholung: weekly | biweekly | monthly | once. weekday: 0 = Sonntag.
@@ -332,10 +344,10 @@ export const OTHER_REGISTRATIONS = [
   { id: 'or3', actId: 'a13', date: '2026-12-08', firstName: 'Hannelore', firstVisit: false, companions: 0 },
   { id: 'or4', actId: 'a13', date: '2026-12-08', firstName: 'Dieter', firstVisit: false, companions: 0 },
   { id: 'or5', actId: 'a1', date: '2026-12-12', firstName: 'Brigitte', firstVisit: true, companions: 0, question: 'q1' },
-  { id: 'or6', actId: 'a1', date: '2026-12-12', firstName: 'Wolfgang', firstVisit: false, companions: 0 },
+  { id: 'or6', actId: 'a1', date: '2026-12-12', firstName: 'Wolfgang', firstVisit: true, companions: 0 },
   { id: 'or7', actId: 'a1', date: '2026-12-12', firstName: 'Christa', firstVisit: false, companions: 1 },
-  { id: 'or8', actId: 'a12', date: '2026-12-06', firstName: 'Renate', firstVisit: true, companions: 0, past: true },
-  { id: 'or9', actId: 'a12', date: '2026-12-06', firstName: 'Horst', firstVisit: true, companions: 0, past: true },
+  { id: 'or8', actId: 'a12', date: '2026-11-15', firstName: 'Renate', firstVisit: true, companions: 0, past: true },
+  { id: 'or9', actId: 'a12', date: '2026-11-15', firstName: 'Horst', firstVisit: true, companions: 0, past: true },
   { id: 'or10', actId: 'a2', date: '2026-12-08', firstName: 'Elke', firstVisit: true, companions: 0 },
 ];
 
@@ -347,7 +359,7 @@ export const QUESTIONS = [
 
 export const REPORTS = [
   { id: 'r1', kind: 'Unangemessenes Verhalten', safety: true, actId: 'a11', date: '2026-12-07', at: '2026-12-07T08:12', from: 'Teilnehmerin (Name dem Team bekannt)', text: 'Ein Teilnehmer hat mich nach dem Sprachcafé mehrfach gedrängt, ihm meine Adresse zu geben.', status: 'neu' },
-  { id: 'r2', kind: 'Findet nicht statt', safety: false, actId: 'a6', date: '2026-12-05', at: '2026-12-05T14:30', from: 'Teilnehmer', text: 'Gemeindehaus war verschlossen, niemand da.', status: 'in Bearbeitung', note: 'Andreas angerufen: Termin wurde intern verschoben, Absage über SENCON vergessen. 1. Fall (Gespräch).' },
+  { id: 'r2', kind: 'Findet nicht statt', safety: false, actId: 'a6', date: '2026-12-05', at: '2026-12-05T14:30', from: 'Teilnehmer', text: 'Gemeindehaus war verschlossen, niemand da.', status: 'in Bearbeitung', note: 'Andreas angerufen: Termin wurde intern verschoben, Absage über CIRUNO vergessen. 1. Fall (Gespräch).' },
 ];
 
 export const NOT_PICKED_UP = [

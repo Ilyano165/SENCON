@@ -35,7 +35,7 @@ const ZERO = '0'.repeat(64);
 // Phase 22: zusätzlich Zustände, die eine alte Sicherung nicht zurückdrehen darf: Aussetzen/Wiederfreigeben von Communities
 // und Veranstaltungen, Absage einer Veranstaltung, Stornierung und Weitergabe eines Tickets. Achtung Rollback: ältere
 // Versionen kennen diese Arten nicht und starten nicht (gewollt, siehe docs/phase22).
-const REF = /^(post|comment|chat|modpost|moddecline|modcomment|modchat|modimage|suspcommunity|reincommunity|suspevent|reinevent|eventcancel|ticketcancel|tickettransfer|commban|communban|chatban|chatunban|orgverify|orgunverify|tenantpause|tenantresume|checkin):[A-Za-z0-9_-]{1,80}$/;
+const REF = /^(post|comment|chat|modpost|moddecline|modcomment|modchat|modimage|suspcommunity|reincommunity|suspevent|reinevent|eventcancel|ticketcancel|tickettransfer|commban|communban|chatban|chatunban|orgverify|orgunverify|tenantpause|tenantresume|checkin|orgrole|tenantrole|commrole|staffrole|commallow|commdisallow):[A-Za-z0-9_.-]{1,80}$/;
 const nameOf = (seq) => `${String(seq).padStart(12, '0')}.json`;
 const sha256 = (s) => createHash('sha256').update(s).digest('hex');
 

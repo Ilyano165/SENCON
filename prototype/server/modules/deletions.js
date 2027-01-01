@@ -25,8 +25,16 @@ const LOCK = 0x43494445; // „CIDE“: Reihenfolge der Protokolleinträge
  * zurückdrehen (ausgesetzte Communities sind nicht archivierbar, entfernte Beiträge kehren nie zu „veröffentlicht“ zurück,
  * eingelöste oder stornierte Tickets werden nie wieder gültig). Gleiche Abfragen im Abgleich und in scripts/deletion-log.js status.
  */
+/** Phase 23: Rechteentzug. Verweis „<Objekt>.<neue Rolle|none>“, Konto = betroffene Person. Angewandt wird nur abwärts. */
+export const RIGHTS = new Set(['orgrole', 'tenantrole', 'commrole', 'staffrole']);
+const rightKey = (e) => { const [type, id] = [e.ref.split(':')[0], e.ref.slice(e.ref.indexOf(':') + 1)]; return `${type}|${id.slice(0, id.lastIndexOf('.'))}|${e.account}`; };
+/** Verweis eines Rechte-Eintrags zerlegen: { obj, role } (role = null bei „none“) */
+export const splitRight = (id) => { const i = id.lastIndexOf('.'); const role = id.slice(i + 1); return { obj: id.slice(0, i), role: role === 'none' ? null : role }; };
 export const STATE_GROUP = { reincommunity: 'suspcommunity', reinevent: 'suspevent', eventcancel: 'suspevent', tenantresume: 'tenantpause',
-  orgverify: 'orgunverify', communban: 'commban', chatunban: 'chatban' };
+  orgverify: 'orgunverify', communban: 'commban', chatunban: 'chatban', commallow: 'commdisallow' };
+// Rückstufungen (orgrole, tenantrole, commrole, staffrole) haben bewusst KEINE Nachprüfung: Rechte erneut zu vergeben ist
+// erlaubt und nicht protokolliert – eine Prüfung „Stufe ≤ protokollierte“ würde dann fälschlich sperren. Sie werden beim
+// Abgleich nur „abwärts“ erneut angewandt (nie hinauf).
 // Je Art eine Abfrage über alle betroffenen Objekte (ids = $1, Konten = $2, gleich lang): liefert die Laufnummern-Indizes der
 // Verstöße. Eine Abfrage je Art statt je Objekt – der Abgleich hält dabei die globale Sperre, das muss kurz bleiben.
 const V = (from, where) => `SELECT x.i FROM unnest($1::text[], $2::text[]) WITH ORDINALITY AS x(id, acc, i) ${from} WHERE ${where}`;
@@ -40,6 +48,8 @@ export const STATE_CHECKS = {
   eventcancel: V("JOIN activities a ON a.id = x.id", "a.status <> 'cancelled'"),
   tenantpause: V("JOIN tenants t ON t.id = x.id", "t.status = 'active'"),
   orgunverify: V("JOIN providers p ON p.id = x.id", "(p.verified = 1 OR p.publication = 'published')"),
+  // Gründungsfreigabe: erteilen und widerrufen sind protokolliert (Gruppe), sonst setzt sie niemand → keine Fehlalarme
+  commdisallow: V("JOIN providers p ON p.id = x.id", 'p.communities_allowed = 1'),
   // Sperre je Person: Verstoß nur, wenn Community/Kanal UND Konto noch existieren, die Sperre aber fehlt
   commban: V("JOIN communities c ON c.id = x.id JOIN users u ON u.id = x.acc", "NOT EXISTS (SELECT 1 FROM community_bans b WHERE b.community_id = x.id AND b.user_id = x.acc)"),
   chatban: V("JOIN chat_channels c ON c.id = x.id JOIN users u ON u.id = x.acc", "NOT EXISTS (SELECT 1 FROM chat_bans b WHERE b.channel_id = x.id AND b.user_id = x.acc)"),
@@ -90,7 +100,10 @@ export function createDeletions({ db, config, clock, secret, tickets, media }) {
   const contentHandlers = {};
   // Phase 22: Zustandseinträge (kein Entfernen von Inhalten, aber ebenfalls wiederherstellungsfest)
   const STATE = new Set(['suspcommunity', 'reincommunity', 'suspevent', 'reinevent', 'eventcancel', 'ticketcancel', 'tickettransfer',
-    'commban', 'communban', 'chatban', 'chatunban', 'orgverify', 'orgunverify', 'tenantpause', 'tenantresume', 'checkin']);
+    'commban', 'communban', 'chatban', 'chatunban', 'orgverify', 'orgunverify', 'tenantpause', 'tenantresume', 'checkin',
+    // Phase 23: Rechte entzogen (Rückstufung/Entfernen, Verweis „<Objekt>.<neue Stufe|none>“, Konto = betroffene Person)
+    // und Gründungsfreigabe für Communities erteilt/widerrufen
+    'orgrole', 'tenantrole', 'commrole', 'staffrole', 'commallow', 'commdisallow']);
   const onContent = (type, fn) => { contentHandlers[type] = fn; };
 
   /** Schritt 1+2: Löschung ins externe Protokoll (in der laufenden Transaktion aufrufen, VOR dem Löschen) */
@@ -203,8 +216,12 @@ export function createDeletions({ db, config, clock, secret, tickets, media }) {
       }
       const done = new Set(applied.map((a) => Number(a.seq)));
       const stats = { log: entries[0].log, entries: entries.length, last: entries.at(-1).hash.slice(0, 16), witnessed, alreadyApplied: done.size, applied: 0, accountsRemoved: 0, full };
+      // Phase 23: Rechteentzug (orgrole, tenantrole, commrole, staffrole): je Objekt und Person zählt nur der letzte Eintrag
+      const lastRight = new Map();
+      for (const e of entries) if (e.kind === 'content' && RIGHTS.has(e.ref.split(':')[0])) lastRight.set(rightKey(e), e.seq);
       for (const e of entries) {
         if (done.has(e.seq)) continue;
+        const superseded = e.kind === 'content' && RIGHTS.has(e.ref.split(':')[0]) && lastRight.get(rightKey(e)) !== e.seq;
         if (e.kind === 'account') {
           if (await applyAccount(e.account)) stats.accountsRemoved++;
           await removeUploads(e.account);
@@ -212,7 +229,7 @@ export function createDeletions({ db, config, clock, secret, tickets, media }) {
           const [type, ...rest] = e.ref.split(':');
           const fn = contentHandlers[type];
           if (!fn) throw new DeletionLogError('verify', `Abgleich: keine Löschregel für Inhaltsart „${type}“ (Eintrag ${e.seq}).`);
-          if (await fn(rest.join(':'), e)) stats.contentReapplied = (stats.contentReapplied || 0) + 1;
+          if (!superseded && await fn(rest.join(':'), e)) stats.contentReapplied = (stats.contentReapplied || 0) + 1;
         }
         await db.prepare('INSERT INTO account_deletions (seq, entry_hash, account_id, deleted_at, applied_at, source) VALUES (?,?,?,?,?,?)')
           .run(e.seq, e.hash, e.account || '', e.at, iso(), 'reconcile');

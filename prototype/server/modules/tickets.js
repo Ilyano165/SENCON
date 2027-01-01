@@ -18,6 +18,7 @@
 // wenn der Server es beim Scan als „gültig“ in der Datenbank findet.
 import { createHash, createHmac, randomBytes, randomUUID } from 'node:crypto';
 import QRCode from 'qrcode';
+import { splitRight } from './deletions.js';
 import { transaction, isUniqueViolation } from '../db.js';
 import { HttpError, bad, forbidden, conflict, notFound, str, limiter, RawResponse } from '../http.js';
 
@@ -739,11 +740,16 @@ export function registerTickets({ on, db, clock, secret, requireUser, currentUse
   });
   on('POST', '/api/events/:id/staff/:uid/remove', async ({ req, params }) => {
     const { u, row } = await need(req, params.id, ['organizer']);
-    const r = await db.prepare('UPDATE event_staff SET revoked_at = ?, revoked_by = ? WHERE activity_id = ? AND user_id = ? AND revoked_at IS NULL').run(now(), u.id, row.id, params.uid);
-    if (!r.changes) throw notFound('Diese Person hilft bei dieser Veranstaltung nicht (mehr) mit.');
-    await log(row.id, 'staff_removed', u, 'organizer', { detail: { userId: params.uid } });
-    await notify([params.uid], 'ticket', `Nicht mehr beim Einlass: ${row.title}`, 'Die Veranstaltung hat Ihre Rolle beim Einlass beendet.', null);
-    return { ok: true };
+    return await transaction(db, async () => {
+      if (!await staffRole(row, params.uid)) throw notFound('Diese Person hilft bei dieser Veranstaltung nicht (mehr) mit.');
+      // Phase 23: Entzug wiederherstellungsfest (Veranstaltung, pseudonyme Konto-ID) – vor der Änderung, sonst 503
+      if (deletions) await deletions.moderated('staffrole', `${row.id}.none`, 'organizer', params.uid);
+      const r = await db.prepare('UPDATE event_staff SET revoked_at = ?, revoked_by = ? WHERE activity_id = ? AND user_id = ? AND revoked_at IS NULL').run(now(), u.id, row.id, params.uid);
+      if (!r.changes) throw notFound('Diese Person hilft bei dieser Veranstaltung nicht (mehr) mit.');
+      await log(row.id, 'staff_removed', u, 'organizer', { detail: { userId: params.uid } });
+      await notify([params.uid], 'ticket', `Nicht mehr beim Einlass: ${row.title}`, 'Die Veranstaltung hat Ihre Rolle beim Einlass beendet.', null);
+      return { ok: true };
+    });
   });
   async function staffInvite(token) {
     // Suche über den Prüfwert des Tokens (Besitz des Links ist die Berechtigung); danach gezielte Freigabe für diese Veranstaltung
@@ -827,6 +833,14 @@ export function registerTickets({ on, db, clock, secret, requireUser, currentUse
     deletions = d;
     // Phase 23: Einlass nach einer Wiederherstellung erneut herstellen – das Ticket lässt nie wieder ein. Im Einlassverlauf
     // steht ein Eintrag ohne scannende Person (die steht bewusst nicht im Protokoll).
+    // Phase 23: entzogene Einlass-/Veranstaltungsrolle bleibt entzogen (nur „none“ wird protokolliert)
+    d.onContent('staffrole', async (id, e) => {
+      const { obj: aid, role } = splitRight(id);
+      if (role) return false;
+      const r = await db.prepare('UPDATE event_staff SET revoked_at = ?, revoked_by = NULL WHERE activity_id = ? AND user_id = ? AND revoked_at IS NULL RETURNING id').get(now(), aid, e.account);
+      if (r) await log(aid, 'staff_removed', null, 'system', { detail: { userId: e.account, note: RESTORED } });
+      return !!r;
+    });
     d.onContent('checkin', async (id, e) => {
       const t = await db.prepare("UPDATE tickets SET status = 'checked_in', checked_in_at = ?, checked_in_by = NULL WHERE id = ? AND status = 'valid' RETURNING id, activity_id").get(e.at, id);
       if (!t) return false;

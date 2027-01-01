@@ -10,6 +10,7 @@
 // Prüfung: „Geprüft“ heißt, dass das CIRUNO-Team die Angaben von Hand geprüft hat. Es gibt keine automatische
 // Unternehmens- oder Registerprüfung; die interne Notiz des Teams (wie geprüft wurde) ist nie öffentlich.
 import { randomBytes, createHash, randomUUID } from 'node:crypto';
+import { splitRight } from './deletions.js';
 import { transaction, isUniqueViolation } from '../db.js';
 import { HttpError, bad, forbidden, conflict, str, limiter } from '../http.js';
 import { contentFlags } from '../../src/data/content.js';
@@ -133,6 +134,25 @@ export function registerOrganizations({ on, db, clock, requireUser, currentUser,
       if (r) await log(pid, 'team_unverified', null, 'system', { detail: RESTORED });
       return !!r;
     });
+    // Phase 23: Rechteentzug (entfernt oder herabgestuft) und Gründungsfreigabe wiederherstellungsfest. Nur abwärts;
+    // die letzte Inhaberin / der letzte Inhaber bleibt (Geschäftsregel „immer mindestens eine Person mit Inhaberrolle“).
+    deletions.onContent('orgrole', async (id, e) => {
+      const { obj: pid, role } = splitRight(id);
+      const m = await db.prepare('SELECT role FROM org_members WHERE provider_id = ? AND user_id = ?').get(pid, e.account);
+      if (!m || (role && ORG_RANK[m.role] <= ORG_RANK[role])) return false;
+      if (m.role === 'owner' && await owners(pid) <= 1) { console.error(JSON.stringify({ event: 'restore_right_kept', type: 'orgrole', seq: e.seq, note: 'letzte Inhaberrolle bleibt' })); return false; }
+      if (role) await db.prepare("UPDATE org_members SET role = ?, permissions = '[]' WHERE provider_id = ? AND user_id = ?").run(role, pid, e.account);
+      else await endMembership({ id: pid }, e.account);
+      await log(pid, role ? 'staff_role_changed' : 'staff_removed', null, 'system', { target: e.account, detail: RESTORED });
+      return true;
+    });
+    const allowState = (v) => async (pid) => {
+      const r = await db.prepare('UPDATE providers SET communities_allowed = ?, updated_at = ? WHERE id = ? AND communities_allowed <> ? RETURNING id').get(v, now(), pid, v);
+      if (r) await log(pid, v ? 'team_allowed_communities' : 'team_disallowed_communities', null, 'system', { detail: RESTORED });
+      return !!r;
+    };
+    deletions.onContent('commdisallow', allowState(0));
+    deletions.onContent('commallow', allowState(1));
     deletions.onContent('orgverify', async (pid, e) => {
       const r = await db.prepare('UPDATE providers SET verified = 1, verified_at = ?, reference = COALESCE(reference, ?), updated_at = ? WHERE id = ? AND verified = 0 RETURNING id').get(e.at, RESTORED, e.at, pid);
       if (r) await log(pid, 'team_verified', null, 'system', { detail: RESTORED });
@@ -647,6 +667,8 @@ export function registerOrganizations({ on, db, clock, requireUser, currentUser,
       if (!m) throw new HttpError(404, 'not_found', 'Diese Person arbeitet hier nicht mit.');
       if (m.role === 'owner' && body.role !== 'owner' && await owners(p.id) <= 1) throw conflict('last_owner', 'Es muss immer mindestens eine Inhaberin oder einen Inhaber geben.');
       const pm = body.role === 'member' ? perms(body.permissions) : [];
+      // Phase 23: Herabstufung wiederherstellungsfest (Eintrag: Organisation, neue Rolle, pseudonyme Konto-ID)
+      if (deletions && ORG_RANK[body.role] < ORG_RANK[m.role]) await deletions.moderated('orgrole', `${p.id}.${body.role}`, role, m.user_id);
       await db.prepare('UPDATE org_members SET role = ?, permissions = ? WHERE provider_id = ? AND user_id = ?').run(body.role, JSON.stringify(pm), p.id, m.user_id);
       const permText = pm.length ? ` (${pm.map((x) => ORG_PERMISSIONS[x]).join(', ')})` : '';
       await log(p.id, 'staff_role_changed', u, role, { target: m.user_id, detail: `${await name(m.user_id)}: ${ORG_ROLE_LABEL[m.role]} → ${ORG_ROLE_LABEL[body.role]}${permText}` });
@@ -671,6 +693,7 @@ export function registerOrganizations({ on, db, clock, requireUser, currentUser,
       const m = await db.prepare('SELECT * FROM org_members WHERE provider_id = ? AND user_id = ?').get(p.id, params.uid);
       if (!m) throw new HttpError(404, 'not_found', 'Diese Person arbeitet hier nicht mit.');
       if (m.role === 'owner' && await owners(p.id) <= 1) throw conflict('last_owner', 'Die letzte Inhaberin oder der letzte Inhaber kann nicht gehen. Übertragen Sie die Organisation vorher.');
+      if (deletions) await deletions.moderated('orgrole', `${p.id}.none`, self ? 'self' : myRole, m.user_id);
       await endMembership(p, m.user_id);
       await log(p.id, self ? 'staff_left' : 'staff_removed', u, myRole, { target: m.user_id, detail: await name(m.user_id) });
       if (!self) await notify([m.user_id], 'staff', `${p.name}: Zugang beendet`, 'Sie arbeiten nicht mehr in der Organisation mit.', null);
@@ -686,6 +709,7 @@ export function registerOrganizations({ on, db, clock, requireUser, currentUser,
     return await transaction(db, async () => {
       const m = await db.prepare('SELECT * FROM org_members WHERE provider_id = ? AND user_id = ?').get(p.id, target);
       if (!m) throw new HttpError(404, 'not_found', 'Diese Person arbeitet hier nicht mit. Laden Sie sie zuerst ein.');
+      if (deletions) await deletions.moderated('orgrole', `${p.id}.admin`, 'owner', u.id);
       await db.prepare("UPDATE org_members SET role = 'owner', permissions = '[]' WHERE provider_id = ? AND user_id = ?").run(p.id, target);
       await db.prepare("UPDATE org_members SET role = 'admin' WHERE provider_id = ? AND user_id = ?").run(p.id, u.id);
       await log(p.id, 'ownership_transferred', u, role, { target, detail: `${await name(u.id)} → ${await name(target)}` });
@@ -887,6 +911,8 @@ export function registerOrganizations({ on, db, clock, requireUser, currentUser,
       if (why.length < 10) throw bad('reason_required', 'Bitte begründen Sie die Entscheidung (mindestens 10 Zeichen).', { reason: 'Mindestens 10 Zeichen.' });
       const allow = params.action === 'allow_communities';
       await transaction(db, async () => {
+        // Phase 23: Freigabe und Widerruf wiederherstellungsfest (ohne Begründung im Protokoll)
+        if (deletions) await deletions.moderated(allow ? 'commallow' : 'commdisallow', p.id, 'team');
         await db.prepare('UPDATE providers SET communities_allowed = ?, updated_at = ? WHERE id = ?').run(allow ? 1 : 0, now(), p.id);
         // Bestehende Communities bleiben bestehen; sie gehören ihren Mitgliedern. Nur neue können nicht mehr gegründet werden.
         await log(p.id, allow ? 'team_allowed_communities' : 'team_disallowed_communities', u, 'team', { detail: why });

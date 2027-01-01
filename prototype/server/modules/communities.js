@@ -2,6 +2,7 @@
 // Ankündigungen, Verlauf, Meldungen und Aussetzen durch das CIRUNO-Team.
 // Rechte: docs/architektur/02_ROLLEN_RECHTE_SICHERHEIT.md §2. Alle Prüfungen passieren hier auf dem Server.
 import { randomBytes, createHash, randomUUID } from 'node:crypto';
+import { splitRight } from './deletions.js';
 import { transaction, isUniqueViolation } from '../db.js';
 import { HttpError, bad, forbidden, conflict, str, limiter } from '../http.js';
 import { contentFlags } from '../../src/data/content.js';
@@ -81,6 +82,18 @@ export function registerCommunities({ on, db, clock, requireUser, currentUser, r
       await db.prepare('DELETE FROM community_members WHERE community_id = ? AND user_id = ?').run(cid, e.account);
       const r = await db.prepare('INSERT INTO community_bans (community_id, user_id, reason, banned_by, created_at) VALUES (?,?,?,?,?) ON CONFLICT (community_id, user_id) DO NOTHING').run(cid, e.account, RESTORED, null, e.at);
       if (r.changes) await log(cid, 'banned', null, 'system', { target: e.account, detail: RESTORED });
+      return true;
+    });
+    // Phase 23: Rechteentzug (herabgestuft, entfernt, Verwaltung abgegeben) wiederherstellungsfest. Nur abwärts;
+    // die Eigentümerrolle bleibt (jede Community hat genau eine – abgegeben wird sie nur per Übertragung).
+    d.onContent('commrole', async (id, e) => {
+      const { obj: cid, role } = splitRight(id);
+      const m = await db.prepare('SELECT role FROM community_members WHERE community_id = ? AND user_id = ?').get(cid, e.account);
+      if (!m || (role && RANK[m.role] <= RANK[role])) return false;
+      if (m.role === 'owner') { console.error(JSON.stringify({ event: 'restore_right_kept', type: 'commrole', seq: e.seq, note: 'Eigentümerrolle bleibt' })); return false; }
+      if (role) await db.prepare('UPDATE community_members SET role = ? WHERE community_id = ? AND user_id = ?').run(role, cid, e.account);
+      else await db.prepare('DELETE FROM community_members WHERE community_id = ? AND user_id = ?').run(cid, e.account);
+      await log(cid, role ? 'role_changed' : 'removed', null, 'system', { target: e.account, detail: RESTORED });
       return true;
     });
     d.onContent('communban', async (cid, e) => {
@@ -387,6 +400,9 @@ export function registerCommunities({ on, db, clock, requireUser, currentUser, r
       const ctx = await access(req, params.id);
       if (!ctx.m) throw conflict('not_member', 'Sie sind kein Mitglied.');
       if (ctx.m.role === 'owner') throw conflict('owner_cannot_leave', 'Bitte übertragen Sie zuerst das Eigentum an eine andere Person oder archivieren Sie die Community.');
+      // Phase 23: Wer mit Verwaltungs- oder Moderationsrechten austritt, bekommt sie durch eine alte Sicherung nicht zurück
+      // (einfache Mitglieder nicht protokolliert: Datensparsamkeit, kein Rechteverlust)
+      if (deletions && RANK[ctx.m.role] >= RANK.editor) await deletions.moderated('commrole', `${ctx.row.id}.none`, 'self', u.id);
       await db.prepare('DELETE FROM community_members WHERE community_id = ? AND user_id = ?').run(ctx.row.id, u.id);
       await log(ctx.row.id, 'left', u, ctx.m.role, { target: u.id });
       return { ok: true };
@@ -453,6 +469,7 @@ export function registerCommunities({ on, db, clock, requireUser, currentUser, r
       const t = await targetMember(ctx, params.uid);
       // Administration darf höchstens Moderation vergeben; nur Eigentümer/in ernennt Administration
       if (RANK[role] >= ctx.rank) throw forbidden('Diese Rolle können Sie nicht vergeben.');
+      if (deletions && RANK[role] < RANK[t.role]) await deletions.moderated('commrole', `${ctx.row.id}.${role}`, ctx.m.role, params.uid);
       await db.prepare('UPDATE community_members SET role = ? WHERE community_id = ? AND user_id = ?').run(role, ctx.row.id, params.uid);
       await log(ctx.row.id, 'role_changed', ctx.user, ctx.m.role, { target: params.uid, detail: `${t.role} → ${role}` });
       if (t.role !== role) await notify([params.uid], 'community', `Neue Rolle: ${ctx.row.name}`, `Ihre Rolle ist jetzt „${ROLE_LABEL[role]}“.`, `#/community/${ctx.row.slug}`);
@@ -470,6 +487,7 @@ export function registerCommunities({ on, db, clock, requireUser, currentUser, r
       const t = await targetMember(ctx, params.uid);
       // Phase 22: Sperre wiederherstellungsfest (Eintrag mit der pseudonymen Konto-ID der gesperrten Person, ohne Begründung)
       if (ban && deletions) await deletions.moderated('commban', ctx.row.id, ctx.m.role, params.uid);
+      else if (deletions) await deletions.moderated('commrole', `${ctx.row.id}.none`, ctx.m.role, params.uid); // Phase 23: Entfernen
       await db.prepare('DELETE FROM community_members WHERE community_id = ? AND user_id = ?').run(ctx.row.id, params.uid);
       if (ban) await db.prepare('INSERT INTO community_bans (community_id, user_id, reason, banned_by, created_at) VALUES (?,?,?,?,?) ON CONFLICT (community_id, user_id) DO UPDATE SET reason = excluded.reason, banned_by = excluded.banned_by, created_at = excluded.created_at').run(ctx.row.id, params.uid, reason, ctx.user.id, now());
       await log(ctx.row.id, ban ? 'banned' : 'removed', ctx.user, ctx.m.role, { target: params.uid, detail: reason || `Rolle: ${t.role}` });
@@ -528,6 +546,7 @@ export function registerCommunities({ on, db, clock, requireUser, currentUser, r
       if (!t || to === ctx.user.id) throw bad('invalid_member', 'Bitte wählen Sie ein anderes Mitglied.');
       if (body.confirm !== true) throw bad('confirm_required', 'Bitte bestätigen Sie die Übertragung.');
       // Reihenfolge wegen des eindeutigen Eigentümer-Index: erst abgeben, dann übertragen
+      if (deletions) await deletions.moderated('commrole', `${ctx.row.id}.admin`, 'owner', ctx.user.id);
       await db.prepare("UPDATE community_members SET role = 'admin' WHERE community_id = ? AND user_id = ?").run(ctx.row.id, ctx.user.id);
       await db.prepare("UPDATE community_members SET role = 'owner' WHERE community_id = ? AND user_id = ?").run(ctx.row.id, to);
       await log(ctx.row.id, 'ownership_transferred', ctx.user, 'owner', { target: to });

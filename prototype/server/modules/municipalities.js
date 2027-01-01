@@ -7,6 +7,7 @@
 // tenant_id eingeschränkt – eine fremde ID ergibt 404, nie Daten einer anderen Gemeinde.
 // Veranstaltungen einer Gemeinde laufen über ihr offizielles Kommunen-Konto im bestehenden Veranstaltungsmodul.
 import { randomBytes, createHash, randomUUID } from 'node:crypto';
+import { splitRight } from './deletions.js';
 import { transaction, isUniqueViolation } from '../db.js';
 import { HttpError, bad, forbidden, conflict, str, limiter } from '../http.js';
 import { contentFlags } from '../../src/data/content.js';
@@ -97,6 +98,20 @@ export function registerMunicipalities({ on, db, clock, requireUser, currentUser
     };
     deletions.onContent('tenantpause', apply('paused', 'active', 'team_paused'));
     deletions.onContent('tenantresume', apply('active', 'paused', 'team_resumed'));
+    // Phase 23: Rechteentzug in der Gemeindeverwaltung wiederherstellungsfest (nur abwärts, letzte Inhaberrolle bleibt)
+    deletions.onContent('tenantrole', async (id, e) => {
+      const { obj: tid, role } = splitRight(id);
+      const m = await db.prepare('SELECT role FROM tenant_members WHERE tenant_id = ? AND user_id = ?').get(tid, e.account);
+      if (!m || (role && RANK[m.role] <= RANK[role])) return false;
+      if (m.role === 'owner' && Number((await db.prepare("SELECT COUNT(*) AS n FROM tenant_members WHERE tenant_id = ? AND role = 'owner'").get(tid)).n) <= 1) {
+        console.error(JSON.stringify({ event: 'restore_right_kept', type: 'tenantrole', seq: e.seq, note: 'letzte Inhaberrolle bleibt' })); return false;
+      }
+      if (role) await db.prepare('UPDATE tenant_members SET role = ? WHERE tenant_id = ? AND user_id = ?').run(role, tid, e.account);
+      else await db.prepare('DELETE FROM tenant_members WHERE tenant_id = ? AND user_id = ?').run(tid, e.account);
+      await db.prepare("INSERT INTO tenant_log (tenant_id, action, actor_user_id, actor_role, target, detail, created_at) VALUES (?,?,NULL,'system',?,?,?)")
+        .run(tid, role ? 'staff_role_changed' : 'staff_removed', e.account, 'Nach einer Wiederherstellung aus dem Protokoll übernommen.', clock().toISOString());
+      return true;
+    });
   }
   const now = () => clock().toISOString();
   let onPublish = null; // Chat: Verweis im Ankündigungskanal der offiziellen Community
@@ -564,6 +579,7 @@ export function registerMunicipalities({ on, db, clock, requireUser, currentUser
       const m = await db.prepare('SELECT * FROM tenant_members WHERE tenant_id = ? AND user_id = ?').get(t.id, params.uid);
       if (!m) throw new HttpError(404, 'not_found', 'Diese Person arbeitet hier nicht mit.');
       if (m.role === 'owner' && body.role !== 'owner' && await owners(t.id) <= 1) throw conflict('last_owner', 'Es muss immer mindestens eine Inhaberin oder einen Inhaber geben.');
+      if (deletions && RANK[body.role] < RANK[m.role]) await deletions.moderated('tenantrole', `${t.id}.${body.role}`, role, m.user_id);
       await db.prepare('UPDATE tenant_members SET role = ? WHERE tenant_id = ? AND user_id = ?').run(body.role, t.id, m.user_id);
       await log(t.id, 'staff_role_changed', u, role, { target: m.user_id, detail: `${await name(m.user_id)}: ${TENANT_ROLE_LABEL[m.role]} → ${TENANT_ROLE_LABEL[body.role]}` });
       if (m.user_id !== u.id) await notify([m.user_id], 'staff', `${t.name}: neue Rolle`, `Ihre Rolle in der Gemeindeverwaltung ist jetzt „${TENANT_ROLE_LABEL[body.role]}“.`, `#/gemeinde/${t.slug}/verwaltung`);
@@ -581,6 +597,7 @@ export function registerMunicipalities({ on, db, clock, requireUser, currentUser
       const m = await db.prepare('SELECT * FROM tenant_members WHERE tenant_id = ? AND user_id = ?').get(t.id, params.uid);
       if (!m) throw new HttpError(404, 'not_found', 'Diese Person arbeitet hier nicht mit.');
       if (m.role === 'owner' && await owners(t.id) <= 1) throw conflict('last_owner', 'Die letzte Inhaberin oder der letzte Inhaber kann nicht entfernt werden. Übertragen Sie die Rolle vorher.');
+      if (deletions) await deletions.moderated('tenantrole', `${t.id}.none`, self ? 'self' : myRole, m.user_id);
       await db.prepare('DELETE FROM tenant_members WHERE tenant_id = ? AND user_id = ?').run(t.id, m.user_id);
       await log(t.id, self ? 'staff_left' : 'staff_removed', u, myRole, { target: m.user_id, detail: await name(m.user_id) });
       if (!self) await notify([m.user_id], 'staff', `${t.name}: Zugang beendet`, 'Sie arbeiten nicht mehr in der Gemeindeverwaltung mit.', null);

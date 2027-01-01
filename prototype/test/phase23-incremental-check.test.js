@@ -78,3 +78,25 @@ test('Abgeschnittenes Ende, Lücke, ersetzter letzter Eintrag (ohne Kennzeichen)
     await assert.rejects(() => r.loadIncremental(), /verkürzt/);
   }
 });
+
+test('Prüfung ohne Sperre: Einträge, die während des Lesens dazukommen, lösen keinen Fehlalarm „verkürzt“ aus', async () => {
+  // Deterministisch nachgestellt: Zwischen dem Auflisten des Protokolls und dem Lesen des Zeugen hängt eine andere
+  // Instanz (Einlass) zwei Einträge an. Der Zeuge ist dann weiter als die gelesene Liste. Richtig: verkettet nachlesen.
+  const { s, w } = await fresh();
+  const writer = reader(s, w); await writer.load();
+  const r = reader(s, w);
+  let armed = true;
+  const wList = w.list;
+  w.list = async () => {
+    if (armed) {
+      armed = false;
+      for (let i = 0; i < 2; i++) await writer.append({ kind: 'content', account: '', ref: `checkin:race-${i}`, role: '', by: 'checkin', at: '2026-12-07T13:00:00Z' });
+    }
+    return wList();
+  };
+  const got = await r.load();
+  assert.equal(got.length, 303, 'die zwei neuen Einträge sind mitgelesen und geprüft');
+  // Gegenprobe: Ist das Protokoll danach wirklich kürzer als der Zeuge, bleibt es ein Fehler
+  s.m.delete(name(303));
+  await assert.rejects(() => reader(s, w).load(), /verkürzt/);
+});

@@ -1,0 +1,11 @@
+# Nie ins Image: lokale Daten, Schlüssel, Zugangsdaten, Abhängigkeiten (werden im Image neu installiert), Tests, Git
+data
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+node_modules
+test
+*.log
+.git

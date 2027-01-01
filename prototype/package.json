@@ -2,13 +2,45 @@
   "name": "sencon-prototyp",
   "version": "0.1.0",
   "private": true,
-  "description": "Klickbarer UX-Prototyp für SENCON (simulierte Daten, keine echten Integrationen)",
+  "description": "CIRUNO Web-App: Community-, Veranstaltungs- und Organisationsplattform (Node.js, PostgreSQL)",
   "type": "module",
   "scripts": {
-    "start": "node server.js"
+    "start": "node --env-file-if-exists=.env --disable-warning=ExperimentalWarning server.js",
+    "start:demo": "SENCON_NOW=2026-12-07T10:00 node --env-file-if-exists=.env --disable-warning=ExperimentalWarning server.js",
+    "db:reset": "node --env-file-if-exists=.env --disable-warning=ExperimentalWarning scripts/db-reset.js",
+    "test": "node --env-file-if-exists=.env --disable-warning=ExperimentalWarning --test test/api.test.js test/review.test.js test/communities.test.js test/events.test.js test/moderation.test.js test/municipalities.test.js test/organizations.test.js test/offers-payments.test.js test/social.test.js test/chat.test.js test/tickets.test.js test/rls.test.js test/rls-platform.test.js test/phase14.test.js test/phase15-rls.test.js test/phase15-export.test.js test/phase15-share.test.js test/phase15-mail.test.js test/phase16-pilot.test.js test/phase17-auth.test.js test/phase18-staging.test.js test/phase19-deletion-log.test.js test/phase20-loeschschutz.test.js test/phase21-moderation-restore.test.js test/phase22-state-restore.test.js test/ops.test.js test/db.test.js test/migration.test.js test/realtime.test.js test/release.test.js test/backup.test.js",
+    "test:scale": "node --env-file-if-exists=.env --disable-warning=ExperimentalWarning --test test/scale.test.js",
+    "test:load": "node --env-file-if-exists=.env --disable-warning=ExperimentalWarning --test test/load.test.js",
+    "test:e2e": "node --env-file-if-exists=.env --disable-warning=ExperimentalWarning test/e2e.mjs",
+    "test:e2e:review": "node --env-file-if-exists=.env --disable-warning=ExperimentalWarning test/e2e-review.mjs",
+    "test:e2e:communities": "node --env-file-if-exists=.env --disable-warning=ExperimentalWarning test/e2e-communities.mjs",
+    "test:e2e:events": "node --env-file-if-exists=.env --disable-warning=ExperimentalWarning test/e2e-events.mjs",
+    "test:e2e:municipalities": "node --env-file-if-exists=.env --disable-warning=ExperimentalWarning test/e2e-municipalities.mjs",
+    "test:e2e:organizations": "node --env-file-if-exists=.env --disable-warning=ExperimentalWarning test/e2e-organizations.mjs",
+    "test:e2e:offers": "node --env-file-if-exists=.env --disable-warning=ExperimentalWarning test/e2e-offers.mjs",
+    "test:e2e:social": "node --env-file-if-exists=.env --disable-warning=ExperimentalWarning test/e2e-social.mjs",
+    "test:e2e:tickets": "node --env-file-if-exists=.env --disable-warning=ExperimentalWarning test/e2e-tickets.mjs",
+    "test:e2e:chat": "node --env-file-if-exists=.env --disable-warning=ExperimentalWarning test/e2e-chat.mjs",
+    "test:e2e:phase14": "node --env-file-if-exists=.env --disable-warning=ExperimentalWarning test/e2e-phase14.mjs",
+    "test:e2e:phase15": "node --env-file-if-exists=.env --disable-warning=ExperimentalWarning test/e2e-phase15.mjs",
+    "test:e2e:phase16": "node --env-file-if-exists=.env --disable-warning=ExperimentalWarning test/e2e-phase16.mjs",
+    "test:e2e:phase17": "node --env-file-if-exists=.env --disable-warning=ExperimentalWarning test/e2e-phase17.mjs",
+    "test:e2e:all": "node --env-file-if-exists=.env --disable-warning=ExperimentalWarning test/e2e-all.mjs",
+    "db:migrate": "node --env-file-if-exists=.env scripts/db-migrate.js",
+    "mail:check": "node --env-file-if-exists=.env scripts/mail-check.js",
+    "db:import-sqlite": "node --env-file-if-exists=.env --disable-warning=ExperimentalWarning scripts/migrate-sqlite-to-pg.js",
+    "test:rollback": "node --env-file-if-exists=.env --test --test-timeout=600000 test/phase22-rollback.test.js"
   },
   "engines": {
-    "node": ">=18"
+    "node": ">=22.13"
   },
-  "license": "UNLICENSED"
+  "license": "UNLICENSED",
+  "dependencies": {
+    "pg": "^8.23.1",
+    "qrcode": "^1.5.4"
+  },
+  "devDependencies": {
+    "axe-core": "^4.14.1",
+    "jsqr": "^1.4.0"
+  }
 }

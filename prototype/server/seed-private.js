@@ -1,0 +1,25 @@
+// Nur für den Server: Telefonnummern der erfundenen Ansprechpersonen.
+// Liegt bewusst unter server/ (wird nicht an Browser ausgeliefert). Alle Nummern sind erfunden.
+export const CONTACT_PHONES = {
+  gerd: { phone: '0171 555 0101', phoneKind: 'Telefon von Gerd (freigegeben)' },
+  helga: { phone: '0171 555 0102', phoneKind: 'Telefon von Helga (freigegeben)' },
+  sabine: { phone: '0555 41 22 10', phoneKind: 'Diensttelefon Stadtteilzentrum' },
+  murat: { phone: '0555 41 22 10', phoneKind: 'Diensttelefon Stadtteilzentrum' },
+  klaus: { phone: '0555 30 77 00', phoneKind: 'Infotheke Stadtbibliothek' },
+  petra: { phone: '0555 30 77 00', phoneKind: 'Infotheke Stadtbibliothek' },
+  lena: { phone: '0172 555 0450', phoneKind: 'Telefon von Lena (freigegeben)' },
+  juergen: { phone: '0172 555 0451', phoneKind: 'Telefon von Jürgen (freigegeben)' },
+  andreas: { phone: '0160 555 0230', phoneKind: 'Vereinshandy' },
+  fatma: { phone: '0160 555 0230', phoneKind: 'Vereinshandy' },
+  dorothea: { phone: '0555 20 40 60', phoneKind: 'Service-Telefon VHS' },
+  ines: { phone: '0555 20 40 60', phoneKind: 'Service-Telefon VHS' },
+  yasemin: { phone: '0555 66 11 90', phoneKind: 'Diensttelefon Begegnungsstätte' },
+  bernd: { phone: '0555 66 11 90', phoneKind: 'Diensttelefon Begegnungsstätte' },
+  ute: { phone: '0555 10 10 33', phoneKind: 'Diensttelefon Seniorenbüro' },
+  karim: { phone: '0555 10 10 33', phoneKind: 'Diensttelefon Seniorenbüro' },
+  rainer: { phone: '0151 555 0710', phoneKind: 'Telefon von Rainer (freigegeben)' },
+  sigrid: { phone: '0151 555 0711', phoneKind: 'Telefon von Sigrid (freigegeben)' },
+  tom: { phone: '0555 20 40 60', phoneKind: 'Service-Telefon VHS' },
+  jacques: { phone: '0160 555 2231', phoneKind: 'Handy' },
+  monique: { phone: '0171 555 9012', phoneKind: 'Handy' },
+};

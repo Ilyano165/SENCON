@@ -1,0 +1,5 @@
+# Lokale Datenbank, Bilder und Serverschlüssel: nie ins Repository
+/data/
+# Abhängigkeiten und lokale Zugangsdaten
+node_modules/
+.env

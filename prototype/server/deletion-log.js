@@ -21,7 +21,7 @@
 // Speicher passend kürzen; mit Objektsperre (COMPLIANCE) ist beides unmöglich.
 // Schlüsselrotation: CIRUNO_DELETION_LOG_KEY signiert neue Einträge, CIRUNO_DELETION_LOG_KEY_PREVIOUS (Liste) prüft nur alte.
 import { createHash, createHmac, timingSafeEqual, randomUUID } from 'node:crypto';
-import { open, readdir, readFile, mkdir } from 'node:fs/promises';
+import { open, readdir, readFile, mkdir, stat } from 'node:fs/promises';
 import { join, dirname } from 'node:path';
 
 export class DeletionLogError extends Error {
@@ -49,6 +49,7 @@ function dirStore(path, { create }) {
   // Phase 21: Verzeichnis nur EINMAL anlegen (erster Zugriff). Verschwindet es später (Datenträger nicht eingebunden),
   // ist das ein Fehler – nicht still ein neues, leeres Protokoll.
   let mayCreate = !!create;
+  const tags = new Map();
   const ensure = async () => {
     try { if (mayCreate) { await mkdir(path, { recursive: true }); mayCreate = false; } await readdir(path); } catch (e) { throw new DeletionLogError('unreachable', `Löschprotokoll nicht erreichbar (Verzeichnis): ${e.code || e.message}`); }
   };
@@ -56,7 +57,15 @@ function dirStore(path, { create }) {
     describe: () => `Verzeichnis ${path}`,
     // Ein Verzeichnis kann keine Objektsperre: wer Dateirechte hat, kann Einträge löschen (nur Zeuge und Kette schützen)
     async protection() { await ensure(); return { driver: 'dir', versioning: 'n/a', lock: { enabled: false, mode: null, days: null }, conditionalWrites: true }; },
-    async list() { await ensure(); return (await readdir(path)).filter((n) => NAME.test(n)).sort(); },
+    async list() {
+      await ensure();
+      const names = (await readdir(path)).filter((n) => NAME.test(n)).sort();
+      // Phase 23: Kennzeichen je Eintrag (Änderungszeit + Größe) für inkrementelle Prüfungen: geändert → volle Prüfung
+      tags.clear();
+      for (const n of names) { const st = await stat(join(path, n)).catch(() => null); tags.set(n, st ? `${st.mtimeMs}:${st.size}` : ''); }
+      return names;
+    },
+    tagOf: (name) => tags.get(name) ?? null,
     async get(name) {
       try { return await readFile(join(path, name), 'utf8'); }
       catch (e) { throw new DeletionLogError('unreachable', `Löschprotokoll: Eintrag ${name} nicht lesbar (${e.code || e.message})`); }
@@ -161,6 +170,8 @@ function s3Store({ bucket, prefix, endpoint, region, accessKey, secretKey, timeo
       if (touched.length) console.error(JSON.stringify({ event: 'deletion_log_overwrite_detected', entries: touched.slice(0, 20), count: touched.length, note: 'Originalversionen werden verwendet' }));
       return [...oldest.keys()].sort();
     },
+    // Phase 23: Kennzeichen je Eintrag = Version-ID der Originalfassung (ändert sich nur, wenn das Original verschwindet)
+    tagOf: (name) => oldest.get(name) ?? null,
     async get(name) {
       const vid = oldest.get(name);
       const r = await request('GET', pre + name, { query: vid && vid !== 'null' ? { versionId: vid } : {} });
@@ -217,6 +228,33 @@ export function createDeletionLog(cfg, { store, witnessStore } = {}) {
     return { ...e, hash: sha256(canonical(e)) };
   }
 
+  // Phase 23: bereits vollständig geprüfte Einträge dieser Instanz (für inkrementelle Routineprüfungen, s. loadIncremental)
+  let verifiedCache = null; let verifiedTags = null;
+
+  /**
+   * Routineprüfung ohne alles neu zu lesen: Namensliste (lückenlos, nicht kürzer als bisher geprüft), zuletzt geprüfter
+   * Eintrag unverändert (eine Anfrage), neue Einträge verkettet ab dort, Zeuge. Ohne vorherige volle Prüfung: voll.
+   * Schutz älterer Einträge gegen Umschreiben: Objektsperre (Betrieb) und die regelmäßige volle Prüfung.
+   */
+  async function loadIncremental() {
+    const c0 = verifiedCache;
+    if (!c0 || !c0.length) return await load();
+    const names = await s.list();
+    names.forEach((n, i) => { if (n !== nameOf(i + 1)) throw new DeletionLogError('incomplete', `Löschprotokoll unvollständig: Eintrag ${nameOf(i + 1)} fehlt.`); });
+    if (names.length < c0.length) throw new DeletionLogError('incomplete', `Löschprotokoll verkürzt: Diese Instanz hat ${c0.length} Einträge geprüft, das Protokoll hat nur ${names.length}.`);
+    // Kennzeichen (Versions-ID bzw. Änderungszeit/Größe) aus der Namensliste: weicht eines ab → sofort alles prüfen
+    if (s.tagOf && verifiedTags && c0.some((e, i) => s.tagOf(nameOf(i + 1)) !== verifiedTags[i])) return await load();
+    const lastName = nameOf(c0.length);
+    const again = parse(lastName, await s.get(lastName));
+    if (again.hash !== c0.at(-1).hash) throw new DeletionLogError('mismatch', `Löschprotokoll verändert: Eintrag ${lastName} weicht vom geprüften Stand ab.`);
+    const fresh = await load({ from: { seq: c0.length, hash: c0.at(-1).hash }, witness: false });
+    const entries = c0.concat(fresh);
+    if (w) checkWitness(entries, await readWitness());
+    verifiedCache = entries;
+    if (s.tagOf) verifiedTags = entries.map((e) => s.tagOf(nameOf(e.seq)));
+    return entries;
+  }
+
   /** Alle Einträge lesen und vollständig prüfen (lückenlos ab 1, Kette, Signaturen). */
   async function load({ from = null, witness = true } = {}) {
     let names = await s.list();
@@ -252,6 +290,10 @@ export function createDeletionLog(cfg, { store, witnessStore } = {}) {
       checkWitness(entries, c);
     }
     tail = { seq: names.length, hash: prev };
+    if (startIdx === 0) { // vollständig geprüft (Kette ab 1, Zeuge)
+      verifiedCache = entries;
+      verifiedTags = s.tagOf ? entries.map((e) => s.tagOf(nameOf(e.seq))) : null;
+    }
     return entries;
   }
 
@@ -353,7 +395,7 @@ export function createDeletionLog(cfg, { store, witnessStore } = {}) {
   }
 
   return {
-    load, append, init, syncWitness,
+    load, loadIncremental, append, init, syncWitness,
     hasWitness: !!w,
     readWitness: async () => (w ? await readWitness() : null),
     /** Schutz von Protokoll- und Zeugen-Speicher (Versionierung, Objektsperre, bedingtes Schreiben) */

@@ -872,7 +872,7 @@ export async function createApi({ db, config, clock = () => new Date(), secret, 
   if (deletionCheck.applied) console.log(JSON.stringify({ event: 'deletion_log_reconciled', ...deletionCheck }));
   // Unabhängiger Zeuge für den Stand des Protokolls (zentrale Logs liegen nicht im Protokollspeicher): Anzahl + Kurz-Hash.
   // restore.sh verlangt diese Zahl – ein abgeschnittenes Protokollende fällt so auf.
-  const witness = (r) => { deletionLogOk = true; console.log(JSON.stringify({ event: 'deletion_log_checked', entries: r.entries, last: r.last, witnessed: r.witnessed ?? null })); };
+  const witness = (r) => { deletionLogOk = true; console.log(JSON.stringify({ event: 'deletion_log_checked', entries: r.entries, last: r.last, witnessed: r.witnessed ?? null, full: r.full ?? true })); };
   witness(deletionCheck);
   handle.deletionCheck = deletionCheck;
   handle.reconcileDeletions = (o) => deletions.reconcile(o);
@@ -884,7 +884,7 @@ export async function createApi({ db, config, clock = () => new Date(), secret, 
   // Instanz keine Anfragen mehr an (503, /api/health ebenfalls 503 → Lastverteiler nimmt sie heraus), bis ein Abgleich
   // wieder gelingt. Vorher wurde nur protokolliert und weiter bedient.
   async function checkDeletionLog() {
-    try { witness(await deletions.reconcile()); }
+    try { witness(await deletions.reconcile({ routine: true })); }
     catch (e) {
       const wasOk = deletionLogOk; deletionLogOk = false;
       console.error(JSON.stringify({ event: 'deletion_log_check_failed', code: e.code || 'error', detail: e.message, blocking: true }));

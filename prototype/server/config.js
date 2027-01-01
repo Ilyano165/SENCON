@@ -159,6 +159,8 @@ export function loadConfig(env = process.env) {
     requireImmutable: env.CIRUNO_DELETION_LOG_REQUIRE_IMMUTABLE ? env.CIRUNO_DELETION_LOG_REQUIRE_IMMUTABLE === '1' : deployment === 'production',
     minLockDays: env.CIRUNO_DELETION_LOG_MIN_LOCK_DAYS ? Number(env.CIRUNO_DELETION_LOG_MIN_LOCK_DAYS) : null,
     checkSeconds: Math.max(30, Number(env.CIRUNO_DELETION_LOG_CHECK_SECONDS) || 3600),
+    // Phase 23: Routineprüfungen lesen nur neue Einträge; spätestens nach dieser Zeit wieder alles (mind. 1 h, Standard 24 h)
+    fullCheckSeconds: Math.max(3600, Number(env.CIRUNO_DELETION_LOG_FULL_CHECK_HOURS) * 3600 || 86400),
   };
   if (deletionLogUrl && !/^(dir:\/.+|s3:\/\/[a-z0-9.-]{3,63}(\/.*)?)$/.test(deletionLogUrl)) throw new Error(`CIRUNO_DELETION_LOG=${deletionLogUrl} ist ungültig. Erlaubt: dir:/absoluter/pfad oder s3://bucket/praefix.`);
   if (production && !deletionLogUrl) throw new Error('CIRUNO_DELETION_LOG fehlt. Im Betrieb muss jede Kontolöschung zusätzlich in einem Löschprotokoll außerhalb der Datenbank stehen (dir:/pfad auf eigenem Datenträger oder s3://bucket/praefix), damit sie eine Wiederherstellung übersteht.');

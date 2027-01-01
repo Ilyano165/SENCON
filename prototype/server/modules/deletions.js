@@ -172,11 +172,16 @@ export function createDeletions({ db, config, clock, secret, tickets, media }) {
    * oder nicht zu dieser Datenbank passt. afterRestore: zusätzlich alle Sitzungen, Anmeldecodes, Registrierungstoken und
    * offenen Einladungslinks ungültig machen (eine alte Sicherung kann längst beendete Zugänge enthalten).
    */
-  async function reconcile({ afterRestore = false } = {}) {
+  let lastFull = 0; // Zeitpunkt (ms) der letzten vollständigen Prüfung dieser Instanz
+  async function reconcile({ afterRestore = false, routine = false } = {}) {
     // Phase 23: Das vollständige Lesen und Prüfen (Kette, Signaturen, Zeuge) läuft VOR der Sperre. Es liest nur, und Einträge
     // sind unveränderlich – Einlass, Moderation und Löschungen müssen darauf nicht warten. Mit jedem Einlass als Eintrag wächst
     // das Protokoll schnell; früher hielt jede Prüfung die Sperre für die ganze Lesezeit.
-    const verified = await log.load();
+    // Routineprüfungen im Betrieb lesen nur die neuen Einträge (loadIncremental); beim Start, nach einer Wiederherstellung
+    // und spätestens nach fullCheckSeconds wird alles gelesen und geprüft.
+    const full = !routine || afterRestore || Date.now() - lastFull >= (cfg.fullCheckSeconds || 86400) * 1000;
+    const verified = full ? await log.load() : await log.loadIncremental();
+    if (full) lastFull = Date.now();
     return await db.tx(() => db.asSystem(async () => {
       await db.query('SELECT pg_advisory_xact_lock(?)', [LOCK]);
       // Unter der Sperre: nur die Einträge nachlesen, die während des Lesens dazugekommen sind – verkettet ab dem geprüften Ende.
@@ -197,7 +202,7 @@ export function createDeletions({ db, config, clock, secret, tickets, media }) {
         if (e.hash !== a.entry_hash) throw new DeletionLogError('mismatch', `Löschprotokoll passt nicht zu dieser Datenbank (Eintrag ${a.seq} weicht ab). Falsches Protokoll oder verändert?`);
       }
       const done = new Set(applied.map((a) => Number(a.seq)));
-      const stats = { log: entries[0].log, entries: entries.length, last: entries.at(-1).hash.slice(0, 16), witnessed, alreadyApplied: done.size, applied: 0, accountsRemoved: 0 };
+      const stats = { log: entries[0].log, entries: entries.length, last: entries.at(-1).hash.slice(0, 16), witnessed, alreadyApplied: done.size, applied: 0, accountsRemoved: 0, full };
       for (const e of entries) {
         if (done.has(e.seq)) continue;
         if (e.kind === 'account') {

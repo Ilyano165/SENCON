@@ -24,6 +24,8 @@ const apiGet = async (page, path) => { const r = await page.request.get(`${BASE}
 
 for (const [label, vp] of VIEWPORTS) {
   const owner = `gruenderin-${label}@example.org`;
+  // Phase 23 (geschlossener Pilot): Personen ohne freigegebene Organisation gründen nicht; hier gründet das CIRUNO-Team
+  const founder = 'team@example.org';
   const guest = `gast-${label}@example.org`;
   const asker = `anfrage-${label}@example.org`;
   let slug; let link;
@@ -49,9 +51,24 @@ for (const [label, vp] of VIEWPORTS) {
     await p.context().close();
   });
 
-  await check(`${label}: Konto anlegen und Community gründen (Voreinstellung privat, auf Anfrage)`, async () => {
+  await check(`${label}: Neues Konto sieht beim Gründen die Pilot-Begrenzung statt eines Formulars`, async () => {
     const p = await newPage(vp);
     await loginWith(p, owner, '/communities/neu', 'Lena');
+    await p.waitForSelector('text=Im Pilot gründen nur freigegebene Organisationen');
+    await p.waitForSelector('text=Für keine Ihrer Organisationen ist das Gründen freigegeben');
+    assert.equal(await p.locator('form[data-submit=c-create]').count(), 0, 'Formular trotz fehlender Berechtigung');
+    assert.equal(await p.locator('a.btn', { hasText: 'Communities entdecken' }).count(), 1);
+    // Auch der Server lehnt ab (kein Umgehen über die Oberfläche)
+    const r = await p.request.post(`${BASE}api/communities`, { data: { name: 'Umgehung', description: 'Versuch, ohne Freigabe eine Community zu gründen, direkt über die API.', category: 'sport', visibility: 'public', joinPolicy: 'open' } });
+    assert.equal(r.status(), 403);
+    await noOverflow(p); await shot(p, `${label}-c02a-pilot-begrenzung`);
+    assert.deepEqual(p.errors, []);
+    await p.context().close();
+  });
+
+  await check(`${label}: CIRUNO-Team gründet eine Community (Voreinstellung privat, auf Anfrage)`, async () => {
+    const p = await newPage(vp);
+    await loginWith(p, founder, '/communities/neu');
     await p.waitForSelector('form[data-submit=c-create]');
     assert.equal(await p.locator('input[name=visibility][value=private]').isChecked(), true);
     assert.equal(await p.locator('input[name=joinPolicy][value=request]').isChecked(), true);
@@ -120,7 +137,7 @@ for (const [label, vp] of VIEWPORTS) {
     await a.click('dialog [data-dlg=ok]');
     await a.waitForSelector('text=Anfrage gesendet');
     const o = await newPage(vp);
-    await loginWith(o, owner, `/community/${slug}?tab=verwaltung`);
+    await loginWith(o, founder, `/community/${slug}?tab=verwaltung`);
     await o.waitForSelector('text=Ich laufe gern morgens.');
     await shot(o, `${label}-c07-anfrage`);
     await o.click('[data-action=c-decide][data-decision=approve]');
@@ -128,7 +145,8 @@ for (const [label, vp] of VIEWPORTS) {
     // Ankündigung veröffentlichen (Beitrag mit Ankündigungs-Häkchen)
     await o.goto(`${BASE}#/community/${slug}?tab=beitraege`);
     await o.click('[data-action=p-compose-open]');
-    await o.fill('#pbody', 'Treffpunkt ist der Haupteingang Stadtpark, 8 Uhr.');
+    // Text je Ansicht eindeutig: dasselbe Team-Konto veröffentlicht in beiden Durchläufen (Doppel-Sperre, social.js)
+    await o.fill('#pbody', `Treffpunkt ist der Haupteingang Stadtpark, 8 Uhr (${label}).`);
     await o.click('.composer__more > summary');
     await o.fill('#ptitle', 'Erster Lauf am Samstag');
     await o.locator('input[name=announcement]').check({ force: true });

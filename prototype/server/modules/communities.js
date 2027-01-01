@@ -11,6 +11,7 @@ export const CATEGORIES = ['sport', 'musik', 'kunst', 'natur', 'bildung', 'nachb
 export const VISIBILITY = ['public', 'private', 'hidden'];
 export const JOIN_POLICY = ['open', 'request', 'invite'];
 const RANK = { member: 1, editor: 2, moderator: 3, admin: 4, owner: 5 };
+export const CREATION_RESTRICTED = 'Im geschlossenen Pilot gründen nur das CIRUNO-Team und vom Team freigegebene Organisationen Communities. Wenn Ihre Organisation eine Community betreiben möchte, wenden Sie sich an das CIRUNO-Team.';
 export const ROLE_LABEL = { owner: 'Eigentümer/in', admin: 'Administration', moderator: 'Moderation', editor: 'Redaktion', member: 'Mitglied' };
 export const POST_POLICY = ['members', 'editors', 'admins'];
 export const COMMENT_POLICY = ['members', 'off'];
@@ -277,6 +278,8 @@ export function registerCommunities({ on, db, clock, requireUser, currentUser, r
     // Für eine Organisation gründen: Rechte prüft das Organisationsmodul (Verwaltung + Freigabe). Die Person
     // wird Eigentümer/in der Community wie sonst auch; die Organisation steht nur als Betreiberin dabei.
     const operatorId = body.operator ? await operatorCheck(u, String(body.operator).slice(0, 80)) : null;
+    // Phase 23 (geschlossener Pilot): ohne freigegebene Organisation gründet nur das CIRUNO-Team (Datenbank: Migration 023)
+    if (!operatorId && u.role !== 'team') throw forbidden(CREATION_RESTRICTED);
     const owned = (await db.prepare("SELECT COUNT(*) AS n FROM community_members m JOIN communities c ON c.id = m.community_id WHERE m.user_id = ? AND m.role = 'owner' AND c.status = 'active'").get(u.id)).n;
     if (owned >= MAX_OWNED) throw conflict('too_many_communities', `Sie können höchstens ${MAX_OWNED} aktive Communities besitzen.`);
     const id = `c-${randomUUID().slice(0, 8)}`; const ts = now();

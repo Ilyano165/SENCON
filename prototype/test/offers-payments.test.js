@@ -257,8 +257,9 @@ test('Communities einer Organisation: Freigabe je Art, nur Verwaltung, keine aut
     assert.equal((await team.post('/api/team/organizations/p12/disallow_communities', { reason: 'Test: Freigabe zurückgenommen' })).status, 200);
     assert.equal((await ines.post('/api/communities', COMMUNITY({ name: 'Noch ein Kreis', operator: BOOKS }))).status, 403);
     assert.equal((await anon.get(`/api/communities/${ok.body.community.slug}`)).status, 200);
-    // Ohne operator bleibt die normale Gründung als Person unverändert
-    assert.equal((await ines.post('/api/communities', COMMUNITY({ name: 'Privater Lesekreis' }))).body.community.operator, null);
+    // Phase 23 (geschlossener Pilot): ohne freigegebene Organisation gründet eine Person keine Community (früher erlaubt)
+    const personal = await ines.post('/api/communities', COMMUNITY({ name: 'Privater Lesekreis' }));
+    assert.equal(personal.status, 403); assert.match(personal.body.message, /geschlossenen Pilot/);
     // Verlauf der Organisation
     const log = JSON.stringify((await gerd.get(`/api/organizations/${HIKERS}/log`)).body);
     assert.ok(log.includes('Wanderfreunde Fotogruppe'));

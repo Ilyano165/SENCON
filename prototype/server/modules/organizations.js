@@ -66,7 +66,7 @@ export function createOrgAccess(db) {
       if (m.role === 'editor' || parseJson(m.permissions, []).includes('events')) return 'prepare';
       return null;
     },
-    orgsForUser: async (uid) => await db.prepare(`SELECT p.id, p.slug, p.name, p.kind, p.verified, p.status, p.publication, m.role, m.permissions FROM org_members m JOIN providers p ON p.id = m.provider_id
+    orgsForUser: async (uid) => await db.prepare(`SELECT p.id, p.slug, p.name, p.kind, p.verified, p.status, p.publication, p.communities_allowed, m.role, m.permissions FROM org_members m JOIN providers p ON p.id = m.provider_id
       WHERE m.user_id = ? ORDER BY p.name`).all(uid),
     // Empfänger von Benachrichtigungen (auch für Anfragen von außen): Systemlesezugriff, die Liste verlässt den Server nicht
     managers: async (pid) => (await db.asSystem(() => db.prepare("SELECT user_id FROM org_members WHERE provider_id = ? AND role IN ('owner', 'admin')").all(pid))).map((r) => r.user_id),
@@ -335,7 +335,8 @@ export function registerOrganizations({ on, db, clock, requireUser, currentUser,
     const official = await officialIds(db);
     return {
       organizations: (await orgAccess.orgsForUser(u.id)).filter((o) => !official.has(o.id)).map((o) => ({ slug: o.slug, name: o.name, kind: o.kind, kindLabel: ORG_KIND_LABEL[o.kind], role: o.role, roleLabel: ORG_ROLE_LABEL[o.role],
-        verified: !!o.verified, publication: o.publication, status: o.status, statusLabel: STATUS_LABEL[o.status] })),
+        verified: !!o.verified, publication: o.publication, status: o.status, statusLabel: STATUS_LABEL[o.status],
+        mayFoundCommunities: ORG_RANK[o.role] >= ORG_RANK.admin && mayOperate(o) })),
       applications: await Promise.all(apps.map(async (a) => {
         const d = parseJson(a.data, {}); const p = a.provider_id ? await db.prepare('SELECT slug, name FROM providers WHERE id = ?').get(a.provider_id) : null;
         return { id: a.id, type: a.type, status: a.status, statusLabel: APP_LABEL[a.status], name: p?.name || d.name, slug: a.status === 'approved' ? p?.slug : null, reason: a.reason, createdAt: a.created_at, decidedAt: a.decided_at };
@@ -859,8 +860,8 @@ export function registerOrganizations({ on, db, clock, requireUser, currentUser,
         const pid = `p-${randomUUID().slice(0, 8)}`; const ts = now();
         await db.prepare(`INSERT INTO providers (id, name, short_name, kind, verified, verified_at, reference, website, responsible, created_at, description, district, slug, contact_email, address, updated_at)
           VALUES (?,?,?,?, 1, ?,?,?,?,?,?,?,?,?,?,?)`).run(pid, d.name, d.name.slice(0, 30), d.kind, ts, why, d.website || null, d.position || null, ts, d.description || '', d.district || '', await uniqueSlug(db, d.name, pid), d.contactEmail || '', d.address || '', ts);
-        // Nicht gewerbliche Organisationen dürfen eigene Communities betreiben; gewerbliche erst nach eigener Freigabe
-        await db.prepare('UPDATE providers SET communities_allowed = ? WHERE id = ?').run(COMMERCIAL_KINDS.has(d.kind) ? 0 : 1, pid);
+        // Phase 23 (geschlossener Pilot): keine automatische Freigabe zum Gründen von Communities mehr – auch nicht für
+        // gemeinnützige Organisationen. Das Team gibt ausdrücklich frei (allow_communities, mit Begründung, protokolliert).
         p = await db.prepare('SELECT * FROM providers WHERE id = ?').get(pid);
         await db.prepare('UPDATE org_applications SET provider_id = ? WHERE id = ?').run(pid, a.id);
         await log(pid, 'created', u, 'team', { detail: d.name });

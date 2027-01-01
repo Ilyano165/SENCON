@@ -23,7 +23,7 @@ async function setup() {
 }
 
 test('Anlegen: Validierung, Eigentümerrolle, Verlauf, Rate-Limit-freie Normalfälle', async () => {
-  const { s, anon, monika } = await setup();
+  const { s, anon, monika, team } = await setup();
   try {
     assert.equal((await anon.post('/api/communities', NEW)).status, 401);
     const bad = await monika.post('/api/communities', { name: 'x', category: 'quatsch', visibility: 'private', joinPolicy: 'open', description: 'kurz' });
@@ -34,15 +34,20 @@ test('Anlegen: Validierung, Eigentümerrolle, Verlauf, Rate-Limit-freie Normalf�
     const link = await monika.post('/api/communities', { ...NEW, description: 'Mehr Infos und Anmeldung unter https://example.com/bezahlen bitte' });
     assert.equal(link.status, 422); assert.ok(link.body.fields.description);
 
-    const r = await monika.post('/api/communities', NEW);
+    // Phase 23 (geschlossener Pilot): Eine Person ohne freigegebene Organisation gründet keine Community – auch mit gültigen Angaben
+    const denied = await monika.post('/api/communities', NEW);
+    assert.equal(denied.status, 403); assert.match(denied.body.message, /geschlossenen Pilot/);
+    assert.equal((await s.db.prepare("SELECT COUNT(*)::int AS n FROM communities WHERE created_by = 'u-monika'").get()).n, 0);
+
+    const r = await team.post('/api/communities', NEW);
     assert.equal(r.status, 200);
     const c = r.body.community;
     assert.equal(c.slug, 'lauftreff-nordviertel');
     assert.equal(c.me.role, 'owner'); assert.equal(c.memberCount, 1);
-    const again = await monika.post('/api/communities', NEW);
+    const again = await team.post('/api/communities', NEW);
     assert.notEqual(again.body.community.slug, c.slug, 'Pfadname muss eindeutig sein');
 
-    const log = await monika.get(`/api/communities/${c.id}/log`);
+    const log = await team.get(`/api/communities/${c.id}/log`);
     assert.equal(log.body.log.at(-1).action, 'created');
     // Persistenz: nach Neustart des Servers noch da
     const row = await s.db.prepare('SELECT * FROM communities WHERE id = ?').get(c.id);
@@ -266,11 +271,14 @@ test('Melden und Moderation durch das CIRUNO-Team; Gruppen und Personen haben ke
 });
 
 test('Verlauf ist auf Datenbankebene unveränderlich; Kontolöschung mit eigener Community wird verhindert', async () => {
-  const { s, monika } = await setup();
+  const { s, monika, team } = await setup();
   try {
     await assert.rejects(async () => await s.db.prepare("UPDATE community_log SET action = 'x'").run(), /nicht geändert/);
     await assert.rejects(async () => await s.db.prepare('DELETE FROM community_log').run(), /nicht gelöscht/);
-    const c = await monika.post('/api/communities', NEW);
+    // Phase 23: Das Team gründet, Monika tritt bei und übernimmt das Eigentum (Personen gründen im Pilot nicht selbst)
+    const c = await team.post('/api/communities', NEW);
+    assert.equal((await monika.post(`/api/communities/${c.body.community.id}/join`, {})).status, 200);
+    assert.equal((await team.post(`/api/communities/${c.body.community.id}/transfer`, { userId: 'u-monika', confirm: true })).status, 200);
     const del = await monika.post('/api/me/delete', { confirm: true });
     assert.equal(del.status, 409); assert.match(del.body.message, /Lauftreff/);
     await monika.post(`/api/communities/${c.body.community.id}/archive`);

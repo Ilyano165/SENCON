@@ -96,7 +96,7 @@ function discoverView(query) {
         </div>
         <p class="small muted mt-4" role="status"><strong>${shown.length}</strong> ${shown.length === 1 ? 'Community' : 'Communities'}</p>
         ${shown.length ? `<div class="grid-3 mt-4">${shown.map(card).join('')}</div>`
-          : `<div class="mt-4">${empty({ ic: 'users', title: 'Keine passende Community', text: 'Versuchen Sie einen anderen Suchbegriff, oder gründen Sie selbst eine.', action: btn('Community gründen', { href: loggedIn() ? '#/communities/neu' : loginHref('/communities/neu'), variant: 'secondary' }) })}</div>`}
+          : `<div class="mt-4">${empty({ ic: 'users', title: 'Keine passende Community', text: 'Versuchen Sie einen anderen Suchbegriff oder eine andere Kategorie.', action: btn('Community gründen', { href: loggedIn() ? '#/communities/neu' : loginHref('/communities/neu'), variant: 'secondary' }) })}</div>`}
       </section>`;
 }
 
@@ -178,7 +178,7 @@ function communityForm(v, e, { submitLabel, submitName }) {
 const readForm = (data) => ({ name: data.name || '', tagline: data.tagline || '', description: data.description || '', category: data.category || '', place: data.place || '', cover: data.cover || null, visibility: data.visibility || '', joinPolicy: data.joinPolicy || '', guidelines: data.guidelines || '' });
 
 // Gründung für eine Organisation (#/communities/neu?fuer=<Kennung>). Ob das erlaubt ist, entscheidet der Server.
-const operatorState = { orgs: null };
+const operatorState = { orgs: null, uid: null };
 function operatorBox(slug) {
   if (!slug) return '';
   const org = operatorState.orgs?.find((o) => o.slug === slug);
@@ -191,6 +191,19 @@ export const create = {
   title: 'Community gründen',
   render(params, query = {}) {
     if (!loggedIn()) return `<div class="page"><div class="flow"><div class="card flow__card">${empty({ ic: 'users', title: 'Bitte melden Sie sich an', text: 'Communities gründen können nur angemeldete Personen.', action: btn('Anmelden', { href: loginHref('/communities/neu') }), h1: true })}</div></div></div>`;
+    // Phase 23 (geschlossener Pilot): ohne Organisation gründet nur das CIRUNO-Team. Alle anderen sehen, warum – und für
+    // welche ihrer Organisationen sie gründen dürfen. Der Server prüft dasselbe (API und Datenbank).
+    if (!query.fuer && S().user?.role !== 'team') {
+      const mine = (operatorState.orgs || []).filter((o) => o.mayFoundCommunities);
+      return `<div class="page"><div class="flow"><a class="backlink" href="#/communities">${icon('chevron-left')}Communities</a>
+        <h1>Community gründen</h1>
+        <div class="mt-4">${alertBox('Im Pilot gründen nur freigegebene Organisationen', 'Während des geschlossenen Pilots gründen das CIRUNO-Team und Organisationen, für die das Team es freigegeben hat, neue Communities. So hat jede Community von Anfang an eine verantwortliche Moderation. Bestehenden Communities können Sie wie gewohnt beitreten.', 'info', 'shield-check')}</div>
+        ${operatorState.orgs === null ? `<p class="muted mt-4" role="status">Ihre Organisationen werden geladen …</p>`
+          : mine.length ? `<h2 class="mt-6">Für eine Ihrer Organisationen gründen</h2><ul class="mt-2">${mine.map((o) => `<li class="mt-2">${btn(`Für ${esc(o.name)} gründen`, { href: `#/communities/neu?fuer=${encodeURIComponent(o.slug)}`, icon: 'building-2' })}</li>`).join('')}</ul>`
+            : `<p class="mt-4">Für keine Ihrer Organisationen ist das Gründen freigegeben. Wenn Ihr Verein oder Ihre Einrichtung eine Community betreiben möchte, wenden Sie sich an das CIRUNO-Team.</p>
+               <div class="mt-4">${btn('Communities entdecken', { href: '#/communities', icon: 'users', variant: 'secondary' })}</div>`}
+      </div></div>`;
+    }
     // Datenschutzfreundliche Voreinstellung: privat und auf Anfrage
     formState.v ??= { name: '', tagline: '', description: '', category: '', place: '', cover: 'kaffee', visibility: 'private', joinPolicy: 'request', guidelines: RULES_TEMPLATE };
     return `<div class="page"><div class="flow flow--wide"><a class="backlink" href="#/communities">${icon('chevron-left')}Communities</a>
@@ -201,7 +214,8 @@ export const create = {
   },
   mount(root, params, query = {}, ctx) {
     root.querySelector('[aria-invalid="true"]')?.focus();
-    if (query.fuer && loggedIn() && !operatorState.orgs) {
+    if (operatorState.uid !== (S().user?.id || null)) { operatorState.orgs = null; operatorState.uid = S().user?.id || null; } // anderes Konto: neu laden
+    if (loggedIn() && !operatorState.orgs && (query.fuer || S().user?.role !== 'team')) {
       api('/api/me/organizations').then((r) => { operatorState.orgs = r.organizations || []; ctx?.rerender({ focus: false }); }).catch(() => { operatorState.orgs = []; ctx?.rerender({ focus: false }); });
     }
   },

@@ -7,13 +7,16 @@ import assert from 'node:assert/strict';
 import { execFile, spawn } from 'node:child_process';
 import { promisify } from 'node:util';
 import { randomUUID } from 'node:crypto';
-import { existsSync, mkdtempSync, rmSync, symlinkSync } from 'node:fs';
+import { existsSync, mkdtempSync, readdirSync, rmSync, symlinkSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 import { start, login, DELETION_LOG_TEST_KEY } from './helpers.js';
 import { createEmptyDatabase } from './pg.js';
 
 const OLD = process.env.CIRUNO_TEST_OLD_CODE ? resolve(process.env.CIRUNO_TEST_OLD_CODE) : null;
+// Phase 23: Migrationen, die der alte Stand nicht kennt (Phase 21 als alter Stand: 021–023; Phase 22: nur 023)
+const migs = (dir) => readdirSync(join(dir, 'server', 'migrations')).filter((f) => /^\d{3}_.*\.sql$/.test(f)).sort();
+const UNKNOWN = OLD ? migs(process.cwd()).filter((m) => !migs(OLD).includes(m)) : [];
 const run = promisify(execFile);
 const made = []; const dbs = [];
 const tmp = (p) => { const d = mkdtempSync(join(tmpdir(), p)); made.push(d); return d; };
@@ -72,21 +75,25 @@ test('Rollback: alter Programmstand startet nicht; alte Sicherung + aktueller Co
 
     assert.equal((await team.post('/api/team/communities/c-chor/suspend', { reason: 'Prüfung einer Meldung wegen Geldforderung.' })).status, 200);
     assert.equal((await monika.post(`/api/tickets/${tk1}/cancel`)).status, 200);
+    // Phase 23: ein Eintrag einer Art, die jeder ältere Stand nicht kennt (Widerruf der Gründungsfreigabe)
+    assert.equal((await team.post('/api/team/organizations/buchhandlung-am-markt/disallow_communities', { reason: 'Rollback-Probe: keine neuen Communities.' })).status, 200);
     const rm = await erika.post(`/api/posts/${post.body.post.id}/moderate`, { action: 'remove', reason: 'Enthält private Telefonnummer einer dritten Person.' });
     const removed = rm.status === 200;
     const del = await probe.post('/api/me/delete', { confirm: true });
     const deleted = del.status === 200;
     await s.stop(); open = false;
 
-    // 3) Alter Stand gegen die Phase-22-Datenbank: verweigert (Migration 021 unbekannt)
+    // 3) Alter Stand gegen die aktuelle Datenbank: verweigert und nennt genau die Migrationen, die er nicht kennt
+    assert.ok(UNKNOWN.length > 0, `alter Stand muss älter sein (unbekannte Migrationen: ${UNKNOWN.join(', ')})`);
     const o1 = await startOld(s.database.url, log, wit);
     assert.notEqual(o1.code, 'läuft'); assert.notEqual(o1.code, 0);
-    assert.match(o1.out, /Migrationen, die dieser Programmstand nicht kennt: 021_release_floor\.sql/);
+    assert.match(o1.out, new RegExp(`Migrationen, die dieser Programmstand nicht kennt: ${UNKNOWN.join(', ').replace(/\./g, '\\.')}`));
 
     // 4) Alter Stand gegen eine Datenbank OHNE 021 (eingespielte Sicherung von vor dem Update), aber mit dem Phase-22-Protokoll:
     //    verweigert, weil das Protokoll Einträge enthält, die er nicht kennt (fail closed)
     const pre = await restore(b0);
-    await run('psql', ['-q', '-d', pre.url, '-c', "DROP TABLE release_floor; DELETE FROM schema_migrations WHERE name = '021_release_floor.sql';"]);
+    const forget = `${UNKNOWN.includes('021_release_floor.sql') ? 'DROP TABLE release_floor; ' : ''}DELETE FROM schema_migrations WHERE name IN (${UNKNOWN.map((m) => `'${m}'`).join(', ')});`;
+    await run('psql', ['-q', '-d', pre.url, '-c', forget]);
     const o2 = await startOld(pre.url, log, wit);
     assert.notEqual(o2.code, 'läuft', 'alter Stand darf mit Phase-22-Protokoll nicht laufen');
     assert.match(o2.out, /kann nicht starten/);

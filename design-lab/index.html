@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self'; font-src 'self'; connect-src 'none'; frame-src 'self'">
+<title>CIRUNO Design Lab – drei Richtungen</title>
+<link rel="stylesheet" href="src/lab.css">
+</head>
+<body class="lab">
+<header class="lab-bar">
+  <div class="lab-bar__title">CIRUNO Design Lab<small>Isolierter Prototyp · fiktive Daten · keine Verbindung zum Produkt</small></div>
+  <div class="lab-group" role="group" aria-label="Konzept"><span>Konzept</span><div class="lab-seg" id="ctl-c">
+    <button data-v="a" aria-pressed="true">A · Social Editorial</button><button data-v="b" aria-pressed="false">B · Modern Community</button><button data-v="c" aria-pressed="false">C · Refined Social</button></div></div>
+  <div class="lab-group" role="group" aria-label="Darstellung"><span>Modus</span><div class="lab-seg" id="ctl-t"><button data-v="light" aria-pressed="true">Hell</button><button data-v="dark" aria-pressed="false">Dunkel</button></div></div>
+  <div class="lab-group"><label for="ctl-s">Screen</label><select class="lab-select" id="ctl-s">
+    <option value="feed">Start (Community-Feed)</option><option value="community">Community-Profil</option><option value="post">Beitrag mit Kommentaren</option><option value="discover">Entdecken › Veranstaltungen</option><option value="profile">Nutzerprofil</option><option value="chats">Chats (Liste)</option></select></div>
+  <div class="lab-group"><label for="ctl-st">Zustand</label><select class="lab-select" id="ctl-st"><option value="normal">Normal</option><option value="loading">Laden</option><option value="empty">Leer</option><option value="error">Fehler</option></select></div>
+  <div class="lab-group" role="group" aria-label="Ansicht"><span>Ansicht</span><div class="lab-seg" id="ctl-v">
+    <button data-v="split" aria-pressed="true">Desktop + Handy</button><button data-v="desktop" aria-pressed="false">Desktop</button><button data-v="tablet" aria-pressed="false">Tablet</button><button data-v="phone" aria-pressed="false">Handy</button><button data-v="compare" aria-pressed="false">A·B·C vergleichen</button></div></div>
+</header>
+<main class="lab-stage" id="stage" data-view="split"></main>
+<p class="lab-note">Die Rahmen zeigen echte Breiten (1440, 820 und 390 Pixel), bei Bedarf verkleinert. Zustand „Laden/Leer/Fehler“ wirkt auf Start und Entdecken. Alle Aktionen bleiben im Browser und werden beim Neuladen zurückgesetzt. Nachweise: assets/CREDITS.md.</p>
+<script src="src/lab-shell.js"></script>
+</body>
+</html>
